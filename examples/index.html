@@ -2,19 +2,28 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lemma Charts · Playground</title>
+<title>Lemma Charts — JavaScript Candlestick Chart Demo with Rust and WebAssembly</title>
+<meta name="description" content="Try an open-source candlestick chart for JavaScript and TypeScript. Stream simulated OHLCV data, draw trend lines and add a moving average in your browser.">
+<link rel="canonical" href="https://0xfdx.github.io/lemma-charts/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://0xfdx.github.io/lemma-charts/">
+<meta property="og:title" content="Lemma Charts — Interactive candlestick charts for the web">
+<meta property="og:description" content="Try the Rust and WebAssembly chart library with simulated prices, drawing tools and a moving average.">
+<meta property="og:image" content="https://0xfdx.github.io/lemma-charts/playground.png">
+<meta property="og:image:alt" content="Candlesticks with a moving average in the Lemma Charts playground">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:,">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0c1017;color:#e9eef8;font:14px system-ui;display:flex;flex-direction:column;height:100dvh}
 header,footer,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 header,footer{padding:16px 3%;justify-content:space-between;border-bottom:1px solid #232b38}
-strong{letter-spacing:-.6px;font-size:20px}b{color:#51dec3}small,footer{color:#94a5bc;font-size:12px}
+a{color:#51dec3;text-underline-offset:3px}h1{margin:0;letter-spacing:-.6px;font-size:20px}b{color:#51dec3}small,footer{color:#94a5bc;font-size:12px}
 select,button{font:inherit;background:#161e2a;color:inherit;border:1px solid #324055;padding:8px;border-radius:7px;max-width:160px;cursor:pointer}
 button:hover,select:hover{border-color:#51dec3}main{flex:1;min-height:180px}footer{border-top:1px solid #232b38}
 @media(max-width:620px){nav{font-size:12px;gap:5px}select{max-width:100px}footer{padding:10px}}
 </style>
 <header>
-  <strong><b>▥</b> Lemma Charts</strong>
+  <h1><b aria-hidden="true">▥</b> Lemma Charts</h1>
   <small>SIMULATED · 1 MIN</small>
   <nav>
     <select id="tool" aria-label="Drawing tool"><option value="0">Pointer</option></select>
@@ -23,10 +32,14 @@ button:hover,select:hover{border-color:#51dec3}main{flex:1;min-height:180px}foot
     <button id="stream">Play</button>
   </nav>
 </header>
-<main></main>
-<footer><span id="status">Starting renderer…</span><span>Drag to pan · Scroll or pinch to zoom · Esc for pointer</span></footer>
+<main aria-label="Candlestick chart playground"></main>
+<noscript>Enable JavaScript to explore the candlestick chart. The documentation and source code are available on GitHub.</noscript>
+<footer><span id="status" role="status">Starting renderer…</span><span>Drag to pan · Scroll or pinch to zoom · Esc for pointer</span>
+  <a href="https://github.com/0xfdx/lemma-charts#embed-a-chart">Embed a chart ↗</a>
+  <a href="https://github.com/0xfdx/lemma-charts">GitHub ↗</a>
+</footer>
 <script type="module">
-import {createChart} from '/index.js';
+import {createChart} from './index.js';
 const $ = selector => document.querySelector(selector);
 let seed = 587, price = 140, time = Date.UTC(2026,0,2);
 const random = () => (seed = seed*16807%2147483647)/2147483647;
@@ -78,7 +91,7 @@ $('#average').onclick = e => {
 };
 $('#reset').onclick = chart.reset;
 $('#stream').onclick = e => { playing = !playing; e.target.textContent = playing ? 'Pause' : 'Play'; };
-$('#status').textContent = 'Generated data · No network feed';
+$('#status').textContent = 'Simulated OHLCV · Rust + WebAssembly';
 window.demo = chart;
 </script>
 </html>
