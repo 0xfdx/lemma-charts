@@ -1,0 +1,12 @@
+{
+  "name": "lemma-charts-vanilla-example",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node serve.mjs"
+  },
+  "dependencies": {
+    "lemma-charts": "https://0xfdx.github.io/lemma-charts/lemma-charts.tgz"
+  }
+}

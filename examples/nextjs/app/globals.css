@@ -1,0 +1,7 @@
+body { margin: 0; padding: 20px; background: #0c1017; color: #e9eef8; font: 15px/1.5 system-ui, sans-serif; }
+h1 { font-size: 20px; margin: 0 0 12px; }
+.note { margin: 0 0 12px; color: #9aa7ba; }
+.bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+button, select { font: inherit; color: inherit; background: #161e2a; border: 1px solid #324055; border-radius: 6px; padding: 6px 10px; }
+.frame { box-sizing: border-box; height: 440px; max-width: 100%; border: 1px solid #232b38; border-radius: 8px; overflow: hidden; }
+.chart { height: 100%; }

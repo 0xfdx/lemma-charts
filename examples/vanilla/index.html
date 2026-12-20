@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lemma Charts in plain JavaScript</title>
+    <style>
+      body { margin: 0; padding: 20px; background: #0c1017; color: #e9eef8; font: 15px/1.5 system-ui, sans-serif; }
+      h1 { font-size: 20px; margin: 0 0 12px; }
+      .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+      button, select { font: inherit; color: inherit; background: #161e2a; border: 1px solid #324055; border-radius: 6px; padding: 6px 10px; }
+      .frame { box-sizing: border-box; height: 440px; max-width: 100%; border: 1px solid #232b38; border-radius: 8px; overflow: hidden; }
+      .chart { height: 100%; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Lemma Charts in plain JavaScript</h1>
+      <div class="bar">
+        <button data-testid="toggle">Remove chart</button>
+        <label>Symbol <select data-testid="symbol"></select></label>
+        <button data-testid="size">Narrow</button>
+        <span><output data-testid="count">0</output> candles</span>
+      </div>
+      <div class="frame"></div>
+    </main>
+    <script type="module">
+      // The library comes straight from the installed package. There is no
+      // bundler and no import map. The package finds its WebAssembly file
+      // by itself, because that file sits next to the package's script.
+      import { createChart } from './node_modules/lemma-charts/index.js';
+      import { createFeed, INTERVAL_MS, SYMBOLS } from './feed.js';
+
+      const find = name => document.querySelector(`[data-testid="${name}"]`);
+      const frame = document.querySelector('.frame');
+      const toggle = find('toggle');
+      const symbol = find('symbol');
+      const size = find('size');
+      const count = find('count');
+
+      for (const { id } of SYMBOLS) symbol.add(new Option(id));
+
+      /** The chart, when it is on the page and ready. */
+      let chart = null;
+
+      /** Give the chart its data. The chart stops the old feed by itself when it gets a new one. */
+      function load() {
+        const { seed, price } = SYMBOLS.find(item => item.id === symbol.value);
+        const onCount = candles => { count.textContent = candles; };
+        chart.setSource(createFeed({ seed, price, onCount })).catch(console.error);
+      }
+
+      /** Put a chart into the frame. Returns a function that takes it away again. */
+      function mount() {
+        const container = document.createElement('div');
+        container.className = 'chart';
+        frame.append(container);
+        let gone = false;
+        createChart(container, { intervalMs: INTERVAL_MS }).then(result => {
+          // The user can remove the chart before it is ready. Then the
+          // chart is not needed.
+          if (gone) {
+            result.destroy();
+            return;
+          }
+          chart = result;
+          load();
+        });
+        return () => {
+          gone = true;
+          chart?.destroy(); // stops the feed, removes listeners, frees memory
+          chart = null;
+          container.remove();
+        };
+      }
+
+      /** Takes the chart away. It is `null` while no chart is on the page. */
+      let unmount = mount();
+
+      toggle.addEventListener('click', () => {
+        if (unmount) {
+          unmount();
+          unmount = null;
+        } else {
+          unmount = mount();
+        }
+        toggle.textContent = unmount ? 'Remove chart' : 'Show chart';
+      });
+
+      // A new symbol is a new data source. The chart itself stays.
+      symbol.addEventListener('change', () => {
+        if (chart) load();
+      });
+
+      size.addEventListener('click', () => {
+        const narrow = frame.style.width !== '60%';
+        frame.style.width = narrow ? '60%' : '100%';
+        size.textContent = narrow ? 'Full width' : 'Narrow';
+      });
+    </script>
+  </body>
+</html>

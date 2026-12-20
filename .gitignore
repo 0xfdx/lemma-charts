@@ -4,3 +4,9 @@ node_modules/
 *.tgz
 .DS_Store
 /dist/
+# Build output of the examples
+/examples/*/dist/
+/examples/*/out/
+/examples/*/.next/
+/examples/*/.angular/
+/examples/*/package-lock.json

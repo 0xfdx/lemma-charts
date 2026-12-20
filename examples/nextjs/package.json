@@ -1,0 +1,16 @@
+{
+  "name": "lemma-charts-nextjs-example",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build"
+  },
+  "dependencies": {
+    "lemma-charts": "https://0xfdx.github.io/lemma-charts/lemma-charts.tgz",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

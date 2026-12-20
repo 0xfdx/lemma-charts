@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lemma Charts as a custom element</title>
+    <style>
+      body { margin: 0; padding: 20px; background: #0c1017; color: #e9eef8; font: 15px/1.5 system-ui, sans-serif; }
+      h1 { font-size: 20px; margin: 0 0 12px; }
+      .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+      button, select { font: inherit; color: inherit; background: #161e2a; border: 1px solid #324055; border-radius: 6px; padding: 6px 10px; }
+      /* The two charts sit side by side when there is room, and one under the other when there is not. */
+      .charts { display: flex; flex-wrap: wrap; gap: 12px; max-width: 100%; }
+      .frame { box-sizing: border-box; flex: 1 1 320px; min-width: 0; height: 440px; border: 1px solid #232b38; border-radius: 8px; overflow: hidden; }
+      /* The element is 440px high by itself. Here it fills its frame. */
+      lemma-chart { height: 100%; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Lemma Charts as a custom element</h1>
+      <div class="bar">
+        <button data-testid="toggle">Remove charts</button>
+        <label>Symbol <select data-testid="symbol"></select></label>
+        <button data-testid="size">Narrow</button>
+        <span><output data-testid="count">0</output> candles</span>
+      </div>
+      <div class="charts">
+        <div class="frame"><lemma-chart symbol="ALPHA"></lemma-chart></div>
+        <div class="frame"><lemma-chart symbol="ALPHA"></lemma-chart></div>
+      </div>
+    </main>
+    <script type="module">
+      // This import makes the browser know the `<lemma-chart>` element.
+      import './lemma-chart.js';
+      import { SYMBOLS } from './feed.js';
+
+      const find = name => document.querySelector(`[data-testid="${name}"]`);
+      const wrapper = document.querySelector('.charts');
+      const charts = [...document.querySelectorAll('lemma-chart')];
+      const frames = charts.map(chart => chart.parentElement);
+      const toggle = find('toggle');
+      const symbol = find('symbol');
+      const size = find('size');
+      const count = find('count');
+
+      for (const { id } of SYMBOLS) symbol.add(new Option(id));
+
+      // Take both elements off the page, or put them back. Each element
+      // destroys its chart when it leaves and makes a new one when it returns.
+      toggle.addEventListener('click', () => {
+        const shown = charts[0].isConnected;
+        charts.forEach((chart, i) => shown ? chart.remove() : frames[i].append(chart));
+        toggle.textContent = shown ? 'Show charts' : 'Remove charts';
+      });
+
+      // A new symbol is a new attribute value. Each element gives its chart a new data source.
+      symbol.addEventListener('change', () => {
+        for (const chart of charts) chart.setAttribute('symbol', symbol.value);
+      });
+
+      size.addEventListener('click', () => {
+        const narrow = wrapper.style.width !== '60%';
+        wrapper.style.width = narrow ? '60%' : '100%';
+        size.textContent = narrow ? 'Full width' : 'Narrow';
+      });
+
+      // The number on the page is the candle count of the first chart.
+      charts[0].addEventListener('count', event => { count.textContent = event.detail; });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "lib": ["ES2022", "DOM"],
+
+    // Find packages the way Vite does.
+    "moduleResolution": "bundler",
+    // Lets a file import "./plugin.ts" with its real ending.
+    "allowImportingTsExtensions": true,
+    // A type must be imported with "import type". Vite needs that.
+    "verbatimModuleSyntax": true,
+
+    // All the strict checks.
+    "strict": true,
+    // An item taken from a list by its number can be missing. The code must check.
+    "noUncheckedIndexedAccess": true,
+
+    // Read the types that src/feed.js gives in its comments.
+    "allowJs": true,
+    // Only check. Vite makes the files for the browser.
+    "noEmit": true,
+    // Use no type packages from node_modules/@types. The page does not need them.
+    "types": []
+  },
+  "include": ["src"]
+}
