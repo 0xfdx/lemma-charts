@@ -32,18 +32,33 @@ jobs:
         run: |
           rustup target add wasm32-unknown-unknown
           npm ci
+          npm ci --prefix benchmarks
+          echo "CHROME=$(command -v google-chrome)" >> "$GITHUB_ENV"
       - name: Check formatting and run native tests
         run: |
           cargo fmt --all --check
           cargo test --locked --workspace
+      - name: Run the native Rust example
+        run: cargo run --locked -q -p lemma-chart-core --example svg_chart
       - name: Compile browser library
         run: npm run build
       - name: Test desktop and touch interactions in Chrome
-        run: |
-          export CHROME="$(command -v google-chrome)"
-          node tests/chart.mjs
-      - name: Verify package and build playground
+        run: node tests/chart.mjs
+      - name: Verify package, build site and check links
         run: npm run site
+      - name: Test every site page under the Pages path
+        run: node tests/site.mjs
+      - name: Install the packed file in an empty project
+        run: node tools/consumer-test.mjs dist/lemma-charts.tgz --software
+      - name: Check the benchmark jobs with small data
+        run: node benchmarks/smoke.mjs --software
+      - name: Keep the package for the example checks
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lemma-charts-package
+          path: dist/lemma-charts.tgz
+          if-no-files-found: error
+          retention-days: 1
       - name: Upload tested site
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository == '0xfdx/lemma-charts'
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
@@ -51,8 +66,38 @@ jobs:
           path: dist
           retention-days: 1
 
-  deploy:
+  # Build each framework example outside the repository with the package
+  # from the job above, and test it in Chrome.
+  examples:
     needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        example: [vanilla, typescript, react, nextjs, vue, svelte, angular, web-components]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: lemma-charts-package
+          path: dist
+      - name: Check the ${{ matrix.example }} example
+        env:
+          EXAMPLE: ${{ matrix.example }}
+        run: |
+          npm ci --ignore-scripts
+          export CHROME="$(command -v google-chrome)"
+          node examples/verify.mjs "$EXAMPLE" --software
+
+  deploy:
+    needs: [verify, examples]
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository == '0xfdx/lemma-charts'
     runs-on: ubuntu-latest
     timeout-minutes: 10
