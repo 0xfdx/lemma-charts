@@ -47,13 +47,14 @@ export async function create(el, {follow = false, variant = 'default'} = {}) {
   });
   const scale = chart.timeScale();
   const lines = new Map();
-  let count = 0;
+  let count = 0, lastTime = null;
   return {
     backend: 'canvas2d',
     element: el,
     setData(rows, window) {
       series.setData(rows);
       count = rows.length;
+      lastTime = rows.length ? rows[rows.length - 1].time * 1000 : null;
       if (window) this.setWindow(window.from, window.to);
     },
     // Bar number i is drawn around the whole number i, so half a bar is
@@ -64,9 +65,9 @@ export async function create(el, {follow = false, variant = 'default'} = {}) {
       return range && {from: range.from + 0.5, to: range.to + 0.5};
     },
     update(bar) {
-      const before = series.dataByIndex(count - 1);
       series.update(toRow(bar.time, bar.open, bar.high, bar.low, bar.close));
-      if (!before || before.time !== bar.time / 1000) count++;
+      if (bar.time !== lastTime) count++;
+      lastTime = bar.time;
       return true;
     },
     count: () => count,
@@ -90,6 +91,7 @@ export async function create(el, {follow = false, variant = 'default'} = {}) {
       update(bar) {
         series.update(toRow(bar.time, bar.open, bar.high, bar.low, bar.close));
         count++;
+        lastTime = bar.time;
         for (const item of lines.values()) {
           item.value = item.made.push(bar.close);
           item.line.update({time: bar.time / 1000, value: item.value});

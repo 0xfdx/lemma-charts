@@ -6,7 +6,8 @@
   "type": "module",
   "scripts": {
     "bench": "node run.mjs",
-    "smoke": "node smoke.mjs"
+    "smoke": "node smoke.mjs",
+    "report": "node report.mjs"
   },
   "dependencies": {
     "echarts": "6.1.0",

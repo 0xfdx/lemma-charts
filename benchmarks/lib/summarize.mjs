@@ -22,7 +22,8 @@ export const METRICS = {
     'steady.wasmMb', 'afterDestroy.wasmMb',
     'baseline.rendererRssMb', 'peakRendererRssMb', 'steady.rendererRssMb', 'afterDestroy.rendererRssMb',
     'baseline.gpuRssMb', 'steady.gpuRssMb', 'afterDestroy.gpuRssMb',
-    'growth.heapUsedMb', 'growth.rendererRssMb', 'growth.gpuRssMb'],
+    'growth.heapUsedMb', 'growth.rendererRssMb', 'growth.peakRendererRssMb', 'growth.gpuRssMb',
+    'left.heapUsedMb', 'left.rendererRssMb'],
   startup: ['libraryTransferredBytes', 'libraryRawBytes', 'libraryRequests', 'libraryLoadedMs', 'chartCreatedMs',
     'firstRenderMs', 'firstPictureMs', 'wasmCompileMs']
 };

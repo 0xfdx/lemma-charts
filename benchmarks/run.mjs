@@ -148,16 +148,23 @@ async function memoryJob(opt, base, job) {
     sampling = false;
     await sampler;
     const steady = await measure();
+    // A fast load can end between two samples. The settled size counts as a sample too.
+    if (steady.rendererRssMb > peak) peak = steady.rendererRssMb;
     steady.wasmMb = filled.wasmBytes == null ? null : mb(filled.wasmBytes);
     const shot = await picture(page);
     const gone = await page.evaluate(() => bench.memory.destroy());
     const afterDestroy = await measure();
     afterDestroy.wasmMb = gone.wasmBytes == null ? null : mb(gone.wasmBytes);
+    const round = value => Math.round(value * 10) / 10;
     const growth = Object.fromEntries(['heapUsedMb', 'backingStoreMb', 'rendererRssMb', 'gpuRssMb']
       .filter(name => steady[name] != null)
-      .map(name => [name, Math.round((steady[name] - baseline[name]) * 10) / 10]));
+      .map(name => [name, round(steady[name] - baseline[name])]));
+    if (peak != null) growth.peakRendererRssMb = round(peak - baseline.rendererRssMb);
+    // What stays after destroy(), counted from the size before the chart was made.
+    const left = Object.fromEntries(['heapUsedMb', 'rendererRssMb'].filter(name => afterDestroy[name] != null)
+      .map(name => [name, round(afterDestroy[name] - baseline[name])]));
     return {library, backend: filled.backend, size: job.config.size, baseline, peakRendererRssMb: peak, steady,
-      afterDestroy, growth, picture: shot, check: {count: filled.count, expectedCount: job.config.size, ok: filled.count === job.config.size}};
+      afterDestroy, growth, left, picture: shot, check: {count: filled.count, expectedCount: job.config.size, ok: filled.count === job.config.size}};
   });
 }
 

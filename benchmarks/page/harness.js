@@ -85,7 +85,8 @@ async function open(config, {follow = false, view = 'recent'} = {}) {
   const {work, shown, frameMs} = await painted(chart);
   return {adapter, chart, data, start, range,
     timing: {loadMs, prepareMs, createMs, submitMs, frameMs, workMs: work - start, paintMs: shown - start},
-    base: {library: adapter.info, backend: chart.backend, size: n, seed: config.seed, dataChecksum: checksum(data)}};
+    base: {library: adapter.info, backend: chart.backend, size: n, seed: config.seed, dataChecksum: checksum(data),
+      devicePixelRatio}};
 }
 
 /** What the library holds after the job, next to what it should hold. */
@@ -114,7 +115,7 @@ async function initial(config) {
   const result = {...base, view: config.view, format: config.format ?? 'default', asked: range, window,
     viewReached: reached(window, range), ...timing};
   if (!result.viewReached) result.note = `Asked for ${Math.round(range.to - range.from).toLocaleString('en')} bars on screen. `
-    + `The library showed ${Math.round(window.to - window.from).toLocaleString('en')}.`;
+    + `The library showed ${Math.round(window.to - window.from).toLocaleString('en')} bars.`;
   result.check = check(chart, candleAt(data, config.size - 1), config.size);
   globalThis.__chart = chart;
   return result;
@@ -212,7 +213,7 @@ async function panzoom(config) {
     unfinishedFrames: run.unfinished, parts: byPart,
     endWindow: end, expectedEndWindow: {from: n - NEAR, to: n}, widestWindow: widest, viewReached: allReached};
   if (!allReached) result.note = `The path asks for all ${n.toLocaleString('en')} bars on screen at its widest. `
-    + `The library showed ${Math.round(widest.to - widest.from).toLocaleString('en')}.`;
+    + `The library showed ${Math.round(widest.to - widest.from).toLocaleString('en')} bars.`;
   result.check = check(chart, candleAt(data, n - 1), n);
   result.check.windowOk = !!end && Math.abs(end.to - n) < 2 && Math.abs((end.to - end.from) - NEAR) < NEAR * 0.05;
   globalThis.__chart = chart;
@@ -256,7 +257,9 @@ async function stream(config) {
   }
   requestAnimationFrame(tick);
   await new Promise(resolve => {
-    (function pump() {
+    const again = new MessageChannel();
+    again.port1.onmessage = pump;
+    function pump() {
       const sliceEnd = now() + 8;
       // Apply every update that is due. Stop after 8 ms so frames can be drawn.
       while (applied < total && due(applied) <= now() && now() < sliceEnd && now() - start < durationMs) {
@@ -268,8 +271,12 @@ async function stream(config) {
         applied++;
       }
       if (now() - start >= durationMs || applied >= total) return resolve();
-      setTimeout(pump, 0);
-    })();
+      // Behind: go on at once, but as a new task, like the next message
+      // from a socket. On time: sleep until the next update is due.
+      if (due(applied) <= now()) again.port2.postMessage(0);
+      else setTimeout(pump, due(applied) - now());
+    }
+    pump();
   });
   const elapsed = now() - start;
   chart.flush?.();
