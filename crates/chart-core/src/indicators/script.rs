@@ -10,7 +10,7 @@ pub const MOST_INPUTS: usize = 12;
 pub const MOST_PLOTS: usize = 8;
 pub const MOST_LEVELS: usize = 8;
 /// How many steps of the script language one run may take.
-const MOST_SCRIPT_STEPS: u64 = 200_000;
+pub const MOST_SCRIPT_STEPS: u64 = 200_000;
 /// The longest name of an indicator, a setting or a line.
 const LONGEST_NAME: usize = 40;
 /// How deep scripts may use each other: an indicator that uses one that

@@ -281,7 +281,11 @@ impl Indicators {
     /// The scripts there are, built in and of the user, by name. A script
     /// that uses another indicator finds it here.
     fn library(&self) -> Library {
-        let own = self.scripts.clone();
+        Self::library_of(self.scripts.clone())
+    }
+
+    /// The built-in scripts and these scripts of the user, by name.
+    fn library_of(own: Vec<CustomScript>) -> Library {
         std::rc::Rc::new(move |name: &str| {
             BUILT_IN
                 .iter()
@@ -298,6 +302,22 @@ impl Indicators {
     /// Run a script with the scripts there are.
     fn describe(&self, source: &str, given: &[f64]) -> Result<Described, String> {
         describe_with(source, given, self.library())
+    }
+
+    /// Run a script the way it will run once it is kept under `name`. A
+    /// script it uses then sees this new text under that name, not the old
+    /// one. So a script that uses itself, or two scripts that use each
+    /// other, are found before anything is kept.
+    fn describe_as(&self, name: &str, source: &str) -> Result<Described, String> {
+        let mut scripts = self.scripts.clone();
+        match scripts.iter_mut().find(|script| script.name == name) {
+            Some(script) => script.text = source.to_string(),
+            None => scripts.push(CustomScript {
+                name: name.to_string(),
+                text: source.to_string(),
+            }),
+        }
+        describe_with(source, &[], Self::library_of(scripts))
     }
 
     /// The text of a script, built in or of the user.
@@ -652,7 +672,7 @@ impl Chart {
                 "\"{name}\" is the name of a built-in indicator. Pick another name."
             ));
         }
-        self.indicators.describe(source, &[])?;
+        self.indicators.describe_as(name, source)?;
         let scripts = &mut self.indicators.scripts;
         match scripts.iter().position(|script| script.name == name) {
             Some(place) => scripts[place].text = source.to_string(),
