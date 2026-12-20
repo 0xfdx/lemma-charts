@@ -20,7 +20,7 @@ This repository contains a standalone, browser-based candlestick chart library. 
 
 ## Build and verify
 
-Use stable Rust, Node.js 20 or newer, npm and Chrome or Chromium. Set `CHROME` to the executable path if needed.
+Use stable Rust, Node.js 20.19 or newer, npm and Chrome or Chromium. Set `CHROME` to the executable path if needed.
 
 ```sh
 rustup target add wasm32-unknown-unknown
@@ -30,18 +30,31 @@ cargo test --locked --workspace
 npm run build
 node tests/chart.mjs
 npm run site
+node tests/site.mjs
 ```
 
 The rustup command installs the browser WebAssembly target once per toolchain. Rebuild after Rust edits before running browser tests. After a build, `npm test` runs both native and browser tests. For documentation-only changes, check links, commands and the relevant rendered content.
 
 - Add focused Rust tests for changes to chart math and state. Cover empty inputs, updates at the last timestamp and out-of-order data where relevant.
-- For browser behavior, test desktop and touch interaction, resizing and high pixel density. Use `npm run dev` for the local playground. Open `/?webgl` to force WebGL2.
-- For visible changes, run `node tools/screenshots.mjs` after building, review the four images in `docs/` and commit only intentional changes. Keep the gallery based on actual renders.
-- Keep playground imports relative so the demo works under a GitHub Pages subpath. The site build validates the npm archive and assembles `dist/`. Do not edit or commit generated `pkg/`, `dist/`, `target/`, `node_modules/` or tarballs.
+- For browser behavior, test desktop and touch interaction, resizing and high pixel density. Use `npm run dev` for the local site. The playground is at `/playground/`. Open `/playground/?webgl` to force WebGL2.
+- For visible changes, run `node tools/screenshots.mjs` after building, review the five images in `docs/` and commit only intentional changes. Keep the gallery based on actual renders. Run `node tools/brand.mjs` when the logo or the playground picture changed.
+- Keep playground and site links relative so they work under a GitHub Pages subpath. `npm run site` validates the npm archive, assembles `dist/` and checks every link. `node tests/site.mjs` loads every page under `/lemma-charts/`. Do not edit or commit generated `pkg/`, `dist/`, `target/`, `node_modules/` or tarballs.
+- After changing a drawing tool, an indicator script or a script limit, run `npm run catalog`. The site build fails when `site/data/catalog.json` is stale. It also fails when `site/pages/api.md` misses a member of `index.d.ts`.
+- After changing what the package contains or how it loads, run `node tools/consumer-test.mjs`. It installs the packed file in an empty project outside the repository.
+- After changing an example, run `node examples/verify.mjs <name>`. Edit `examples/shared/feed.js`, never a copy, then run `node examples/verify.mjs --sync`.
+
+## Benchmarks, website and launch material
+
+- The benchmark tool lives in `benchmarks/` with its own `package.json`. Keep its dependencies out of the library package. `node benchmarks/smoke.mjs` checks correctness on small data and never judges speed. Do not add timing limits to CI.
+- Saved results in `docs/benchmarks/results/` are evidence. Never edit them by hand. Add a new folder with `node benchmarks/run.mjs`, then run `node benchmarks/report.mjs <folder>` to update the tables and `docs/benchmarks/latest.json`.
+- Every public performance statement must point at a saved result and name the machine, the browser and the date. Report the jobs where another library is ahead too. Write `unsupported` for a missing feature, never zero.
+- Website pages are in `site/pages/` and are built by `site/build.mjs`. Text must be readable before WebAssembly loads. Load the chart only on pages that show one.
+- Files in `docs/launch/` and `docs/community/` are drafts. Do not post them, open issues from them or change repository settings without the maintainer's approval.
+- Write documentation, comments and commit messages in short sentences with plain words.
 
 ## Git and deployment
 
 - For maintainer work in `0xfdx/lemma-charts`, verify the repository-local author, committer and authenticated push identity are `0xfdx`. Never fall back to another account or change global Git settings. External contributors use their own identities and forks.
 - Stage only intended files and run `git diff --cached --check`. Never commit credentials or local account settings.
 - The [workflow](.github/workflows/ci.yml) verifies pull requests and deploys passing main builds to GitHub Pages. Keep pull requests read-only, grant deployment permissions only to the deploy job and use standard GitHub-hosted runners.
-- The downloadable package is served from Pages. Keep npm and Cargo registry publishing disabled unless the maintainer explicitly requests a release.
+- The downloadable package is served from Pages. Keep npm and Cargo registry publishing disabled unless the maintainer explicitly requests a release. `package.json` keeps `"private": true` until then. The [release dry run](.github/workflows/release-dry-run.yml) never publishes. The steps for a real release are in [docs/RELEASING.md](docs/RELEASING.md).

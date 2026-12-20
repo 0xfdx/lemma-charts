@@ -1,0 +1,62 @@
+name: Report a bug
+description: Something in the chart does not work as it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for the report. A small example that shows the bug helps the most.
+        For a security problem, do not write here. Use the Security tab instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Say what you did, what you saw and what you expected to see.
+      placeholder: I zoomed out on a chart with 5,000 candles and the newest candle was not drawn. I expected to see all candles.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we see it too?
+      description: >
+        Give the smallest code and the smallest set of candles that show the bug.
+        Made-up numbers are best. Remove tokens and private market data.
+      render: js
+      placeholder: |
+        const chart = await createChart(el, {intervalMs: 60_000});
+        chart.setData([{time: 0, open: 1, high: 2, low: 1, close: 2}]);
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version of Lemma Charts
+      description: The commit, or the date you installed the package, or "playground today".
+      placeholder: commit 448de5d, or package installed on 2026-12-20
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and operating system
+      placeholder: Chrome 159 on macOS 27
+    validations:
+      required: true
+  - type: dropdown
+    id: webgl
+    attributes:
+      label: For a drawing bug, does WebGL2 change it?
+      description: "Open the playground with `?webgl` at the end of the address, or create the chart with the option `forceWebGL` set to true."
+      options:
+        - I did not try
+        - The bug is the same with WebGL2
+        - The bug goes away with WebGL2
+        - The bug is only there with WebGL2
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else?
+      description: Screenshots, messages from the browser console, or what you already tried.

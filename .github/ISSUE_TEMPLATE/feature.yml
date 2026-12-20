@@ -1,0 +1,32 @@
+name: Ask for a feature
+description: An idea that would make the chart better for you.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please look at the [roadmap](https://github.com/0xfdx/lemma-charts/blob/main/ROADMAP.md) first. Your idea may already be there.
+        The library stays free of data providers, logins and order handling. Ideas in those areas belong in the host app.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What do you want to do that you can not do today?
+      placeholder: I want to show a line chart of closing prices instead of candles.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How could it work?
+      description: A sketch of the API or of the screen is enough. Other ways you thought about are welcome too.
+      render: js
+  - type: dropdown
+    id: help
+    attributes:
+      label: Would you like to build it?
+      options:
+        - "No"
+        - Yes, with some pointers
+        - Yes, I can send a pull request
+    validations:
+      required: true
