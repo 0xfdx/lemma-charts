@@ -1,0 +1,15 @@
+{
+  "name": "lemma-charts-benchmarks",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Speed and memory tests for Lemma Charts next to other chart libraries. Not part of the library package.",
+  "type": "module",
+  "scripts": {
+    "bench": "node run.mjs",
+    "smoke": "node smoke.mjs"
+  },
+  "dependencies": {
+    "echarts": "6.1.0",
+    "lightweight-charts": "5.4.0"
+  }
+}

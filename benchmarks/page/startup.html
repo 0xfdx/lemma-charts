@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Benchmark startup</title>
+<style>
+  html,body{margin:0;background:#0c1017}
+  #chart{width:1200px;height:600px}
+</style>
+<div id="chart"></div>
+<script type="module">
+// Load one library, make a chart with 1,000 candles and note the time of
+// each step. Times count from the start of the page load.
+const lib = new URLSearchParams(location.search).get('lib');
+const now = () => performance.now();
+const scriptStart = now();
+try {
+  const [{candles}, adapter] = await Promise.all([import('../lib/data.js'), import(`../adapters/${lib}.js`)]);
+  const libraryLoaded = now();
+  const chart = await adapter.create(document.querySelector('#chart'));
+  const chartCreated = now();
+  const rows = adapter.prepare(candles(1000, 1));
+  const submit = now();
+  chart.setData(rows, {from: 800, to: 1000});
+  await chart.settled?.();
+  await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
+  const firstPicture = now();
+  // Extra, for the runner to call after it has counted the downloads: how
+  // long the browser needs to compile the WebAssembly file when it already
+  // has the bytes.
+  window.__compileProbe = async () => {
+    if (lib !== 'lemma') return null;
+    const bytes = await (await fetch('/lemma/pkg/lemma_charts_bg.wasm')).arrayBuffer();
+    const start = now();
+    await WebAssembly.compile(bytes);
+    return now() - start;
+  };
+  window.__startup = {library: adapter.info, backend: chart.backend, scriptStartMs: scriptStart,
+    libraryLoadedMs: libraryLoaded, chartCreatedMs: chartCreated, firstRenderMs: firstPicture - submit,
+    firstPictureMs: firstPicture, count: chart.count()};
+} catch (error) {
+  window.__startup = {error: String(error?.message ?? error)};
+}
+</script>
+</html>

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chart benchmark page</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;padding:16px 20px 40px;background:#0c1017;color:#e9eef8;font:14px/1.5 system-ui,sans-serif}
+  h1{font-size:18px;margin:0 0 4px}
+  p{margin:0 0 12px;color:#9aa4b2;max-width:70ch}
+  form{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:0 0 12px}
+  label{display:grid;gap:3px;font-size:12px;color:#9aa4b2}
+  select,button{font:inherit;color:#e9eef8;background:#161e2a;border:1px solid #324055;border-radius:6px;padding:7px 10px}
+  button{cursor:pointer;background:#1d4f47;border-color:#2c7a6d}
+  button:disabled{opacity:.5;cursor:wait}
+  select:focus-visible,button:focus-visible{outline:2px solid #51dec3;outline-offset:2px}
+  #chart{width:1200px;height:600px;max-width:100%;background:#0c1017;border:1px solid #232b38}
+  #status{min-height:1.5em;color:#51dec3}
+  table{border-collapse:collapse;margin-top:12px}
+  td,th{padding:4px 12px 4px 0;text-align:left;vertical-align:top;border-bottom:1px solid #232b38}
+  th{color:#9aa4b2;font-weight:500}
+  td.num{font-variant-numeric:tabular-nums}
+  details{margin-top:12px}
+  pre{overflow:auto;max-height:320px;background:#11161f;padding:10px;border-radius:6px;font-size:12px}
+</style>
+<h1>Chart benchmark page</h1>
+<p>Pick a library and a job, then press Run. The job uses made-up candles from a fixed seed.
+  The numbers are for this browser and this computer only. For results you want to publish,
+  use the command-line runner. It repeats each job on a fresh page and saves the raw numbers.</p>
+<form id="form">
+  <label>Library
+    <select name="lib">
+      <option value="lemma">Lemma Charts</option>
+      <option value="lightweight">Lightweight Charts</option>
+      <option value="echarts">Apache ECharts</option>
+    </select>
+  </label>
+  <label>Job
+    <select name="workload">
+      <option value="initial">First picture</option>
+      <option value="panzoom">Pan and zoom</option>
+      <option value="stream">Live updates</option>
+      <option value="indicators">Indicator</option>
+      <option value="drawings">1,000 drawings</option>
+    </select>
+  </label>
+  <label>Candles
+    <select name="size">
+      <option>10000</option>
+      <option selected>100000</option>
+      <option>1000000</option>
+    </select>
+  </label>
+  <label>View
+    <select name="view">
+      <option value="recent">Newest 200 bars</option>
+      <option value="all">All bars</option>
+    </select>
+  </label>
+  <label>Updates each second
+    <select name="rate"><option>100</option><option>1000</option></select>
+  </label>
+  <label>Indicator
+    <select name="kind"><option value="sma">SMA 20</option><option value="ema">EMA 20</option><option value="rsi">RSI 14</option></select>
+  </label>
+  <button id="go">Run</button>
+</form>
+<div id="status" role="status">Ready.</div>
+<div id="chart" aria-label="Chart under test"></div>
+<table id="numbers" aria-label="Results"></table>
+<details><summary>Raw result</summary><pre id="raw"></pre></details>
+<script type="module">
+import './harness.js';
+const form = document.querySelector('#form'), status = document.querySelector('#status');
+const fmt = v => typeof v === 'number' ? (Math.round(v * 100) / 100).toLocaleString('en') : String(v);
+function rows(result) {
+  const out = [];
+  for (const [key, value] of Object.entries(result)) {
+    if (value == null || ['library', 'check', 'parts', 'window', 'asked'].includes(key)) continue;
+    if (typeof value === 'object') {
+      if ('median' in value) out.push([key, `median ${fmt(value.median)} · p95 ${fmt(value.p95)} · p99 ${fmt(value.p99)} · max ${fmt(value.max)}  (${value.count} samples)`]);
+      else if ('fps' in value) out.push([key, `${fmt(value.fps)} frames a second · ${value.dropped} dropped`]);
+    } else out.push([key, fmt(value)]);
+  }
+  return out;
+}
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  const data = Object.fromEntries(new FormData(form));
+  const config = {lib: data.lib, workload: data.workload, size: Number(data.size), view: data.view,
+    rate: Number(data.rate), kind: data.kind, durationMs: data.workload === 'stream' ? 10000 : 12000, objects: 1000};
+  if (config.workload === 'drawings') config.size = Math.min(config.size, 100000);
+  document.querySelector('#go').disabled = true;
+  status.textContent = 'Running. Keep this tab in front until it is done…';
+  try {
+    bench.clear();
+    const result = await bench.run(config);
+    status.textContent = result.check?.ok === false ? 'Done, but the check of the data failed. See the raw result.' : 'Done.';
+    const table = document.querySelector('#numbers');
+    table.replaceChildren(...rows(result).map(([name, value]) => {
+      const tr = document.createElement('tr');
+      tr.append(Object.assign(document.createElement('th'), {textContent: name, scope: 'row'}),
+        Object.assign(document.createElement('td'), {textContent: value, className: 'num'}));
+      return tr;
+    }));
+    document.querySelector('#raw').textContent = JSON.stringify(result, null, 2);
+  } catch (error) {
+    status.textContent = 'Failed: ' + (error?.message ?? error);
+  } finally {
+    document.querySelector('#go').disabled = false;
+  }
+});
+</script>
+</html>
