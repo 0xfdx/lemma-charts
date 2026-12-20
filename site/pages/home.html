@@ -1,0 +1,87 @@
+<!--head-->
+<link rel="preload" as="image" href="assets/home-chart.png">
+<script type="module" src="assets/home.js"></script>
+<!--/head-->
+<section class="hero">
+  <div>
+    <h1>Financial charts for the web, built with Rust and WebAssembly</h1>
+    <p class="lead">Lemma Charts is an open-source candlestick chart library for JavaScript and TypeScript. Bring your own data, build your own indicators and run everything in the browser.</p>
+    <div class="row">
+      <a class="btn primary" href="playground/">Open the playground</a>
+      <a class="btn" href="#quick-start">Quick start</a>
+    </div>
+    <p class="muted" style="margin-top:14px;font-size:14.5px">MIT license · No account · Runs in your browser</p>
+  </div>
+  <div>
+    <div class="stage" id="stage">
+      <img src="assets/home-chart.png" width="1200" height="780" alt="A candlestick chart with a parallel channel, a 20-bar moving average and volume bars">
+      <div class="live" id="live"></div>
+    </div>
+    <div class="stage-bar">
+      <button class="btn small" type="button" id="live-play" hidden aria-pressed="false">Start prices</button>
+      <span id="live-status" role="status">A picture of the chart. The live chart loads in a moment.</span>
+      <a href="playground/">Open it on a full page</a>
+    </div>
+  </div>
+</section>
+<p class="muted" style="font-size:14.5px">The chart above is the real library with made-up prices. Drag to pan, scroll or pinch to zoom, and use its toolbar to draw or to add an indicator.</p>
+
+<h2 id="quick-start">Render your first chart</h2>
+<div class="prose">
+<p>Install the package. It is already built, so you do not need Rust.</p>
+<pre><code>npm install https://0xfdx.github.io/lemma-charts/lemma-charts.tgz</code></pre>
+<p>Give a container a height and make the chart.</p>
+<pre><code>&lt;div id="chart" style="height:420px"&gt;&lt;/div&gt;</code></pre>
+<pre><code>import { createChart } from 'lemma-charts';
+
+const chart = await createChart(document.querySelector('#chart'));
+const start = Date.UTC(2026, 0, 1);
+chart.setData(Array.from({ length: 100 }, (_, i) =&gt; ({
+  time: start + i * 60_000,
+  open: 100 + i,
+  high: 102 + i,
+  low: 99 + i,
+  close: 101 + i,
+  volume: 1000 + i
+})));
+chart.addIndicator('rsi');
+// Call chart.destroy() when the view goes away.</code></pre>
+<p>Next: <a href="docs/">read the documentation</a>, or copy a <a href="examples/">working example</a> for your framework.</p>
+</div>
+
+<h2>What you get</h2>
+<ul class="cards">
+  <li class="card"><h3>Your data, your way</h3><p>Hand over candle objects, a packed number array or single prices. Or give the chart a data source with <code>load</code> and <code>subscribe</code>. The library never opens a connection by itself.</p><a class="more" href="docs/#give-it-candles">How data goes in</a></li>
+  <li class="card"><h3>Indicators you can read and write</h3><p>{{indicator_count}} built-in indicators, each a short script you can open. Write your own in the same script language and see it right away.</p><a class="more" href="rhai/">Try the script editor</a></li>
+  <li class="card"><h3>{{tool_count}} drawing tools</h3><p>Trend lines, channels, Fibonacci tools, patterns, shapes, notes and price alerts. Drawings save to JSON, so your app can keep them.</p><a class="more" href="drawing-tools/">See all tools</a></li>
+  <li class="card"><h3>Timeframes without loading again</h3><p>Load one-minute candles once. The chart joins them into 5-minute, hourly or daily candles when the user asks.</p><a class="more" href="docs/#timeframes">How timeframes work</a></li>
+  <li class="card"><h3>Mouse, touch and keyboard</h3><p>Drag, scroll and pinch. The toolbar works on a phone. One option draws rising candles as outlines, so they can be told from falling ones without color.</p><a class="more" href="playground/">Try it on your phone</a></li>
+  <li class="card"><h3>Drawn on the graphics card</h3><p>The engine is Rust compiled to WebAssembly. It draws with WebGPU, and with WebGL2 in browsers that do not have WebGPU yet.</p><a class="more" href="benchmarks/">See the measurements</a></li>
+</ul>
+
+<h2>Measured, with the weak spots too</h2>
+{{bench_highlights}}
+
+<h2>Works with your stack</h2>
+<p>Each of these is a small project you can run and copy. Each one is built and tested on every change.</p>
+<p class="row">
+  <a class="btn small" href="examples/">Plain JavaScript</a>
+  <a class="btn small" href="examples/">TypeScript</a>
+  <a class="btn small" href="examples/">React</a>
+  <a class="btn small" href="examples/">Next.js</a>
+  <a class="btn small" href="examples/">Vue</a>
+  <a class="btn small" href="examples/">Svelte</a>
+  <a class="btn small" href="examples/">Angular</a>
+  <a class="btn small" href="examples/">Web Components</a>
+  <a class="btn small" href="examples/">Rust</a>
+</p>
+
+<h2>What it is not</h2>
+<div class="prose">
+<p>Lemma Charts draws charts. It does not connect to an exchange or a broker, it has no login and it does not place orders. Signal scripts only put marks on the chart. Your app owns the data, the accounts and the trading.</p>
+</div>
+
+<h2>Open source</h2>
+<div class="prose">
+<p>The code is on <a href="{{repo}}">GitHub</a> under the MIT license. The <a href="roadmap/">roadmap</a> says what comes next and where help is welcome. Found a bug or got stuck in the quick start? <a href="{{repo}}/issues/new/choose">Tell us</a>.</p>
+</div>

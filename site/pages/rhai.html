@@ -1,0 +1,152 @@
+<!--head-->
+<style>
+  #lab { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 14px; margin: 18px 0 10px; }
+  #lab .pane { border: 1px solid var(--line); border-radius: 10px; background: var(--panel); padding: 12px; min-width: 0; }
+  #lab .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+  #lab select, #lab input[type=number] { font: inherit; font-size: 14px; color: var(--ink); background: var(--raised); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; }
+  #lab-code { display: block; width: 100%; height: 330px; resize: vertical; font: 13.5px/1.55 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--ink); background: var(--code); border: 1px solid var(--line); border-radius: 8px; padding: 12px; tab-size: 2; white-space: pre; overflow: auto; }
+  #lab-error { margin: 10px 0 0; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--down); color: var(--ink); background: color-mix(in srgb, var(--down) 14%, transparent); font: 13.5px/1.5 ui-monospace, Menlo, monospace; white-space: pre-wrap; }
+  #lab-status { font-size: 14px; color: var(--muted); margin: 10px 0 0; min-height: 1.5em; }
+  #lab-status[data-bad=true] { color: var(--down); }
+  #lab-chart { height: 420px; border-radius: 8px; overflow: hidden; background: #0c1017; }
+  #lab-inputs { display: flex; flex-wrap: wrap; gap: 10px 16px; margin: 10px 0 0; }
+  #lab-inputs label { display: grid; gap: 3px; font-size: 13px; color: var(--muted); }
+  #lab-inputs input { width: 92px; }
+  #lab-signals { margin: 6px 0 0; padding-left: 18px; font: 13.5px/1.6 ui-monospace, Menlo, monospace; }
+  #lab h2.small { font-size: 15px; margin: 14px 0 2px; padding: 0; letter-spacing: 0; }
+  .views { display: none; gap: 8px; margin: 14px 0 0; }
+  @media (max-width: 860px) {
+    #lab { grid-template-columns: 1fr; }
+    .views { display: flex; }
+    #lab[data-view=code] .pane.chart, #lab[data-view=chart] .pane.code { display: none; }
+    #lab-code { height: 280px; }
+    #lab-chart { height: 340px; }
+  }
+  .btn[aria-pressed=true] { border-color: var(--accent); color: var(--accent); }
+</style>
+<script type="module" src="../assets/rhai-playground.js"></script>
+<!--/head-->
+<h1>Write an indicator and see it on the chart</h1>
+<p class="lead">Indicators in Lemma Charts are short scripts in a language called <a href="https://rhai.rs/">Rhai</a>. Change the script below, press Run and look at the chart. Nothing is installed and nothing is sent to a server.</p>
+
+<div class="views" role="group" aria-label="What to show">
+  <button class="btn small" type="button" data-show="code" aria-pressed="true">Code</button>
+  <button class="btn small" type="button" data-show="chart" aria-pressed="false">Chart</button>
+</div>
+
+<div id="lab" data-view="code">
+  <section class="pane code" aria-label="Script editor">
+    <div class="bar">
+      <label for="lab-template" class="muted">Start from</label>
+      <select id="lab-template"></select>
+    </div>
+    <p id="lab-about" class="muted" style="font-size:14.5px"></p>
+    <label for="lab-code" class="skip">The script</label>
+    <textarea id="lab-code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-describedby="lab-status"></textarea>
+    <div class="bar" style="margin:10px 0 0">
+      <button class="btn primary small" type="button" id="lab-run" title="Ctrl+Enter or Cmd+Enter">Run</button>
+      <button class="btn small" type="button" id="lab-reset">Reset</button>
+      <button class="btn small" type="button" id="lab-copy">Copy</button>
+      <button class="btn small" type="button" id="lab-copy-js">Copy as JavaScript</button>
+    </div>
+    <pre id="lab-error" role="alert" hidden></pre>
+    <p id="lab-status" role="status">This page needs JavaScript to run the chart.</p>
+  </section>
+  <section class="pane chart" aria-label="Result">
+    <div id="lab-chart" aria-label="Chart with your indicator"></div>
+    <div class="bar" style="margin:10px 0 0">
+      <button class="btn small" type="button" id="lab-play" aria-pressed="false">Start prices</button>
+      <span class="muted" style="font-size:13.5px">Made-up one-minute candles.</span>
+    </div>
+    <h2 class="small">Settings</h2>
+    <div id="lab-inputs"></div>
+    <p id="lab-inputs-none" class="muted" style="font-size:14px" hidden>This script has no settings. Add one with <code>input("Name", 14, 2, 500)</code>.</p>
+    <h2 class="small">Signals</h2>
+    <p id="lab-signals-count" class="muted" style="font-size:14px;margin:0"></p>
+    <ol id="lab-signals"></ol>
+  </section>
+</div>
+
+<div class="prose">
+
+<h2>What a script has</h2>
+<p>A script has four parts, from top to bottom.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Part</th><th>Example</th><th>What it says</th></tr></thead>
+<tbody>
+<tr><td>1. What it is</td><td><code>indicator("My average");</code></td><td>The name on the chart. Use <code>strategy("Name")</code> for a script that makes signal marks.</td></tr>
+<tr><td>2. Where it goes</td><td><code>pane();</code> or <code>pane(0, 100);</code></td><td>Leave it out to draw over the candles. <code>pane()</code> gives the script its own pane under the candles. Two numbers fix the scale of that pane.</td></tr>
+<tr><td>3. Its settings</td><td><code>let length = input("Length", 14, 2, 500);</code></td><td>A number the user can change: the name, the starting value, the least and the most.</td></tr>
+<tr><td>4. What is drawn</td><td><code>plot(sma(close, length));</code></td><td>One call for each line. A script can draw up to {{limits.plots}} lines.</td></tr>
+</tbody></table></div>
+
+<h2>What a script can use</h2>
+<p>A value in a script is a whole line: one number for each candle. You write <code>close + 1</code> and it is worked out for every candle.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Kind</th><th>Names</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Prices</td><td><code>open</code> <code>high</code> <code>low</code> <code>close</code> <code>volume</code></td><td>The numbers of each candle.</td></tr>
+<tr><td>Math</td><td><code>+</code> <code>-</code> <code>*</code> <code>/</code> <code>max(a, b)</code> <code>min(a, b)</code> <code>abs(a)</code></td><td>Between lines, or a line and a number.</td></tr>
+<tr><td>Over the last bars</td><td><code>sma</code> <code>ema</code> <code>rma</code> <code>sum</code> <code>highest</code> <code>lowest</code> <code>stdev</code></td><td>Each takes a line and a number of bars: <code>ema(close, 20)</code>.</td></tr>
+<tr><td>Earlier bars</td><td><code>prev(line)</code> <code>line[3]</code> <code>change(line)</code></td><td><code>line[3]</code> is the value three bars back. <code>change</code> is the step from the bar before.</td></tr>
+<tr><td>Tests</td><td><code>above(a, b)</code> <code>below(a, b)</code> <code>cross_up(a, b)</code> <code>cross_down(a, b)</code></td><td>Each gives 1 where it is true and 0 where it is not.</td></tr>
+<tr><td>Join tests</td><td><code>both(a, b)</code> <code>either(a, b)</code> <code>not(a)</code></td><td>Also written <code>a &amp; b</code>, <code>a | b</code> and <code>!a</code>.</td></tr>
+<tr><td>Choose</td><td><code>pick(test, yes, no)</code></td><td>Takes <code>yes</code> where the test is true and <code>no</code> where it is not.</td></tr>
+<tr><td>Other indicators</td><td><code>use_indicator("rsi", [14])[0]</code></td><td>The first line of another indicator, with these settings.</td></tr>
+<tr><td>Draw</td><td><code>plot(line, "Name", "#38bdf8")</code> <code>bars(line)</code> <code>histogram(line)</code> <code>level(70)</code></td><td>The name and the color are optional. <code>level</code> draws a level line in a pane.</td></tr>
+<tr><td>Signals</td><td><code>signal("Label", test)</code></td><td>In a <code>strategy</code> script: a mark on each candle where the test is true.</td></tr>
+</tbody></table></div>
+<p>A script can not read files, reach the network or read the clock. It only gets the candles of the chart.</p>
+
+<h2>Settings</h2>
+<p><code>input("Length", 14, 2, 500)</code> makes a whole-number setting that starts at 14 and can go from 2 to 500. Write the starting value with a point, like <code>input("Width", 2.0, 0.1, 10)</code>, for a setting that takes fractions. The chart shows a field for each setting, and code can set them with <code>chart.setInputs(id, [21])</code>. A script can have up to {{limits.inputs}} settings.</p>
+
+<h2>Panes</h2>
+<p>A script with no <code>pane()</code> line is drawn over the candles and shares the price scale. Use this for anything measured in price: averages, bands, channels.</p>
+<p>A script with <code>pane()</code> gets its own pane under the candles. Use this for values on another scale, like RSI or volume. A chart has room for {{limits.panes}} panes.</p>
+
+<h2>Warm-up bars</h2>
+<p>A line has no value until enough candles came before it. <code>sma(close, 20)</code> is empty on the first 19 candles. When one function feeds another, the bars add up: <code>ema(ema(close, 12) - ema(close, 26), 9)</code> needs 26 bars for the slow average and 8 more for the average on top. The chart draws nothing for those first bars. That is normal and not an error.</p>
+
+<h2>Signals</h2>
+<p>A script that starts with <code>strategy("Name")</code> can call <code>signal("Label", test)</code>. The chart then puts a mark with that label on every candle where the test is true. Your app reads the marks like this:</p>
+<pre><code>const count = chart.viewport().count;
+for (const mark of chart.signals(count - 100, count)) {
+  console.log(new Date(mark.time), mark.label, mark.price);
+}</code></pre>
+<p>Each mark has the id of its indicator, the time of the candle, the closing price and the label.</p>
+<div class="note"><p><strong>The newest candle is not finished.</strong> While its price still moves, a test can be true now and false a second later. The mark then goes away again. Press <em>Start prices</em> above with the crossover script to see it. If your app acts on signals, wait until the next candle has started.</p></div>
+<p>Signals are marks and nothing more. The library has no orders, no positions and no account. The four names <code>buy_when</code>, <code>sell_when</code>, <code>close_buy_when</code> and <code>close_sell_when</code> also only make marks.</p>
+
+<h2>Errors</h2>
+<p>When a script is wrong, <code>registerIndicator</code> throws an error with a plain message and the line number. The chart keeps what it showed before. Try it: change <code>sma</code> to <code>smaa</code> above and press Run.</p>
+<p>A script also has limits, so a mistake can not freeze the page:</p>
+<ul>
+<li>It may run for {{limits.scriptSteps}} steps. A loop that never ends is stopped there.</li>
+<li>It may be {{limits.scriptCharacters}} characters long.</li>
+<li>It may look back {{limits.lookBackBars}} bars.</li>
+<li>An indicator may use another one, but not itself and not in a circle.</li>
+</ul>
+
+<h2>Use your script in an app</h2>
+<p>Press <em>Copy as JavaScript</em> above, or write it by hand:</p>
+<pre><code>chart.registerIndicator('my_script', `
+  indicator("My average");
+  let length = input("Length", 20, 2, 500);
+  plot(sma(close, length));
+`);
+const id = chart.addIndicator('my_script');
+chart.setInputs(id, [50]);</code></pre>
+<p>The chart keeps scripts only as long as it lives. Save the text in your own storage and register it again on the next start. <code>chart.scripts()</code> lists what is registered.</p>
+
+<h2>Scripts from other people</h2>
+<p>A script is code. The engine limits what it can do, but only run scripts you trust. This page never runs a script from a link. A link can only name one of the ready-made scripts, like <a href="?example=breakout">?example=breakout</a>. If you build sharing into your app, show the script and ask the user before it runs.</p>
+
+<h2>Learn more</h2>
+<ul>
+<li>The <a href="../indicators/">built-in indicators</a> are scripts too. Their source is on that page.</li>
+<li>The <a href="../api/#chart-indicators-and-scripts">API reference</a> lists the calls for indicators and scripts.</li>
+<li>The <a href="https://rhai.rs/book/">Rhai book</a> describes the language. Lemma Charts uses a small part of it.</li>
+</ul>
+
+</div>

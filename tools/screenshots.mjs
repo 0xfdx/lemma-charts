@@ -19,7 +19,7 @@ try {
   ]) {
     const mobile = width < 500;
     const page = await browser.newPage({viewport:{width,height},hasTouch:mobile,deviceScaleFactor:mobile?2:1});
-    await page.goto('http://127.0.0.1:'+server.address().port+'/?webgl');
+    await page.goto('http://127.0.0.1:'+server.address().port+'/playground/?webgl');
     await page.waitForFunction(()=>window.demo?.viewport().count===91000);
     if (name==='playground') await page.click('#draw-tools-toggle');
     if (name==='signals') {

@@ -1,0 +1,315 @@
+{
+  "tools": [
+    {"name": "Lines", "sections": [
+      {"name": "Lines", "tools": [
+          {"number": 1, "name": "Trend line", "about": "", "keys": "Alt+T", "onePoint": false, "freehand": false},
+          {"number": 4, "name": "Ray", "about": "a line that goes on past its second point", "keys": "", "onePoint": false, "freehand": false},
+          {"number": 58, "name": "Info line", "about": "a line that says how far its ends are apart: in price, percent, bars and time, and its angle", "keys": "", "onePoint": false, "freehand": false},
+          {"number": 8, "name": "Extended line", "about": "a line that goes on past both of its points", "keys": "", "onePoint": false, "freehand": false},
+          {"number": 59, "name": "Trend angle", "about": "a line with the angle it has on the screen", "keys": "", "onePoint": false, "freehand": false},
+          {"number": 2, "name": "Horizontal line", "about": "", "keys": "Alt+H", "onePoint": true, "freehand": false},
+          {"number": 7, "name": "Horizontal ray", "about": "a level line that starts at one point and goes on to the right", "keys": "Alt+J", "onePoint": true, "freehand": false},
+          {"number": 3, "name": "Vertical line", "about": "", "keys": "Alt+V", "onePoint": true, "freehand": false},
+          {"number": 9, "name": "Cross line", "about": "a level line and an upright line through one point", "keys": "Alt+C", "onePoint": true, "freehand": false}
+        ]},
+      {"name": "Channels", "tools": [
+          {"number": 39, "name": "Parallel channel", "about": "three clicks: two for a line, one for the width. Two lines side by side, with a dashed line in the middle.", "keys": "", "onePoint": false, "freehand": false},
+          {"number": 40, "name": "Regression trend", "about": "two clicks: a first bar and a last bar. The straight line that fits their closing prices best, with a line two standard deviations over it and one under it.", "keys": "", "onePoint": false, "freehand": false},
+          {"number": 41, "name": "Flat top/bottom", "about": "three clicks: two for a sloped line, one for the price of a level line over the same bars", "keys": "", "onePoint": false, "freehand": false},
+          {"number": 42, "name": "Disjoint channel", "about": "three clicks: two for a line, one for the end of a second line that leans the other way", "keys": "", "onePoint": false, "freehand": false}
+        ]},
+      {"name": "Pitchforks", "tools": [
+          {"number": 43, "name": "Pitchfork", "about": "three clicks: the start of a move, its end, and the end of the pullback. A middle line from the start, with lines beside it.", "keys": "", "onePoint": false, "freehand": false},
+          {"number": 44, "name": "Schiff pitchfork", "about": "a pitchfork whose middle line starts at the bar of the first point, at the price halfway to the second", "keys": "", "onePoint": false, "freehand": false},
+          {"number": 45, "name": "Modified Schiff pitchfork", "about": "a pitchfork whose middle line starts halfway between the first two points", "keys": "", "onePoint": false, "freehand": false},
+          {"number": 46, "name": "Inside pitchfork", "about": "a pitchfork whose lines aim from halfway between the first two points at the third", "keys": "", "onePoint": false, "freehand": false}
+        ]}
+    ]},
+    {"name": "Fibonacci and Gann", "sections": [
+      {"name": "Fibonacci", "tools": [
+          {"number": 10, "name": "Fib retracement", "about": "levels between the start and the end of a move", "keys": "Alt+F", "onePoint": false, "freehand": false},
+          {"number": 14, "name": "Trend-based fib extension", "about": "three clicks: the start and the end of a move, then the end of the pullback. Levels for how far the next move can go.", "keys": "", "onePoint": false, "freehand": false},
+          {"number": 15, "name": "Fib channel", "about": "three clicks: two for a trend line, one for the width. Lines beside the trend line at the Fibonacci ratios.", "keys": "", "onePoint": false, "freehand": false},
+          {"number": 16, "name": "Fib time zone", "about": "upright lines at 1, 2, 3, 5, 8, 13 and so on times a length of time", "keys": "", "onePoint": false, "freehand": false},
+          {"number": 17, "name": "Fib speed resistance fan", "about": "lines from one point through the Fibonacci levels of a move", "keys": "", "onePoint": false, "freehand": false},
+          {"number": 18, "name": "Trend-based fib time", "about": "three clicks: two for a length of time, one for where to count from. Upright lines at the Fibonacci ratios of that length.", "keys": "", "onePoint": false, "freehand": false},
+          {"number": 19, "name": "Fib circles", "about": "circles around the first point. The circle of 1 goes through the second point.", "keys": "", "onePoint": false, "freehand": false},
+          {"number": 20, "name": "Fib spiral", "about": "a spiral around the first point that goes through the second", "keys": "", "onePoint": false, "freehand": false},
+          {"number": 21, "name": "Fib speed resistance arcs", "about": "half circles around the first point, on the side of the second", "keys": "", "onePoint": false, "freehand": false},
+          {"number": 22, "name": "Fib wedge", "about": "three clicks: the tip, then a point on each side. Arcs between the two sides.", "keys": "", "onePoint": false, "freehand": false},
+          {"number": 23, "name": "Pitchfan", "about": "three clicks: the start, then the two ends of the far line. Lines from the start through parts of that line.", "keys": "", "onePoint": false, "freehand": false}
+        ]},
+      {"name": "Gann", "tools": [
+          {"number": 24, "name": "Gann box", "about": "a box with lines at parts of its height and of its width", "keys": "", "onePoint": false, "freehand": false},
+          {"number": 25, "name": "Gann square fixed", "about": "a square of 5 by 5 fields with lines and arcs from its first corner. It stays a square.", "keys": "", "onePoint": false, "freehand": false},
+          {"number": 26, "name": "Gann square", "about": "5 by 5 fields with lines and arcs from the first corner, with any height and width", "keys": "", "onePoint": false, "freehand": false},
+          {"number": 27, "name": "Gann fan", "about": "lines from the first point at set slopes. The line of 1/1 goes through the second point.", "keys": "", "onePoint": false, "freehand": false}
+        ]}
+    ]},
+    {"name": "Patterns", "sections": [
+      {"name": "Chart patterns", "tools": [
+          {"number": 28, "name": "XABCD pattern", "about": "five clicks: X, A, B, C, D. It shows how the moves compare.", "keys": "", "onePoint": false, "freehand": false},
+          {"number": 29, "name": "Cypher pattern", "about": "five clicks: X, A, B, C, D, with the ratios of the cypher pattern", "keys": "", "onePoint": false, "freehand": false},
+          {"number": 30, "name": "Head and shoulders", "about": "seven clicks: the start, the left shoulder, the neckline, the head, the neckline, the right shoulder, the end", "keys": "", "onePoint": false, "freehand": false},
+          {"number": 31, "name": "ABCD pattern", "about": "four clicks: A, B, C, D. It shows how the moves compare.", "keys": "", "onePoint": false, "freehand": false},
+          {"number": 32, "name": "Triangle pattern", "about": "four clicks: A, B, C, D. Two lines that run together.", "keys": "", "onePoint": false, "freehand": false},
+          {"number": 33, "name": "Three drives pattern", "about": "seven clicks: three moves the same way, with a pullback after each", "keys": "", "onePoint": false, "freehand": false}
+        ]},
+      {"name": "Elliott waves", "tools": [
+          {"number": 34, "name": "Elliott impulse wave (1·2·3·4·5)", "about": "six clicks: 0, 1, 2, 3, 4, 5", "keys": "", "onePoint": false, "freehand": false},
+          {"number": 35, "name": "Elliott correction wave (A·B·C)", "about": "four clicks: 0, A, B, C", "keys": "", "onePoint": false, "freehand": false},
+          {"number": 36, "name": "Elliott triangle wave (A·B·C·D·E)", "about": "six clicks: 0, A, B, C, D, E", "keys": "", "onePoint": false, "freehand": false},
+          {"number": 37, "name": "Elliott double combo wave (W·X·Y)", "about": "four clicks: 0, W, X, Y", "keys": "", "onePoint": false, "freehand": false},
+          {"number": 38, "name": "Elliott triple combo wave (W·X·Y·X·Z)", "about": "six clicks: 0, W, X, Y, X, Z", "keys": "", "onePoint": false, "freehand": false}
+        ]},
+      {"name": "Cycles", "tools": [
+          {"number": 60, "name": "Cyclic lines", "about": "two clicks: the first line and the second. Upright lines follow with the same gap.", "keys": "", "onePoint": false, "freehand": false},
+          {"number": 61, "name": "Time cycles", "about": "two clicks: where the first half circle starts and where it ends. The others follow with the same width.", "keys": "", "onePoint": false, "freehand": false},
+          {"number": 62, "name": "Sine line", "about": "two clicks: a high or a low of the wave, then the next turn the other way", "keys": "", "onePoint": false, "freehand": false}
+        ]}
+    ]},
+    {"name": "Shapes", "sections": [
+      {"name": "Shapes", "tools": [
+          {"number": 5, "name": "Box", "about": "", "keys": "Alt+Shift+R", "onePoint": false, "freehand": false},
+          {"number": 53, "name": "Rotated rectangle", "about": "three clicks: the middles of two sides that lie across from each other, then a point for the width. A box that can lean.", "keys": "", "onePoint": false, "freehand": false},
+          {"number": 54, "name": "Path", "about": "a line through as many points as you click, with an arrow head at its end. Click the last point again to end it.", "keys": "", "onePoint": false, "freehand": false},
+          {"number": 50, "name": "Circle", "about": "two clicks: the middle, then a point on the circle", "keys": "", "onePoint": false, "freehand": false},
+          {"number": 51, "name": "Ellipse", "about": "three clicks: the two ends, then a point for the width", "keys": "", "onePoint": false, "freehand": false},
+          {"number": 55, "name": "Polyline", "about": "a shape with as many corners as you click. Click the first point to close it.", "keys": "", "onePoint": false, "freehand": false},
+          {"number": 52, "name": "Triangle", "about": "three clicks: one for each corner", "keys": "", "onePoint": false, "freehand": false},
+          {"number": 56, "name": "Arc", "about": "three clicks: the two ends, then a point for how far it bends", "keys": "", "onePoint": false, "freehand": false},
+          {"number": 57, "name": "Curve", "about": "two clicks: the two ends. Then pull the point in the middle to bend it.", "keys": "", "onePoint": false, "freehand": false},
+          {"number": 73, "name": "Double curve", "about": "two clicks: the two ends. Then pull the two points on the line to bend it like an S.", "keys": "", "onePoint": false, "freehand": false}
+        ]},
+      {"name": "Brushes", "tools": [
+          {"number": 47, "name": "Brush", "about": "press and draw a line by hand. The brush stays on for the next line.", "keys": "", "onePoint": false, "freehand": true},
+          {"number": 48, "name": "Highlighter", "about": "press and draw a wide see-through line by hand", "keys": "", "onePoint": false, "freehand": true}
+        ]},
+      {"name": "Arrows", "tools": [
+          {"number": 65, "name": "Arrow marker", "about": "a wide arrow from the first point to the second", "keys": "", "onePoint": false, "freehand": false},
+          {"number": 49, "name": "Arrow", "about": "a line with an arrow head at its second point", "keys": "", "onePoint": false, "freehand": false},
+          {"number": 66, "name": "Arrow mark up", "about": "a small arrow under a point that shows up at it", "keys": "", "onePoint": true, "freehand": false},
+          {"number": 67, "name": "Arrow mark down", "about": "a small arrow over a point that shows down at it", "keys": "", "onePoint": true, "freehand": false}
+        ]}
+    ]},
+    {"name": "Plan and measure", "sections": [
+      {"name": "Forecasting", "tools": [
+          {"number": 11, "name": "Long or short position", "about": "an entry, a target and a stop, with the reward for the risk.", "keys": "", "onePoint": false, "freehand": false}
+        ]},
+      {"name": "Measurers", "tools": [
+          {"number": 63, "name": "Price range", "about": "how far two prices are apart, in price and in percent", "keys": "", "onePoint": false, "freehand": false},
+          {"number": 64, "name": "Date range", "about": "how far two times are apart, in bars and in time", "keys": "", "onePoint": false, "freehand": false},
+          {"number": 13, "name": "Measure", "about": "how far two points are apart, in price, percent, bars and time", "keys": "", "onePoint": false, "freehand": false}
+        ]}
+    ]},
+    {"name": "Marks", "sections": [
+      {"name": "Alerts", "tools": [
+          {"number": 6, "name": "Alert", "about": "tells you when the price crosses it, while this page is open", "keys": "", "onePoint": true, "freehand": false}
+        ]},
+      {"name": "Text and notes", "tools": [
+          {"number": 12, "name": "Text", "about": "a short text at a place on the chart", "keys": "", "onePoint": true, "freehand": false},
+          {"number": 68, "name": "Note", "about": "a small mark with a text. The text shows while the pointer is on the mark.", "keys": "", "onePoint": true, "freehand": false},
+          {"number": 69, "name": "Pin", "about": "a pin with a text. The text shows while the pointer is on the pin.", "keys": "", "onePoint": true, "freehand": false},
+          {"number": 70, "name": "Callout", "about": "two clicks: the point it is about, then the place of the text. A text in a box with a line to that point.", "keys": "", "onePoint": false, "freehand": false},
+          {"number": 71, "name": "Price label", "about": "a box that shows the price of its point", "keys": "", "onePoint": true, "freehand": false},
+          {"number": 72, "name": "Flag mark", "about": "a small flag that stands on a point", "keys": "", "onePoint": true, "freehand": false}
+        ]}
+    ]}
+  ],
+  "indicators": [
+    {
+      "name": "volume",
+      "title": "Volume",
+      "label": "Volume",
+      "about": "How much was traded in each bar. In its own pane.",
+      "place": "pane",
+      "warmup": 1,
+      "inputs": [],
+      "plots": [
+        {"name": "Volume", "kind": "bars"}
+      ],
+      "signals": [],
+      "levels": [],
+      "source": "// How much was traded in each bar. In its own pane.\nindicator(\"Volume\");\npane();\nbars(volume);\n"
+    },
+    {
+      "name": "sma",
+      "title": "SMA",
+      "label": "SMA 20",
+      "about": "Simple moving average: the mean of the last closing prices.",
+      "place": "price",
+      "warmup": 20,
+      "inputs": [
+        {"name": "Length", "start": 20, "least": 2, "most": 500, "whole": true}
+      ],
+      "plots": [
+        {"name": "SMA", "kind": "line"}
+      ],
+      "signals": [],
+      "levels": [],
+      "source": "// Simple moving average: the mean of the last closing prices.\nindicator(\"SMA\");\nlet length = input(\"Length\", 20, 2, 500);\nplot(sma(close, length));\n"
+    },
+    {
+      "name": "ema",
+      "title": "EMA",
+      "label": "EMA 20",
+      "about": "A moving average that follows the newest prices more closely.",
+      "place": "price",
+      "warmup": 20,
+      "inputs": [
+        {"name": "Length", "start": 20, "least": 2, "most": 500, "whole": true}
+      ],
+      "plots": [
+        {"name": "EMA", "kind": "line"}
+      ],
+      "signals": [],
+      "levels": [],
+      "source": "// A moving average that follows the newest prices more closely.\nindicator(\"EMA\");\nlet length = input(\"Length\", 20, 2, 500);\nplot(ema(close, length));\n"
+    },
+    {
+      "name": "bollinger",
+      "title": "BB",
+      "label": "BB 20 2",
+      "about": "Bollinger Bands: a moving average with a band over it and one under it.",
+      "place": "price",
+      "warmup": 20,
+      "inputs": [
+        {"name": "Length", "start": 20, "least": 2, "most": 500, "whole": true},
+        {"name": "Width", "start": 2, "least": 0.1, "most": 10, "whole": false}
+      ],
+      "plots": [
+        {"name": "Middle", "kind": "line"},
+        {"name": "Upper", "kind": "line"},
+        {"name": "Lower", "kind": "line"}
+      ],
+      "signals": [],
+      "levels": [],
+      "source": "// Bollinger Bands: a moving average with a band over it and one under it.\nindicator(\"BB\");\nlet length = input(\"Length\", 20, 2, 500);\nlet width = input(\"Width\", 2.0, 0.1, 10);\n\nlet middle = sma(close, length);\n// How far the last closing prices are spread around their mean.\nlet off = stdev(close, length) * width;\n\nplot(middle, \"Middle\", \"#fb923c\");\nplot(middle + off, \"Upper\", \"#38bdf8\");\nplot(middle - off, \"Lower\", \"#38bdf8\");\n"
+    },
+    {
+      "name": "rsi",
+      "title": "RSI",
+      "label": "RSI 14",
+      "about": "Relative strength index, from 0 to 100. In its own pane.",
+      "place": "pane 0 to 100",
+      "warmup": 15,
+      "inputs": [
+        {"name": "Length", "start": 14, "least": 2, "most": 500, "whole": true}
+      ],
+      "plots": [
+        {"name": "RSI", "kind": "line"}
+      ],
+      "signals": [],
+      "levels": [70, 30],
+      "source": "// Relative strength index, from 0 to 100. In its own pane.\nindicator(\"RSI\");\npane(0, 100);\nlet length = input(\"Length\", 14, 2, 500);\n\n// How much the closing price rose or fell from one bar to the next.\nlet step = change(close);\nlet rise = rma(max(step, 0), length);\nlet fall = rma(max(-step, 0), length);\n\n// The part of the moves that went up. A price that did not move at all\n// sits in the middle.\nplot(pick(above(rise + fall, 0), 100 * rise / (rise + fall), 50));\nlevel(70);\nlevel(30);\n"
+    },
+    {
+      "name": "macd",
+      "title": "MACD",
+      "label": "MACD 12 26 9",
+      "about": "MACD: the gap between a fast and a slow moving average. In its own pane.",
+      "place": "pane",
+      "warmup": 34,
+      "inputs": [
+        {"name": "Fast", "start": 12, "least": 2, "most": 200, "whole": true},
+        {"name": "Slow", "start": 26, "least": 2, "most": 400, "whole": true},
+        {"name": "Signal", "start": 9, "least": 2, "most": 100, "whole": true}
+      ],
+      "plots": [
+        {"name": "Histogram", "kind": "histogram"},
+        {"name": "MACD", "kind": "line"},
+        {"name": "Signal", "kind": "line"}
+      ],
+      "signals": [],
+      "levels": [0],
+      "source": "// MACD: the gap between a fast and a slow moving average. In its own pane.\nindicator(\"MACD\");\npane();\nlet fast = input(\"Fast\", 12, 2, 200);\nlet slow = input(\"Slow\", 26, 2, 400);\nlet smooth = input(\"Signal\", 9, 2, 100);\n\nlet gap = ema(close, fast) - ema(close, slow);\nlet signal = ema(gap, smooth);\n\n// The bars show how far the gap is from its own average.\nhistogram(gap - signal, \"Histogram\");\nplot(gap, \"MACD\");\nplot(signal, \"Signal\");\nlevel(0);\n"
+    },
+    {
+      "name": "stochastic",
+      "title": "Stoch",
+      "label": "Stoch 14 3 3",
+      "about": "Stochastic: where the close sits between the lowest and the highest price of the last bars, from 0 to 100. In its own pane.",
+      "place": "pane 0 to 100",
+      "warmup": 18,
+      "inputs": [
+        {"name": "Length", "start": 14, "least": 1, "most": 500, "whole": true},
+        {"name": "Smooth", "start": 3, "least": 1, "most": 100, "whole": true},
+        {"name": "Signal", "start": 3, "least": 1, "most": 100, "whole": true}
+      ],
+      "plots": [
+        {"name": "%K", "kind": "line"},
+        {"name": "%D", "kind": "line"}
+      ],
+      "signals": [],
+      "levels": [80, 20],
+      "source": "// Stochastic: where the close sits between the lowest and the highest price of the last bars, from 0 to 100. In its own pane.\nindicator(\"Stoch\");\npane(0, 100);\nlet length = input(\"Length\", 14, 1, 500);\nlet smooth = input(\"Smooth\", 3, 1, 100);\nlet slow = input(\"Signal\", 3, 1, 100);\n\nlet bottom = lowest(low, length);\nlet top = highest(high, length);\nlet fast = sma(100 * (close - bottom) / (top - bottom), smooth);\n\nplot(fast, \"%K\");\nplot(sma(fast, slow), \"%D\");\nlevel(80);\nlevel(20);\n"
+    },
+    {
+      "name": "ma_cross",
+      "title": "MA cross",
+      "label": "MA cross 10 30",
+      "about": "Mark crossings of two exponential moving averages.",
+      "place": "price",
+      "warmup": 31,
+      "inputs": [
+        {"name": "Fast", "start": 10, "least": 2, "most": 200, "whole": true},
+        {"name": "Slow", "start": 30, "least": 3, "most": 400, "whole": true}
+      ],
+      "plots": [
+        {"name": "Fast", "kind": "line"},
+        {"name": "Slow", "kind": "line"}
+      ],
+      "signals": ["Cross up", "Cross down"],
+      "levels": [],
+      "source": "// Mark crossings of two exponential moving averages.\nstrategy(\"MA cross\");\nlet fast = input(\"Fast\", 10, 2, 200);\nlet slow = input(\"Slow\", 30, 3, 400);\nlet a = ema(close, fast);\nlet b = ema(close, slow);\nsignal(\"Cross up\", cross_up(a,b));\nsignal(\"Cross down\", cross_down(a,b));\nplot(a,\"Fast\");\nplot(b,\"Slow\");\n"
+    },
+    {
+      "name": "breakout",
+      "title": "Breakout",
+      "label": "Breakout 20",
+      "about": "Mark closes outside the previous range.",
+      "place": "price",
+      "warmup": 21,
+      "inputs": [
+        {"name": "Length", "start": 20, "least": 2, "most": 500, "whole": true}
+      ],
+      "plots": [
+        {"name": "High", "kind": "line"},
+        {"name": "Low", "kind": "line"}
+      ],
+      "signals": ["Above range", "Below range"],
+      "levels": [],
+      "source": "// Mark closes outside the previous range.\nstrategy(\"Breakout\");\nlet length = input(\"Length\", 20, 2, 500);\nlet top = highest(high,length)[1];\nlet bottom = lowest(low,length)[1];\nsignal(\"Above range\",above(close,top));\nsignal(\"Below range\",below(close,bottom));\nplot(top,\"High\");\nplot(bottom,\"Low\");\n"
+    },
+    {
+      "name": "atr",
+      "title": "ATR",
+      "label": "ATR 14",
+      "about": "Average true range: how far the price moves in one bar, on average. In its own pane.",
+      "place": "pane",
+      "warmup": 15,
+      "inputs": [
+        {"name": "Length", "start": 14, "least": 1, "most": 500, "whole": true}
+      ],
+      "plots": [
+        {"name": "ATR", "kind": "line"}
+      ],
+      "signals": [],
+      "levels": [],
+      "source": "// Average true range: how far the price moves in one bar, on average. In its own pane.\nindicator(\"ATR\");\npane();\nlet length = input(\"Length\", 14, 1, 500);\n\n// The range of a bar, with the jump from the close of the bar before.\nlet before = close[1];\nlet range = max(high - low, max(abs(high - before), abs(low - before)));\nplot(rma(range, length));\n"
+    }
+  ],
+  "limits": {
+    "scriptCharacters": 20000,
+    "scriptSteps": 200000,
+    "planSteps": 400,
+    "lookBackBars": 5000,
+    "inputs": 12,
+    "plots": 8,
+    "levels": 8,
+    "indicatorsOnChart": 12,
+    "panes": 4,
+    "savedScripts": 40
+  },
+  "scriptHelp": "A script has four parts, from top to bottom.\n\n1. What it is       indicator(\"Name\");\n                    pane();  or  pane(0, 100);   for a pane of its own\n2. Its settings     let length = input(\"Length\", 14, 2, 500);\n3. Its lines        open  high  low  close  volume   with  + - * /\n                    sma  ema  rma  sum  highest  lowest  stdev   (line, bars)\n                    prev(line)  line[1]  change(line)  max  min  abs\n                    above(a, b)  below(a, b)  pick(test, yes, no)\n                    use_indicator(\"rsi\", [14])[0]   the line of another indicator\n4. What is drawn    plot(line);  plot(line, \"Name\", \"#38bdf8\");\n                    bars(line);  histogram(line);  level(70);"
+}

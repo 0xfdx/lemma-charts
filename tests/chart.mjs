@@ -15,7 +15,7 @@ try {
       hasTouch:mobile, deviceScaleFactor:mobile?2:1});
     const errors = [];
     page.on('pageerror',e=>{console.error(e); errors.push(e.message);});
-    await page.goto('http://127.0.0.1:'+server.address().port+(mobile?'/?webgl':'/'));
+    await page.goto('http://127.0.0.1:'+server.address().port+(mobile?'/playground/?webgl':'/playground/'));
     await page.waitForFunction(()=>window.demo?.viewport().count===91000,null,{timeout:12000});
     const box = await page.locator('div[aria-label="Candlestick chart"]').boundingBox();
     const view = () => page.evaluate(()=>demo.viewport());

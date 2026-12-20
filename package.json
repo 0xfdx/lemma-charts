@@ -1,7 +1,7 @@
 {
   "name": "lemma-charts",
   "version": "0.1.0",
-  "description": "Open-source JavaScript candlestick charts with TypeScript types, Rust and WebAssembly. Stream OHLCV data, draw trend lines and build custom indicators.",
+  "description": "Open-source JavaScript candlestick chart library with TypeScript types, Rust and WebAssembly. Stream OHLCV data, draw on charts and build custom indicators with WebGPU or WebGL2.",
   "private": true,
   "type": "module",
   "exports": {
@@ -26,10 +26,13 @@
     "postbuild": "node tools/check-package.mjs",
     "prepack": "node tools/check-package.mjs",
     "site": "node tools/site.mjs",
+    "catalog": "cargo run --locked -q -p lemma-chart-core --example catalog > site/data/catalog.json",
+    "check:links": "node tools/check-links.mjs dist",
     "bench": "node benchmarks/run.mjs",
     "bench:smoke": "node benchmarks/smoke.mjs"
   },
   "devDependencies": {
+    "marked": "18.4.2",
     "playwright-core": "^1.58.2",
     "wasm-pack": "^0.15.1"
   },
@@ -44,15 +47,18 @@
   },
   "keywords": [
     "candlestick-chart",
-    "financial-charts",
-    "ohlcv",
-    "technical-analysis",
     "charting-library",
+    "data-visualization",
+    "drawing-tools",
+    "financial-charts",
     "javascript",
-    "typescript",
+    "ohlcv",
     "rust",
+    "technical-analysis",
+    "technical-indicators",
+    "typescript",
     "webassembly",
-    "webgpu",
-    "webgl2"
+    "webgl2",
+    "webgpu"
   ]
 }
