@@ -1,0 +1,41 @@
+# Changelog
+
+Changes that a user of the library can notice are listed here, newest first. The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The version numbers follow the rules in [docs/VERSIONING.md](docs/VERSIONING.md).
+
+There is no tagged release yet. The package on GitHub Pages is built from the `main` branch and carries the version number 0.1.0.
+
+## Unreleased
+
+### Added
+
+- A benchmark tool in `benchmarks/` that compares Lemma Charts with Lightweight Charts and Apache ECharts on the same made-up data, with saved raw results.
+- Runnable examples for plain JavaScript, TypeScript, React, Next.js, Vue, Svelte, Angular, Web Components and native Rust.
+- A static website with documentation, an API reference, lists of indicators and drawing tools, and a page to try Rhai scripts.
+- A logo, a favicon and a preview picture for links.
+- Issue forms, a pull request checklist, a security policy, a roadmap and release rules.
+- A dry-run release workflow that builds the package once, tests that exact file and writes release notes. It does not publish.
+
+### Fixed
+
+- A script that uses itself, or two scripts that use each other, is now refused with a message. Before, such a script was saved and its indicator dropped off the chart.
+
+### Changed
+
+- The README starts with a short example and moves the build steps for contributors lower down.
+- The local playground now opens at `/playground/`. The home page of the website is at `/`.
+
+## 0.1.0
+
+The first public version of the library on `main`.
+
+### Added
+
+- Candlestick charts drawn with WebGPU, with WebGL2 when WebGPU is missing.
+- `createChart` with candles as objects or as a packed `Float64Array`, `setData`, `prepend`, `update`, `tick` and `setSource`.
+- Pan, zoom and pinch with mouse and touch.
+- Timeframe switching from the loaded bars, auto scroll, chart shift and scroll markers.
+- 73 drawing tools with a toolbar, undo and redo, and save and load as JSON.
+- Built-in indicators: SMA, EMA, Bollinger Bands, RSI, MACD, Stochastic, ATR and Volume.
+- Rhai scripts for custom indicators and signal marks, with two signal examples.
+- Plugins, overlays and theme colors.
+- TypeScript types.

@@ -1,0 +1,66 @@
+# A release rehearsal. It builds the package once, tests that exact file and
+# writes the sizes and the release notes to the run summary.
+#
+# It never publishes. There is no registry token in this repository, and
+# package.json has "private": true, so "npm publish" refuses to run.
+name: Release dry run
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-dry-run-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  dry-run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CARGO_PROFILE_TEST_DEBUG: "0"
+      CARGO_INCREMENTAL: "0"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Prepare Rust and JavaScript
+        run: |
+          rustup target add wasm32-unknown-unknown
+          npm ci
+          echo "CHROME=$(command -v google-chrome)" >> "$GITHUB_ENV"
+      - name: Check that publishing is switched off
+        run: |
+          node -e "if (require('./package.json').private !== true) { console.error('package.json must keep its private flag until the maintainer approves a release'); process.exit(1); }"
+      - name: Check formatting and run native tests
+        run: |
+          cargo fmt --all --check
+          cargo test --locked --workspace
+      - name: Build once
+        run: npm run build
+      - name: Test in Chrome
+        run: node tests/chart.mjs
+      - name: Pack the file and build the site
+        run: npm run site
+      - name: Test that exact file in an empty project
+        run: node tools/consumer-test.mjs dist/lemma-charts.tgz --software
+      - name: Write sizes and release notes
+        run: |
+          node tools/release-notes.mjs > release-notes.md
+          cat release-notes.md >> "$GITHUB_STEP_SUMMARY"
+          sha256sum dist/lemma-charts.tgz > dist/lemma-charts.tgz.sha256
+      - name: Keep the tested file for three days
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-dry-run
+          path: |
+            dist/lemma-charts.tgz
+            dist/lemma-charts.tgz.sha256
+            release-notes.md
+          if-no-files-found: error
+          retention-days: 3
