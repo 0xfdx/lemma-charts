@@ -1,0 +1,33 @@
+{
+  "name": "lemma-charts",
+  "version": "0.1.0",
+  "description": "Source-independent candlestick charts powered by Rust and WebAssembly",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    },
+    "./wasm": "./pkg/lemma_charts_bg.wasm"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "pkg/*.js",
+    "pkg/*.wasm",
+    "pkg/*.d.ts"
+  ],
+  "scripts": {
+    "build": "wasm-pack build crates/chart-web --target web --release --out-dir ../../pkg --out-name lemma_charts",
+    "dev": "node tools/serve.mjs",
+    "test": "cargo test --workspace && node tests/chart.mjs",
+    "postbuild": "node tools/check-package.mjs",
+    "prepack": "node tools/check-package.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.58.2",
+    "wasm-pack": "^0.15.1"
+  },
+  "license": "MIT"
+}

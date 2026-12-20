@@ -1,0 +1,11 @@
+[package]
+name = "lemma-chart-render"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+bytemuck = { version = "1.25.2", features = ["derive"] }
+chart-core = { package = "lemma-chart-core", version = "0.1.0", path = "../chart-core" }
+wgpu = "30.0.2"

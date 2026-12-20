@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lemma Charts · Playground</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c1017;color:#e9eef8;font:14px system-ui;display:flex;flex-direction:column;height:100dvh}
+header,footer,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer{padding:16px 3%;justify-content:space-between;border-bottom:1px solid #232b38}
+strong{letter-spacing:-.6px;font-size:20px}b{color:#51dec3}small,footer{color:#94a5bc;font-size:12px}
+select,button{font:inherit;background:#161e2a;color:inherit;border:1px solid #324055;padding:8px;border-radius:7px;max-width:160px;cursor:pointer}
+button:hover,select:hover{border-color:#51dec3}main{flex:1;min-height:180px}footer{border-top:1px solid #232b38}
+@media(max-width:620px){nav{font-size:12px;gap:5px}select{max-width:100px}footer{padding:10px}}
+</style>
+<header>
+  <strong><b>▥</b> Lemma Charts</strong>
+  <small>SIMULATED · 1 MIN</small>
+  <nav>
+    <select id="tool" aria-label="Drawing tool"><option value="0">Pointer</option></select>
+    <button id="average" aria-pressed="false">+ SMA</button>
+    <button id="reset">Reset view</button>
+    <button id="stream">Play</button>
+  </nav>
+</header>
+<main></main>
+<footer><span id="status">Starting renderer…</span><span>Drag to pan · Scroll or pinch to zoom · Esc for pointer</span></footer>
+<script type="module">
+import {createChart} from '/index.js';
+const $ = selector => document.querySelector(selector);
+let seed = 587, price = 140, time = Date.UTC(2026,0,2);
+const random = () => (seed = seed*16807%2147483647)/2147483647;
+function next() {
+  const open = price;
+  price += (random()-.48)*1.7;
+  time += 60000;
+  return {time, open, high:Math.max(price,open)+random()*.6,
+    low:Math.min(price,open)-random()*.6, close:price, volume:100+random()*900};
+}
+const rows = Array.from({length:1000}, next);
+const chart = await createChart($('main'), {
+  forceWebGL:location.search.includes('webgl'),
+  theme:{background:0x0c1017,grid:0x202935,up:0x51dec3,down:0xff7981,crosshair:0x99aabb,text:0x99acc4}
+}).catch(e => { $('#status').textContent = String(e); throw e; });
+let playing = false;
+await chart.setSource({
+  load: () => rows,
+  subscribe(push) {
+    const id = setInterval(() => { if (playing) push(next()); },750);
+    return () => clearInterval(id);
+  }
+});
+chart.use(c => c.addOverlay(ctx => {
+  const y = c.priceToY(price);
+  ctx.strokeStyle = '#51dec390';
+  ctx.setLineDash([3,5]);
+  ctx.beginPath();
+  ctx.moveTo(0,y);
+  ctx.lineTo(c.viewport().width,y);
+  ctx.stroke();
+}));
+for (const group of chart.drawingTools) {
+  const list = document.createElement('optgroup');
+  list.label = group.name;
+  for (const {tool,name} of group.tools) list.append(new Option(name,tool));
+  $('#tool').append(list);
+}
+$('#tool').onchange = e => chart.setTool(+e.target.value);
+chart.element.addEventListener('pointerup', syncTool);
+chart.element.addEventListener('keydown', syncTool);
+function syncTool() { $('#tool').value = chart.activeTool(); }
+let average;
+$('#average').onclick = e => {
+  if (average == null) average = chart.addIndicator('sma');
+  else { chart.removeIndicator(average); average = undefined; }
+  e.target.textContent = average == null ? '+ SMA' : '− SMA';
+  e.target.setAttribute('aria-pressed',average != null);
+};
+$('#reset').onclick = chart.reset;
+$('#stream').onclick = e => { playing = !playing; e.target.textContent = playing ? 'Pause' : 'Play'; };
+$('#status').textContent = 'Generated data · No network feed';
+window.demo = chart;
+</script>
+</html>
