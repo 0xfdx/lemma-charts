@@ -46,11 +46,11 @@ The container must have a height. Call `chart.destroy()` on unmount. If your bun
 
 ### Plain HTML without a bundler
 
-Copy `index.js` and the `pkg/` folder from the [downloadable package](https://0xfdx.github.io/lemma-charts/lemma-charts.tgz) beside your HTML file. Put the example in a `<script type="module">` and change the import to `import { createChart } from './index.js'`. Serve the folder over HTTP with `application/wasm` for .wasm files. See the [full browser example](examples/index.html).
+Copy `index.js`, `controls.js` and the `pkg/` folder from the [downloadable package](https://0xfdx.github.io/lemma-charts/lemma-charts.tgz) beside your HTML file. Put the example in a `<script type="module">` and change the import to `import { createChart } from './index.js'`. Serve the folder over HTTP with `application/wasm` for .wasm files. See the [full browser example](examples/index.html).
 
 ## Chart gallery
 
-All four screenshots use the same simulated price history. Select an image to see it at full size.
+All five screenshots use the same simulated price history. Select an image to see it at full size.
 
 <table>
 <tr>
@@ -69,6 +69,20 @@ for (const name of ['bollinger', 'rsi', 'macd']) chart.addIndicator(name);
 ```
 
 The [gallery script](tools/screenshots.mjs) captures the playground in Chrome. Run `node tools/screenshots.mjs` after a local build to regenerate the images.
+
+## Timeframes and drawing tools
+
+The default chart includes an expandable drawing toolbar, timeframe controls and an indicator editor. Set `controls: false` when creating a chart to provide your own interface. The demo streams simulated one-minute candles. Try **15m**, enable **Chart shift** and drag the upper triangle to leave space on the right. Turn **Auto scroll** off and drag the lower triangle to hold a particular time while switching intervals.
+
+```js
+chart.setTimeframe(15 * 60_000);
+chart.setChartShift(true);
+chart.setAutoScroll(false);
+```
+
+`intervalMs` is the source interval. The available display intervals are the source plus compatible multiples from 1m, 5m, 15m, 1h, 4h and 1d. Customize them with `timeframes` in milliseconds. Read `chart.timeframes` for valid choices. Aggregation uses fixed UTC boundaries and retains the original bars while a higher interval is selected. Missing intervals stay empty. Supply aligned source candles. For session-specific intervals, aggregate in your adapter and pass `timeframes: []`.
+
+Select the pencil icon, then the arrow beside a group to browse its tools. Select a drawing to edit its color, label, line style, Fibonacci levels or timeframe visibility. The drawing list lets you hide, lock or remove individual items. Listen for price alerts with `chart.element.addEventListener('chartalert', event => console.log(event.detail))`.
 
 ## Connect any data source
 
@@ -126,6 +140,28 @@ Built-ins include sma, ema, bollinger, rsi, macd, stochastic, atr and volume. Se
 Build a picker from `chart.drawingTools` and call `chart.setTool(tool.tool)`. Use 0 for the pointer. Save the JSON string from `saveDrawings()` wherever your app stores settings. Call `restoreDrawings(json)` on the corresponding series. Keep a separate drawing set per instrument.
 
 See [index.d.ts](index.d.ts) for options, theme colors, viewport and plugin types, and [examples/index.html](examples/index.html) for a working integration.
+
+## Rhai indicators and signal scripts
+
+Open **Indicators** to add a study or inspect its source with **Code**. Use **Rhai** to create a custom script. The indicator picker also includes two signal examples, **MA cross** and **Breakout**. Script definitions live in the chart instance. Your app can read them with `chart.scripts()` and keep its own copies.
+
+![A 15-minute chart with moving average crossover signals, volume and both scroll markers](docs/signals.png)
+
+```js
+chart.registerIndicator('crossings', `
+  strategy("Crossings");
+  let fast = ema(close, 10);
+  let slow = ema(close, 30);
+  signal("Cross up", cross_up(fast, slow));
+  signal("Cross down", cross_down(fast, slow));
+  plot(fast, "Fast");
+  plot(slow, "Slow");
+`);
+chart.addIndicator('crossings');
+console.log(chart.signals(0, 100));
+```
+
+Signal scripts share the indicator engine. They mark conditions on candles and return records with an indicator ID, UTC time, price and label. The optional index range includes the start and excludes the end. An unfinished bar can change its signals. The four EA condition names `buy_when`, `sell_when`, `close_buy_when` and `close_sell_when` produce labels only. The library has no execution engine, account state or order management.
 
 ## Build and run from source
 
