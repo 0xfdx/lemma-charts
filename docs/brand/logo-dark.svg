@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 316 64" role="img" aria-label="Lemma Charts">
+  <!-- The logo for a dark background. The words are live text, so no font file is needed. -->
+  <rect width="64" height="64" rx="14" fill="#0c1017"/>
+  <path d="M16.5 12.5v32a5.5 5.5 0 0 0 5.5 5.5h30" fill="none" stroke="#51dec3" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g stroke-width="2.2" stroke-linecap="round">
+    <path d="M29.5 26v16" stroke="#ff7981"/>
+    <rect x="26" y="29.5" width="7" height="9" rx="1.6" fill="#ff7981"/>
+    <path d="M40 15.5v21" stroke="#51dec3"/>
+    <rect x="36.5" y="20" width="7" height="12" rx="1.6" fill="#51dec3"/>
+    <path d="M50.5 10.5v15" stroke="#51dec3"/>
+    <rect x="47" y="13.5" width="7" height="8.5" rx="1.6" fill="#51dec3"/>
+  </g>
+  <text x="80" y="42" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="-0.6" fill="#e9eef8">Lemma Charts</text>
+</svg>

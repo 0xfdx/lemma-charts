@@ -1,27 +1,35 @@
-# Lemma Charts — JavaScript candlestick charts powered by Rust
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/banner-dark.png">
+    <img src="docs/brand/banner-light.png" alt="Lemma Charts: open-source financial charts for the web, built with Rust and WebAssembly" width="640">
+  </picture>
+</p>
+
+# Lemma Charts
+
+**An open-source financial charting library built with Rust and WebAssembly. Bring your own data, build your own indicators and run everything in the browser.**
 
 [![Build and browser tests](https://github.com/0xfdx/lemma-charts/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/0xfdx/lemma-charts/actions/workflows/ci.yml)
-[MIT license](LICENSE) · [Interactive demo](https://0xfdx.github.io/lemma-charts/) · [Gallery](#chart-gallery) · [Quick start](#embed-a-chart) · [TypeScript API](index.d.ts) · [Contribute](CONTRIBUTING.md)
+[MIT license](LICENSE) · [Live demo](https://0xfdx.github.io/lemma-charts/) · [Docs](https://0xfdx.github.io/lemma-charts/docs/) · [Examples](examples/README.md) · [Benchmarks](docs/benchmarks/README.md) · [Roadmap](ROADMAP.md) · [Contribute](CONTRIBUTING.md)
 
-Embed a financial chart in a JavaScript or TypeScript app. Give it historical candles, stream live ticks, and let users draw and zoom with a mouse or touch screen. The renderer runs in the browser using **Rust, WebAssembly and WebGPU**, with a WebGL2 fallback.
+<a href="https://0xfdx.github.io/lemma-charts/playground/">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/demo-still.png">
+    <img src="docs/demo.gif" alt="The playground: live candles, a zoom, a trend line drawn by hand, an RSI indicator added from the list and a switch to 15-minute candles" width="760">
+  </picture>
+</a>
 
-[![Interactive Lemma Charts demo showing a parallel channel, 20-bar moving average and volume](docs/playground.png)](https://0xfdx.github.io/lemma-charts/)
+**Try it in the [playground](https://0xfdx.github.io/lemma-charts/playground/).** Press Play to stream made-up prices. Draw a trend line. Add an indicator. No account and no API key.
 
-**Try it in the [playground](https://0xfdx.github.io/lemma-charts/).** Press Play to stream simulated prices, add an SMA, then choose Trend line and place two points. No login or API key is needed.
+## Quick start
 
-- **Bring your own data.** Use OHLCV objects, packed arrays, individual ticks or a [custom data adapter](#connect-any-data-source).
-- **Add technical analysis.** Choose from eight built-in indicators, write Rhai scripts or [draw custom overlays](#extend-the-chart).
-- **Keep drawings between sessions.** Export drawings as JSON and restore them per instrument. Your application chooses where they live.
-
-## Embed a chart
-
-Install the prebuilt package from the latest successful main deployment. This URL follows main. For reproducible builds, keep the downloaded tarball and your lockfile. The package is not published on the npm registry.
+Install the package. It is already built, so you do not need Rust.
 
 ```sh
 npm install https://0xfdx.github.io/lemma-charts/lemma-charts.tgz
 ```
 
-Add a container with a height, then run the module below in the browser with a bundler that serves WebAssembly assets.
+Give a container a height and make the chart.
 
 ```html
 <div id="chart" style="height:420px"></div>
@@ -30,122 +38,192 @@ Add a container with a height, then run the module below in the browser with a b
 ```js
 import { createChart } from 'lemma-charts';
 
-const chart = await createChart(document.querySelector('#chart'), {
-  intervalMs: 60_000,
-  decimals: 2,
-  data: [
-    { time: 1735689600000, open: 98, high: 102, low: 97, close: 101, volume: 80 },
-    { time: 1735689660000, open: 101, high: 103, low: 99, close: 100, volume: 60 }
-  ]
-});
-chart.tick(1735689690000, 102, 5);
-chart.update({ time: 1735689720000, open: 102, high: 104, low: 101, close: 103 });
+const chart = await createChart(document.querySelector('#chart'));
+const start = Date.UTC(2026, 0, 1);
+chart.setData(Array.from({ length: 100 }, (_, i) => ({
+  time: start + i * 60_000,
+  open: 100 + i,
+  high: 102 + i,
+  low: 99 + i,
+  close: 101 + i,
+  volume: 1000 + i
+})));
+chart.addIndicator('rsi');
+// Call chart.destroy() when the view goes away.
 ```
 
-The container must have a height. Call `chart.destroy()` on unmount. If your bundler relocates the binary, pass its URL as the `wasm` option when creating the first chart. The package exports the binary as `lemma-charts/wasm`.
+That is all. A few things to know:
 
-### Plain HTML without a bundler
+- The package is a file on GitHub Pages that follows the `main` branch. It is not on the npm registry yet. For the same file every time, keep a copy of the tarball with your lockfile.
+- Vite 8 and Next.js find the WebAssembly file by themselves. Vite 7 and older need one setting for the dev server. Angular needs the file copied and its address passed in. The [documentation](https://0xfdx.github.io/lemma-charts/docs/#with-a-bundler) has the steps, and each [example](examples/README.md) shows them.
+- No bundler? Copy `index.js`, `controls.js` and the `pkg/` folder from the package next to your page and import `./index.js`. See [`examples/vanilla`](examples/vanilla).
 
-Copy `index.js`, `controls.js` and the `pkg/` folder from the [downloadable package](https://0xfdx.github.io/lemma-charts/lemma-charts.tgz) beside your HTML file. Put the example in a `<script type="module">` and change the import to `import { createChart } from './index.js'`. Serve the folder over HTTP with `application/wasm` for .wasm files. See the [full browser example](examples/index.html).
+Next: the [documentation](https://0xfdx.github.io/lemma-charts/docs/), the [API reference](https://0xfdx.github.io/lemma-charts/api/) or an [example for your framework](#examples).
 
-## Chart gallery
+## What you get
 
-All five screenshots use the same simulated price history. Select an image to see it at full size.
+- **Your data, your way.** Candle objects, a packed number array, single prices, or a [data source](#connect-any-data-source) with `load` and `subscribe`. The library never opens a connection by itself.
+- **73 drawing tools with a toolbar.** Trend lines, channels, Fibonacci tools, patterns, shapes, notes and price alerts. Drawings save to JSON.
+- **Indicators you can read and write.** Eight built in, each a short script. Write your own in the [Rhai](https://rhai.rs/) script language and see it right away in the [script editor](https://0xfdx.github.io/lemma-charts/rhai/).
+- **Timeframes without loading again.** Load one-minute candles once and show them as 5-minute, hourly or daily candles.
+- **Mouse, touch and keyboard.** Drag, scroll, pinch. The toolbar fits a phone.
+- **Drawn on the graphics card.** WebGPU where the browser has it, WebGL2 where it does not.
+- **TypeScript types** in the package.
+
+It does **not** connect to exchanges or brokers, hold logins or place orders. Your app owns those.
+
+## Gallery
+
+All pictures use the same made-up price history. Select one to see it at full size.
 
 <table>
 <tr>
-<td width="75%"><a href="docs/indicators.png"><img src="docs/indicators.png" alt="Bollinger Bands over one-minute candles with separate RSI and MACD panes"></a><br><strong>Technical indicators</strong> · Bollinger Bands, RSI and MACD</td>
-<td rowspan="2" width="25%"><a href="docs/mobile.png"><img src="docs/mobile.png" alt="Phone layout with touch controls, an exponential moving average, volume and RSI"></a><br><strong>Mobile</strong> · EMA, volume and RSI</td>
+<td width="75%"><a href="docs/indicators.png"><img src="docs/indicators.png" alt="One-minute candles with Bollinger Bands over them, an RSI pane and a MACD pane with a histogram below"></a><br><strong>Indicators</strong> · Bollinger Bands, RSI and MACD</td>
+<td rowspan="2" width="25%"><a href="docs/mobile.png"><img src="docs/mobile.png" alt="The chart on a phone screen: five-minute candles with an exponential moving average, a volume pane, an RSI pane and the toolbar with touch controls"></a><br><strong>Phone</strong> · EMA, volume and RSI</td>
 </tr>
 <tr>
-<td><a href="docs/fibonacci.png"><img src="docs/fibonacci.png" alt="Fibonacci retracement levels over a rising price series with an exponential moving average"></a><br><strong>Drawing tools</strong> · Fibonacci retracement and EMA</td>
+<td><a href="docs/fibonacci.png"><img src="docs/fibonacci.png" alt="A Fibonacci retracement drawn over a rising price move, with a labeled line at each level, and an exponential moving average"></a><br><strong>Drawing tools</strong> · Fibonacci retracement</td>
+</tr>
+<tr>
+<td colspan="2"><a href="docs/playground.png"><img src="docs/playground.png" alt="The playground with the drawing toolbar open: a parallel channel around a rising trend, a 20-bar moving average and volume bars"></a><br><strong>Channel and volume</strong> · a parallel channel, SMA 20 and volume</td>
+</tr>
+<tr>
+<td colspan="2"><a href="docs/signals.png"><img src="docs/signals.png" alt="Fifteen-minute candles with two moving averages, labeled marks where they cross, volume bars and the two scroll markers"></a><br><strong>Signals</strong> · marks where a fast and a slow average cross</td>
 </tr>
 </table>
 
-Recreate the indicator layout after loading your candles.
+The pictures are real screenshots. `node tools/screenshots.mjs` makes them again.
+
+## Measured performance
+
+Lemma Charts was measured next to [Lightweight Charts](https://github.com/tradingview/lightweight-charts) 5.4.0 and [Apache ECharts](https://github.com/apache/echarts) 6.1.0 on the same made-up candles. These are middle values of five trials on one laptop (Apple M1 Pro, Chrome 159, 20 December 2026).
+
+| Job | Lemma Charts | Lightweight Charts | Apache ECharts |
+| --- | ---: | ---: | ---: |
+| First picture of 1,000,000 candles, newest 200 on screen | **150 ms** | 1,043 ms | 1,016 ms |
+| First picture with all 1,000,000 candles on screen | **133 ms** | 894 ms ¹ | 6,533 ms |
+| Pan and zoom 1,000,000 candles: dropped frames in 12 seconds | **0** | 56 ¹ | **0** ² |
+| Pan and zoom: main-thread time of the slowest 1 in 100 steps | **3.4 ms** | 51 ms ¹ | 14 ms |
+| Memory for 1,000,000 candles (growth of the page processes) | **218 MB** | 575 MB | 454 MB |
+| Download on a first visit, with gzip | 1,607 kB | **62 kB** | 362 kB |
+
+¹ With its "dense" setup. With default settings Lightweight Charts stops zooming out at two bars for each pixel, so it can not show a million bars at once.
+² ECharts draws big data in pieces. About half of its frames on this path were shown before all pieces were drawn.
+
+**Where Lemma Charts is behind:** the download is about 26 times larger than Lightweight Charts, because it ships a WebAssembly engine. Its WebAssembly memory also does not shrink after a chart is destroyed. For a small chart on a page that must load fast, a smaller library is the better choice today.
+
+Every number above is in the [benchmark report](docs/benchmarks/README.md), with the method, the raw results of all 355 trials, screenshots of what each library drew, and a list of what the numbers can not tell you. One command runs it again on your machine. The [benchmark page](https://0xfdx.github.io/lemma-charts/benchmarks/) shows the same results as charts.
+
+## How it compares
+
+| | Lemma Charts | Lightweight Charts 5.4 | Apache ECharts 6.1 | KLineChart 10.1 |
+| --- | --- | --- | --- | --- |
+| Draws with | WebGPU or WebGL2 | Canvas 2D | Canvas 2D or SVG | Canvas 2D |
+| Builds candles from single prices | Built in | Not found in its docs | Not found in its docs | Separate package |
+| Shows loaded bars at a longer timeframe | Built in | No, load other data | Not found in its docs | No, load other data |
+| Indicators in the package | 8 | None, examples to copy | None | 27 |
+| Your own indicators | A script language | JavaScript | JavaScript | JavaScript |
+| Drawing tools for the user | 73, with a toolbar | Not built in, 2 plugins | None | 16, no toolbar in the core |
+| Save and load drawings | Built in | No | No drawings | No ready call |
+| Other chart types | No | Yes | Many | A few |
+| On the npm registry | Not yet | Yes | Yes | Yes |
+| License | MIT | Apache-2.0, with a notice and a link to show | Apache-2.0 | Apache-2.0 |
+
+Checked on 20 December 2026. The [full table](docs/COMPARISON.md) has a link to the documentation of each library for every cell, more rows, the things Lemma Charts does not do well yet and a short guide on when to pick which.
+
+## Examples
+
+Each one is a small project you can run and copy. Each one is built and tested in Chrome on every change.
+
+| Setup | Folder | What it shows |
+| --- | --- | --- |
+| Plain JavaScript | [`examples/vanilla`](examples/vanilla) | One HTML file, no build step |
+| TypeScript | [`examples/typescript`](examples/typescript) | Strict types, a typed data source and plugin |
+| React | [`examples/react`](examples/react) | A ref, effects and clean-up that survives Strict Mode |
+| Next.js | [`examples/nextjs`](examples/nextjs) | A client component, nothing runs on the server |
+| Vue | [`examples/vue`](examples/vue) | Mount, unmount and a watcher for the data source |
+| Svelte | [`examples/svelte`](examples/svelte) | An effect that mounts, reacts and cleans up |
+| Angular | [`examples/angular`](examples/angular) | A standalone component that starts in the browser only |
+| Web Components | [`examples/web-components`](examples/web-components) | A `<lemma-chart>` element, two on one page |
+| Rust | [`examples/rust`](examples/rust) | The engine with no browser, drawing to an SVG file |
+
+In every framework the one thing to get right is clean-up, because making a chart is async:
 
 ```js
-for (const name of ['bollinger', 'rsi', 'macd']) chart.addIndicator(name);
+let gone = false, chart;
+createChart(container).then(made => {
+  if (gone) made.destroy(); // the component left while the chart was loading
+  else chart = made;
+});
+// when the component unmounts:
+gone = true;
+chart?.destroy();
 ```
-
-The [gallery script](tools/screenshots.mjs) captures the playground in Chrome. Run `node tools/screenshots.mjs` after a local build to regenerate the images.
-
-## Timeframes and drawing tools
-
-The default chart includes an expandable drawing toolbar, timeframe controls and an indicator editor. Set `controls: false` when creating a chart to provide your own interface. The demo streams simulated one-minute candles. Try **15m**, enable **Chart shift** and drag the upper triangle to leave space on the right. Turn **Auto scroll** off and drag the lower triangle to hold a particular time while switching intervals.
-
-```js
-chart.setTimeframe(15 * 60_000);
-chart.setChartShift(true);
-chart.setAutoScroll(false);
-```
-
-`intervalMs` is the source interval. The available display intervals are the source plus compatible multiples from 1m, 5m, 15m, 1h, 4h and 1d. Customize them with `timeframes` in milliseconds. Read `chart.timeframes` for valid choices. Aggregation uses fixed UTC boundaries and retains the original bars while a higher interval is selected. Missing intervals stay empty. Supply aligned source candles. For session-specific intervals, aggregate in your adapter and pass `timeframes: []`.
-
-Select the pencil icon, then the arrow beside a group to browse its tools. Select a drawing to edit its color, label, line style, Fibonacci levels or timeframe visibility. The drawing list lets you hide, lock or remove individual items. Listen for price alerts with `chart.element.addEventListener('chartalert', event => console.log(event.detail))`.
 
 ## Connect any data source
 
-Use UTC Unix milliseconds for candle start times. Supply finite numbers in strictly increasing time order. Volume is optional and nonnegative. For bulk data, a Float64Array uses six values per bar in time, open, high, low, close, volume order.
+Times are the start of each candle in UTC milliseconds. Candles are in order, oldest first, and no two have the same time. Volume is optional. For a lot of data, one `Float64Array` with six numbers for each candle (time, open, high, low, close, volume) is faster to hand over.
 
-- `setData(rows)` replaces the series and resets the view.
-- `prepend(rows)` adds older history without moving the current bars.
-- `update(bar)` replaces the newest bar or appends a newer one. Older updates return false.
-- `tick(time, price, volume)` aggregates single prices using intervalMs. Use complete bars for custom sessions or irregular intervals.
+| Call | What it does |
+| --- | --- |
+| `setData(candles)` | Replaces all candles and shows the newest. |
+| `prepend(candles)` | Adds older candles in front. The view stays on the same bars. |
+| `update(candle)` | Replaces the newest candle or adds a newer one. An older one is ignored and returns `false`. |
+| `tick(time, price, volume)` | Takes one single price and builds the candle from it. |
 
-An adapter can wrap any file reader, network client, simulator or in-memory store. For example, this function accepts a URL returning a JSON array and an EventTarget emitting normalized candles.
+If a candle in a batch is not valid, the call throws and the chart keeps the data it had.
+
+A data source wraps any file reader, network client or store. `load` returns the history. `subscribe` gets a `push` function for new candles.
 
 ```js
 function source(url, events) {
   return {
-    async load({signal}) {
-      const response = await fetch(url, {signal});
+    async load({ signal }) {
+      const response = await fetch(url, { signal });
       if (!response.ok) throw new Error('History unavailable');
       return response.json();
     },
-    subscribe(push, {signal}) {
-      events.addEventListener('bar', event => push(event.detail), {signal});
+    subscribe(push, { signal }) {
+      events.addEventListener('bar', event => push(event.detail), { signal });
     }
   };
 }
-const events = new EventTarget();
 await chart.setSource(source('/history.json', events));
 ```
 
-The chart loads the snapshot before subscribing. For a continuous feed, buffer events in your adapter during loading or resume from the last timestamp. A subscription may also return a cleanup function. Switching adapters aborts the previous signal and ignores stale snapshots and late messages. Use `await chart.setSource(null)` before returning to manual updates. On load failure, the previous data stays visible and the promise rejects.
+The chart loads the history first and subscribes after. When you set another source, the old one is stopped and its late answers are thrown away. If `load` fails, the old data stays and the promise rejects. `await chart.setSource(null)` stops the source.
 
-## Extend the chart
+## Timeframes and drawing tools
 
-Plugins receive the public chart API and can return a cleanup function. This plugin draws a horizontal guide in CSS pixels. The chart automatically redraws it after navigation or resizing.
+The chart comes with a toolbar for timeframes, drawing tools and indicators. Pass `controls: false` to hide it and build your own.
 
 ```js
-const remove = chart.use(c => c.addOverlay((ctx, view) => {
-  ctx.fillStyle = '#ffb454';
-  ctx.fillRect(0, view.priceToY(100), view.viewport().width, 1);
-}));
-// Call remove() to detach early, or let chart.destroy() clean up.
+chart.setTimeframe(15 * 60_000);
+chart.setChartShift(true);  // keep room to the right of the newest candle
+chart.setAutoScroll(false); // hold the view when new candles come in
 ```
 
-Use `invalidate()` when external plugin state changes. Convert between coordinates and data with timeToX, xToTime, priceToY and yToPrice. The chart element also accepts standard DOM event listeners.
+`intervalMs` is the length of the candles you load. `chart.timeframes` lists what can be shown: the loaded length and its whole multiples from 1m, 5m, 15m, 1h, 4h and 1d. Set your own list with the `timeframes` option. Joined candles start on fixed UTC boundaries. To join candles yourself, for example for trading sessions, pass `timeframes: []`.
+
+Press the pencil button to open the drawing tools. Select a drawing to change its color, label, line style, Fibonacci levels or the timeframes it shows on. Save and load drawings as one JSON string, one set for each instrument:
+
+```js
+localStorage.setItem('drawings:' + symbol, chart.saveDrawings());
+chart.restoreDrawings(localStorage.getItem('drawings:' + symbol));
+```
+
+A price alert that the user drew fires an event: `chart.element.addEventListener('chartalert', event => console.log(event.detail))`. All tools are listed on the [drawing tools page](https://0xfdx.github.io/lemma-charts/drawing-tools/).
+
+## Indicators and scripts
 
 ```js
 const id = chart.addIndicator('sma');
 if (id !== undefined) chart.setInputs(id, [30]);
-chart.registerIndicator('midpoint', 'indicator("Midpoint"); plot((high + low) / 2);');
-chart.addIndicator('midpoint');
 ```
 
-Built-ins include sma, ema, bollinger, rsi, macd, stochastic, atr and volume. See [indicator scripts](crates/chart-core/src/indicators/scripts) for Rhai examples. Use trusted scripts.
+Built in: `sma`, `ema`, `bollinger`, `rsi`, `macd`, `stochastic`, `atr` and `volume`. Their settings and formulas are on the [indicators page](https://0xfdx.github.io/lemma-charts/indicators/).
 
-Build a picker from `chart.drawingTools` and call `chart.setTool(tool.tool)`. Use 0 for the pointer. Save the JSON string from `saveDrawings()` wherever your app stores settings. Call `restoreDrawings(json)` on the corresponding series. Keep a separate drawing set per instrument.
-
-See [index.d.ts](index.d.ts) for options, theme colors, viewport and plugin types, and [examples/index.html](examples/index.html) for a working integration.
-
-## Rhai indicators and signal scripts
-
-Open **Indicators** to add a study or inspect its source with **Code**. Use **Rhai** to create a custom script. The indicator picker also includes two signal examples, **MA cross** and **Breakout**. Script definitions live in the chart instance. Your app can read them with `chart.scripts()` and keep its own copies.
-
-![A 15-minute chart with moving average crossover signals, volume and both scroll markers](docs/signals.png)
+Your own indicator is a short script. A script that starts with `strategy` can also put marks on candles:
 
 ```js
 chart.registerIndicator('crossings', `
@@ -158,16 +236,44 @@ chart.registerIndicator('crossings', `
   plot(slow, "Slow");
 `);
 chart.addIndicator('crossings');
-console.log(chart.signals(0, 100));
+console.log(chart.signals(0, 100)); // [{ id, time, price, label }, ...]
 ```
 
-Signal scripts share the indicator engine. They mark conditions on candles and return records with an indicator ID, UTC time, price and label. The optional index range includes the start and excludes the end. An unfinished bar can change its signals. The four EA condition names `buy_when`, `sell_when`, `close_buy_when` and `close_sell_when` produce labels only. The library has no execution engine, account state or order management.
+![Fifteen-minute candles with marks where two moving averages cross, volume bars and both scroll markers](docs/signals.png)
 
-## Build and run from source
+A signal on a candle that is still forming can go away again when the next price comes in. Signals are marks only: the library has no orders and no accounts. The names `buy_when`, `sell_when`, `close_buy_when` and `close_sell_when` make marks too, nothing more.
 
-Skip this section if you installed the prebuilt package above. To change the Rust engine, use stable Rust with Cargo on PATH, Node.js 20+ and npm.
+A script can not reach the network, the page or the clock, and it is stopped after 200,000 steps. Still, treat a script from another person as code and only run scripts you trust. Try scripts in the [script editor](https://0xfdx.github.io/lemma-charts/rhai/).
 
-`wasm32-unknown-unknown` is Rust’s [WebAssembly target](https://doc.rust-lang.org/rustc/platform-support/wasm32-unknown-unknown.html). It produces 32-bit WebAssembly without assuming a particular vendor or operating system. The two `unknown` fields are literal. Run the rustup command once per Rust toolchain.
+## Extend the chart
+
+A plugin gets the chart and may return a clean-up function. An overlay draws on a canvas on top of the chart, in CSS pixels, after every change of the view.
+
+```js
+const remove = chart.use(c => c.addOverlay((ctx, view) => {
+  ctx.fillStyle = '#ffb454';
+  ctx.fillRect(0, view.priceToY(100), view.viewport().width, 1);
+}));
+// Call remove() to take it off early. chart.destroy() also cleans up.
+```
+
+Use `timeToX`, `xToTime`, `priceToY` and `yToPrice` to move between data and pixels. Call `invalidate()` when data of your overlay changed.
+
+Every option and method is in the [API reference](https://0xfdx.github.io/lemma-charts/api/) and in [`index.d.ts`](index.d.ts).
+
+## Help and community
+
+- **Questions and bugs:** [open an issue](https://github.com/0xfdx/lemma-charts/issues/new/choose). A small example with made-up candles helps the most.
+- **What comes next:** the [roadmap](ROADMAP.md).
+- **Changes:** the [changelog](CHANGELOG.md) and the [version rules](docs/VERSIONING.md).
+- **Security:** [how to report a problem in private](SECURITY.md).
+- **Contributing:** [CONTRIBUTING.md](CONTRIBUTING.md) takes you from a clone to a pull request.
+
+## Build from source
+
+You only need this to change the library. To use it, the [quick start](#quick-start) is enough.
+
+You need stable [Rust](https://rustup.rs/) with `cargo` on your PATH, Node.js 20.19 or newer, and Chrome or Chromium for the tests.
 
 ```sh
 git clone https://github.com/0xfdx/lemma-charts.git
@@ -178,18 +284,29 @@ npm run build
 npm run dev
 ```
 
-Open http://127.0.0.1:4178/ and press Play. The demo generates prices locally. Drag to pan, scroll or pinch to zoom, or select a tool and place its anchors. Esc returns to the pointer.
+`rustup target add wasm32-unknown-unknown` installs the part of Rust that builds for the browser. [`wasm32-unknown-unknown`](https://doc.rust-lang.org/rustc/platform-support/wasm32-unknown-unknown.html) is the name of that build target. You run the command once. People who use the built package can skip it.
 
-Run `npm test` after building. The browser tests use Chrome or Chromium. Set `CHROME` to its executable if needed. Run `cargo test --workspace` for native tests alone.
+Open http://127.0.0.1:4178/playground/ and press Play. Add `?webgl` to the address to use WebGL2.
 
-Run `npm run site` after building to assemble the static demo and a verified tarball in `dist/`. Run `npm pack` for a local npm tarball only.
+```sh
+npm test             # native tests and browser tests
+npm run site         # packs the library and builds the website into dist/
+node tests/site.mjs  # tests every page of the website
+```
+
+Set `CHROME` to the browser path if the tests do not find it.
 
 ## Code layout
 
-- crates/chart-core owns series, navigation, drawings, indicators, scales and scene generation.
-- crates/chart-render contains the GPU renderer and shaders.
-- crates/chart-web exposes the engine to the browser through wasm-bindgen and renders text.
-- index.js handles the browser lifecycle, pointer controls and extension API.
+| Path | What it holds |
+| --- | --- |
+| `crates/chart-core` | The engine in plain Rust: data, timeframes, the view, drawings, indicators, and what to draw for each frame. |
+| `crates/chart-render` | Drawing on the graphics card, and the shaders. |
+| `crates/chart-web` | The bridge between Rust and the browser, and the text on the chart. |
+| `index.js`, `controls.js` | The JavaScript API, pointer and key input, and the toolbar. |
+| `examples/` | The playground and a project for each framework. |
+| `site/` | The pages of the website. |
+| `benchmarks/` | The benchmark tool. Its results are in `docs/benchmarks/`. |
 
 ## License
 
