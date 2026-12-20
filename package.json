@@ -13,6 +13,7 @@
   },
   "files": [
     "index.js",
+    "controls.js",
     "index.d.ts",
     "pkg/*.js",
     "pkg/*.wasm",

@@ -556,7 +556,7 @@ impl Chart {
             self.time_at_x(self.fixed_x())
         };
         let bar_width = self.view.bar_width;
-        self.set_bars(bars);
+        self.set_bars_keep_zoom(bars);
         let Some(time) = time else { return };
         if self.series.is_empty() {
             return;

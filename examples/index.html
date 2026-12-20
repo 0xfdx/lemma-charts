@@ -24,10 +24,8 @@ button:hover,select:hover{border-color:#51dec3}main{flex:1;min-height:180px}foot
 </style>
 <header>
   <h1><b aria-hidden="true">▥</b> Lemma Charts</h1>
-  <small>SIMULATED · 1 MIN</small>
+  <small>SIMULATED</small>
   <nav>
-    <select id="tool" aria-label="Drawing tool"><option value="0">Pointer</option></select>
-    <button id="average" aria-pressed="false">+ SMA</button>
     <button id="reset">Reset view</button>
     <button id="stream">Play</button>
   </nav>
@@ -50,7 +48,14 @@ function next() {
   return {time, open, high:Math.max(price,open)+random()*.6,
     low:Math.min(price,open)-random()*.6, close:price, volume:100+random()*900};
 }
-const rows = Array.from({length:1000}, next);
+const history=Array.from({length:90000},(_,i)=>{
+  const open=price;
+  price=price+(140-price)*.006+(random()-.5)*1.7;
+  return {time:time-(89999-i)*60000,open,high:Math.max(open,price)+random()*.4,low:Math.min(open,price)-random()*.4,close:price,volume:random()*850};
+});
+seed=587;
+price=140;
+const rows = history.concat(Array.from({length:1000},next));
 const chart = await createChart($('main'), {
   forceWebGL:location.search.includes('webgl'),
   theme:{background:0x0c1017,grid:0x202935,up:0x51dec3,down:0xff7981,crosshair:0x99aabb,text:0x99acc4}
@@ -72,23 +77,6 @@ chart.use(c => c.addOverlay(ctx => {
   ctx.lineTo(c.viewport().width,y);
   ctx.stroke();
 }));
-for (const group of chart.drawingTools) {
-  const list = document.createElement('optgroup');
-  list.label = group.name;
-  for (const {tool,name} of group.tools) list.append(new Option(name,tool));
-  $('#tool').append(list);
-}
-$('#tool').onchange = e => chart.setTool(+e.target.value);
-chart.element.addEventListener('pointerup', syncTool);
-chart.element.addEventListener('keydown', syncTool);
-function syncTool() { $('#tool').value = chart.activeTool(); }
-let average;
-$('#average').onclick = e => {
-  if (average == null) average = chart.addIndicator('sma');
-  else { chart.removeIndicator(average); average = undefined; }
-  e.target.textContent = average == null ? '+ SMA' : '− SMA';
-  e.target.setAttribute('aria-pressed',average != null);
-};
 $('#reset').onclick = chart.reset;
 $('#stream').onclick = e => { playing = !playing; e.target.textContent = playing ? 'Pause' : 'Play'; };
 $('#status').textContent = 'Simulated OHLCV · Rust + WebAssembly';

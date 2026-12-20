@@ -28,6 +28,9 @@ export interface Options {
   decimals?: number;
   maxBars?: number;
   autoScroll?: boolean;
+  controls?: boolean;
+  chartShift?: boolean;
+  timeframes?: readonly number[];
   reducedMotion?: boolean;
   label?: string;
   forceWebGL?: boolean;
@@ -62,6 +65,15 @@ export interface Indicator {
 export type Plugin = (chart: Chart) => void | Dispose;
 export type Overlay = (ctx: CanvasRenderingContext2D, chart: Chart) => void;
 export interface Chart {
+  readonly timeframes: readonly number[];
+  timeframe(): number;
+  setTimeframe(ms:number): void;
+  scroll(): {autoScroll:boolean; chartShift:boolean; fixedX:number; shiftX:number};
+  setAutoScroll(on:boolean):void;
+  setChartShift(on:boolean):void;
+  removeScript(name:string):boolean;
+  scripts(): {name:string;title:string;about:string;source:string;custom:boolean;strategy:boolean}[];
+  signals(start?:number,end?:number): {id:number;time:number;label:string;price:number}[];
   readonly element: HTMLDivElement;
   readonly drawingTools: {name:string; tools:DrawingTool[]}[];
   setSource(source: Source | null): Promise<void>;

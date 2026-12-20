@@ -55,7 +55,7 @@ pub struct BuiltIn {
 }
 
 /// The built-in scripts, in the order a menu shows them: the indicators
-pub const BUILT_IN: [BuiltIn; 8] = [
+pub const BUILT_IN: [BuiltIn; 10] = [
     BuiltIn {
         name: "volume",
         source: include_str!("scripts/volume.rhai"),
@@ -83,6 +83,14 @@ pub const BUILT_IN: [BuiltIn; 8] = [
     BuiltIn {
         name: "stochastic",
         source: include_str!("scripts/stochastic.rhai"),
+    },
+    BuiltIn {
+        name: "ma_cross",
+        source: include_str!("scripts/ma_cross.rhai"),
+    },
+    BuiltIn {
+        name: "breakout",
+        source: include_str!("scripts/breakout.rhai"),
     },
     BuiltIn {
         name: "atr",
@@ -154,6 +162,7 @@ pub struct Described {
     /// The value each setting had in this run.
     pub values: Vec<f64>,
     pub plots: Vec<PlotDef>,
+    pub signals: Vec<(String, usize)>,
     pub levels: Vec<f64>,
     pub plan: Plan,
 }
@@ -196,6 +205,8 @@ struct Draft {
     inputs: Vec<InputDef>,
     values: Vec<f64>,
     plots: Vec<PlotDef>,
+    strategy: bool,
+    signals: Vec<(String, usize)>,
     levels: Vec<f64>,
     /// The values the user gave the settings, in order.
     given: Vec<f64>,
@@ -443,6 +454,9 @@ fn use_indicator(
     };
     let used = describe_at(&source, given, library.clone(), depth + 1)
         .map_err(|error| format!("use_indicator(\"{name}\"): {error}"))?;
+    if !used.signals.is_empty() {
+        return fail("use_indicator requires an indicator.");
+    }
     if given.len() > used.inputs.len() {
         return fail(format!(
             "use_indicator(\"{name}\"): it has {} settings, not {}.",
@@ -500,6 +514,20 @@ fn crossing(
 /// The script language, with everything an indicator can use. `library`
 /// finds the indicators a script may use, and `depth` says how deep in
 /// such uses this script is.
+fn add_signal(d: &Shared, label: &str, condition: Line) -> Fallible<()> {
+    started(d)?;
+    let name = short_name(label, "A signal")?;
+    let mut draft = d.borrow_mut();
+    if !draft.strategy {
+        return fail("Use strategy(...) for signal scripts.");
+    }
+    if draft.signals.len() >= 8 || draft.signals.iter().any(|(key, _)| *key == name) {
+        return fail("Use up to eight signals with distinct names.");
+    }
+    draft.signals.push((name, condition.step));
+    Ok(())
+}
+
 fn engine_for(draft: &Shared, library: &Library, depth: usize) -> (Engine, Vec<&'static str>) {
     let mut engine = Engine::new();
     let mut names = Vec::new();
@@ -635,6 +663,36 @@ fn engine_for(draft: &Shared, library: &Library, depth: usize) -> (Engine, Vec<&
         ));
     }
 
+    let d = draft.clone();
+    register_script_fn!(
+        &mut engine,
+        &mut names,
+        "strategy",
+        move |text: &str| -> Fallible<()> {
+            let name = short_name(text, "A signal script")?;
+            let mut draft = d.borrow_mut();
+            if draft.title.is_some() {
+                return fail("Declare one indicator or strategy per script.");
+            }
+            draft.title = Some(name);
+            draft.strategy = true;
+            Ok(())
+        }
+    );
+    let d = draft.clone();
+    register_script_fn!(
+        &mut engine,
+        &mut names,
+        "signal",
+        move |label: &str, test: Line| add_signal(&d, label, test)
+    );
+    // Compatibility with existing condition names. These produce labels only.
+    for word in ["buy_when", "sell_when", "close_buy_when", "close_sell_when"] {
+        let d = draft.clone();
+        register_script_fn!(&mut engine, &mut names, word, move |test: Line| add_signal(
+            &d, word, test
+        ));
+    }
     let d = draft.clone();
     // The first line of every script: what it is, and its short name.
     register_script_fn!(
@@ -873,6 +931,8 @@ fn describe_at(
         inputs: Vec::new(),
         values: Vec::new(),
         plots: Vec::new(),
+        strategy: false,
+        signals: Vec::new(),
         levels: Vec::new(),
         given: given.to_vec(),
     }));
@@ -895,13 +955,20 @@ fn describe_at(
         // The engine and the lines of the script end here. Only the draft is left.
     };
     run?;
-    let draft = Rc::try_unwrap(draft)
+    let mut draft = Rc::try_unwrap(draft)
         .map_err(|_| "The script kept a line it should have let go.".to_string())?
         .into_inner();
     let Some(title) = draft.title else {
         return Err(START_RULE.to_string());
     };
-    if draft.plots.is_empty() {
+    if draft.strategy && draft.signals.is_empty() {
+        return Err("A strategy requires a signal condition.".into());
+    }
+    // Allocate signal columns after plot columns so plot indices stay stable.
+    for (_, step) in &mut draft.signals {
+        *step = draft.plan.show(*step).ok_or("Invalid signal")?;
+    }
+    if !draft.strategy && draft.plots.is_empty() {
         return Err("An indicator must draw at least one plot.".into());
     }
     if draft.scale == Scale::Price && draft.plots.iter().any(|plot| plot.kind != PlotKind::Line) {
@@ -935,5 +1002,6 @@ fn describe_at(
         plots,
         levels: draft.levels,
         plan: draft.plan,
+        signals: draft.signals,
     })
 }

@@ -1,4 +1,6 @@
 #![cfg(target_arch = "wasm32")]
+use chart_core::drawings::{ListAction, default_levels, level_color};
+use chart_core::timeframes::Timeframes;
 use chart_core::{
     Bar, Chart, Color, LabelKind, Scene,
     drawings::{DrawingKind, TOOL_GROUPS},
@@ -11,6 +13,47 @@ const TEXT_LIGHT: &str = "#F2F0FF";
 const TEXT_DARK: &str = "#0B0A14";
 const FONT_FAMILY: &str = "'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace";
 
+use chart_core::drawings::Look;
+#[allow(clippy::too_many_arguments)]
+fn full_look(
+    color: u32,
+    width: u8,
+    label: &str,
+    line_style: u8,
+    show_labels: bool,
+    level_colors: bool,
+    bars: &[f64],
+    levels: &[f64],
+) -> Option<Look> {
+    let whole = |value: &f64| {
+        (value.is_finite() && value.fract() == 0.0 && *value >= 0.0).then_some(*value)
+    };
+    let only_bars = bars
+        .iter()
+        .map(|ms| {
+            whole(ms)
+                .filter(|ms| *ms >= 1.0 && *ms < 9.0e15)
+                .map(|ms| ms as i64)
+        })
+        .collect::<Option<Vec<i64>>>()?;
+    if levels.len() % 2 != 0 {
+        return None;
+    }
+    let levels = levels
+        .chunks_exact(2)
+        .map(|pair| {
+            Some((
+                pair[0],
+                whole(&pair[1]).filter(|color| *color <= 0xFFFFFF as f64)? as u32,
+            ))
+        })
+        .collect::<Option<Vec<(f64, u32)>>>()?;
+    Some(Look {
+        only_bars,
+        levels,
+        ..Look::plain(color, width, label, line_style, show_labels, level_colors)
+    })
+}
 /// Write a color the way the browser wants it.
 fn css(color: Color) -> String {
     let byte = |v: f32| (v.clamp(0.0, 1.0) * 255.0).round() as u8;
@@ -38,6 +81,7 @@ fn error(text: impl AsRef<str>) -> JsValue {
 #[wasm_bindgen]
 pub struct CandleChart {
     chart: Chart,
+    frames: Timeframes,
     scene: Scene,
     renderer: SurfaceRenderer<'static>,
     text: CanvasRenderingContext2d,
@@ -81,6 +125,7 @@ impl CandleChart {
             .map_err(|_| error("the text canvas gave an unknown drawing type"))?;
 
         Ok(CandleChart {
+            frames: Timeframes::new(60000),
             chart: Chart::new(width as f64, height as f64, scale.max(0.25)),
             scene: Scene::new(),
             renderer,
@@ -240,6 +285,7 @@ impl CandleChart {
         reduced: bool,
     ) {
         self.chart.set_bar_length(interval as i64);
+        self.frames = Timeframes::new(interval as i64);
         self.chart.set_decimals(decimals);
         self.chart.set_most_bars(limit);
         self.chart.set_auto_scroll(auto);
@@ -276,16 +322,173 @@ impl CandleChart {
             }
             bars.push(bar);
         }
+        let count = bars.len();
         match mode {
-            0 => self.chart.set_bars(&bars),
-            1 => return Ok(self.chart.prepend_bars(&bars)),
-            2 if bars.len() == 1 => return Ok(self.chart.apply_bar(bars[0]) as usize),
+            0 => self.frames.set(&mut self.chart, bars),
+            1 => return Ok(self.frames.prepend(&mut self.chart, bars)),
+            2 if bars.len() == 1 => {
+                return Ok(self.frames.update(&mut self.chart, bars[0]) as usize);
+            }
             _ => return Err(error("Invalid operation")),
         }
-        Ok(bars.len())
+        Ok(count)
     }
     pub fn tick_price(&mut self, time: f64, value: f64, volume: f64) -> bool {
-        self.chart.apply_tick(time as i64, value, volume)
+        self.frames
+            .tick(&mut self.chart, time as i64, value, volume)
+    }
+    pub fn drawing_list(&self) -> String {
+        let rows: Vec<_> = self
+            .chart
+            .drawing_rows()
+            .iter()
+            .map(|row| serde_json::json!({"kind": row.kind.number(), "name": row.kind.name(), "label": row.label, "hidden": row.hidden, "locked": row.locked, "selected": row.selected, "onThisBarLength": row.on_this_bar_length}))
+            .collect();
+        serde_json::Value::Array(rows).to_string()
+    }
+
+    /// The user pressed something in a row of that list. `action` 1
+    /// selects the drawing, 2 hides it or shows it again, 3 locks or
+    /// unlocks it, 4 deletes it. True if the drawings changed.
+    pub fn drawing_list_pick(&mut self, index: u32, action: u8) -> bool {
+        ListAction::from_number(action)
+            .is_some_and(|action| self.chart.pick_drawing_row(index as usize, action))
+    }
+
+    /// Keep the tool on after a drawing is made, to draw many in a row.
+    pub fn drawing_keep_tool(&mut self, keep: bool) {
+        self.chart.set_drawing_keep_tool(keep);
+    }
+
+    /// Lock all drawings: none can be moved while this is on.
+    pub fn drawing_lock_all(&mut self, on: bool) {
+        self.chart.set_drawing_lock_all(on);
+    }
+
+    /// Hide all drawings. They are kept. Picking a tool shows them again.
+    pub fn drawing_hide_all(&mut self, on: bool) {
+        self.chart.set_drawing_hide_all(on);
+    }
+
+    /// Delete all drawings. One undo brings them back. Returns how many there were.
+    pub fn drawing_remove_all(&mut self) -> u32 {
+        self.chart.remove_all_drawings() as u32
+    }
+
+    pub fn drawing_state(&self, keys: bool) -> String {
+        let chart = &self.chart;
+        let selected = chart.selected_drawing().map(|d| {
+            // The levels of a Fibonacci tool, for its settings: the ones
+            // it starts with and the ones the user added, each with its
+            // color, and if it is shown.
+            let shown = d.levels_shown();
+            let mut rows: Vec<(f64, u32, bool)> = shown.iter().map(|(ratio, color)| (*ratio, *color, true)).collect();
+            for ratio in default_levels(d.kind) {
+                if !shown.iter().any(|(kept, _)| kept == ratio) {
+                    rows.push((*ratio, level_color(*ratio), false));
+                }
+            }
+            rows.sort_by(|a, b| a.0.total_cmp(&b.0));
+            let level_rows: Vec<_> = rows.iter().map(|(ratio, color, on)| serde_json::json!({"ratio": ratio, "color": color, "on": on})).collect();
+            serde_json::json!({
+                "index": chart.selected_drawing_index(),
+                "kind": d.kind.number(),
+                "name": d.kind.name(),
+                "color": d.color,
+                "width": d.width,
+                "label": d.label,
+                "lineStyle": d.line_style,
+                "showLabels": d.show_labels,
+                // True for a Fibonacci tool, whose levels can each have a color.
+                "hasLevelColors": d.kind.has_level_colors(),
+                "levelColors": d.level_colors,
+                "locked": d.locked,
+                // True for a text, a note, a pin or a callout: its name is its text.
+                "hasText": d.kind.has_text(),
+                // The bar lengths it is shown on, in milliseconds. None means all.
+                "onlyBars": d.only_bars,
+                // True for a Fibonacci tool whose levels can be changed.
+                "hasLevels": d.kind.has_levels(),
+                "levelRows": level_rows,
+            })
+        });
+        serde_json::json!({
+            "tool": chart.active_drawing_tool().map_or(0, DrawingKind::number),
+            "twoPoints": chart.active_drawing_tool().is_some_and(|kind| !kind.one_point()),
+            "waiting": chart.drawing_waits_for_second(),
+            "freehand": chart.active_drawing_tool().is_some_and(DrawingKind::freehand),
+            "canFinish": chart.drawing_can_finish(),
+            "hint": chart.drawing_hint(keys),
+            "canUndo": chart.can_undo_drawing(),
+            "canRedo": chart.can_redo_drawing(),
+            "magnet": chart.drawing_magnet(),
+            "keepTool": chart.drawing_keep_tool(),
+            "lockAll": chart.drawing_lock_all(),
+            "hideAll": chart.drawing_hide_all(),
+            "count": chart.drawings().len(),
+            "selected": selected,
+        })
+        .to_string()
+    }
+
+    pub fn scroll_options(&self) -> Vec<f64> {
+        let s = self.chart.scroll();
+        vec![
+            s.auto as u8 as f64,
+            s.shift as u8 as f64,
+            self.chart.fixed_x(),
+            self.chart.shift_x(),
+        ]
+    }
+    pub fn auto_scroll(&mut self, on: bool) {
+        self.chart.set_auto_scroll(on)
+    }
+    pub fn chart_shift(&mut self, on: bool) {
+        self.chart.set_chart_shift(on)
+    }
+    pub fn timeframe(&mut self, ms: f64) -> bool {
+        self.frames.select(&mut self.chart, ms as i64)
+    }
+    pub fn signals(&mut self, start: usize, end: usize) -> String {
+        serde_json::to_string(&self.chart.signal_marks(start, end)).unwrap()
+    }
+    pub fn scripts(&self) -> String {
+        self.chart.indicator_scripts_json()
+    }
+    #[allow(clippy::too_many_arguments)]
+    pub fn style(
+        &mut self,
+        color: u32,
+        width: u8,
+        label: &str,
+        line_style: u8,
+        show_labels: bool,
+        level_colors: bool,
+        bars: Vec<f64>,
+        levels: Vec<f64>,
+    ) -> bool {
+        match full_look(
+            color,
+            width,
+            label,
+            line_style,
+            show_labels,
+            level_colors,
+            &bars,
+            &levels,
+        ) {
+            Some(look) => self.chart.give_selected_drawing_look(look),
+            None => false,
+        }
+    }
+    pub fn notices(&mut self) -> Vec<String> {
+        self.chart.take_alert_notices()
+    }
+    pub fn nudge(&mut self, x: i32, y: i32) -> bool {
+        self.chart.nudge_selected_drawing(x as i64, y as i64)
+    }
+    pub fn remove_script(&mut self, name: &str) -> bool {
+        self.chart.remove_script(name)
     }
     pub fn reset(&mut self) {
         self.chart.reset_view()

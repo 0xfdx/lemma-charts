@@ -1,3 +1,4 @@
+import { mountControls } from './controls.js';
 import init, { CandleChart } from './pkg/lemma_charts.js';
 
 let ready;
@@ -20,10 +21,21 @@ export async function createChart(container, options = {}) {
       !Number.isInteger(decimals) || decimals < 0 || decimals > 12 ||
       !Number.isInteger(maxBars) || maxBars < 0 || maxBars > 0x7fffffff)
     throw new RangeError('Invalid chart configuration');
+  const controls=options.controls!==false;
+  const timeframes=Object.freeze([...new Set([intervalMs,...(options.timeframes??[60000,300000,900000,3600000,14400000,86400000])])]
+    .filter(ms=>Number.isSafeInteger(ms)&&ms>=intervalMs&&ms%intervalMs===0).sort((a,b)=>a-b));
+  let period=intervalMs, syncControls;
   await (ready ??= init(options.wasm ? {module_or_path: options.wasm} : undefined)
     .catch(error => { ready = undefined; throw error; }));
   const root = document.createElement('div');
   root.style.cssText = 'position:relative;width:100%;height:100%;touch-action:none;user-select:none;overflow:hidden';
+  const wrapper=document.createElement('div');
+  wrapper.style.cssText='position:relative;width:100%;height:100%;container-type:inline-size';
+  wrapper.append(root);
+  if(controls) {
+    root.style.height='calc(100% - 40px)';
+    root.style.top='40px';
+  }
   root.tabIndex = 0;
   root.setAttribute('aria-label', options.label ?? 'Candlestick chart');
   const [shapes, text, overlay] = Array.from({length:3}, () => {
@@ -36,6 +48,7 @@ export async function createChart(container, options = {}) {
   let scale = devicePixelRatio || 1;
   const engine = await CandleChart.create(shapes, text, scale, !!options.forceWebGL);
   engine.configure(intervalMs, decimals, maxBars, autoScroll, reducedMotion);
+  engine.chart_shift(!!options.chartShift);
   const lifetime = new AbortController();
   const layers = new Set(), cleanups = new Set();
   let frame, disposed = false, source;
@@ -46,7 +59,34 @@ export async function createChart(container, options = {}) {
     frame = null;
     engine.frame(now);
     if (engine.running()) invalidate();
+    syncControls?.();
+    for (const message of engine.notices()) {
+      root.dispatchEvent(new CustomEvent('chartalert',{detail:message}));
+      if(disposed)return;
+    }
     ctx.clearRect(0, 0, overlay.width, overlay.height);
+    if (signalsEnabled) {
+      const v=chart.viewport();
+      ctx.save();
+      ctx.scale(scale,scale);
+      ctx.beginPath();
+      ctx.rect(0,0,v.width,v.height);
+      ctx.clip();
+      const marks=chart.signals(Math.max(0,Math.floor(v.right-v.width/v.barWidth)),Math.max(0,Math.ceil(v.right)));
+      ctx.font='11px system-ui';
+      let edge=-Infinity;
+      for(const mark of marks){
+        const x=chart.timeToX(mark.time), y=chart.priceToY(mark.price);
+        if(x==null)continue;
+        ctx.fillStyle='#ffca64';
+        ctx.beginPath();ctx.arc(x,y,3.5,0,Math.PI*2);ctx.fill();
+        if(x>edge){
+          ctx.fillText(mark.label,x+4,y-8);
+          edge=x+ctx.measureText(mark.label).width+12;
+        }
+      }
+      ctx.restore();
+    }
     for (const draw of layers) {
       ctx.save();
       ctx.scale(scale, scale);
@@ -98,7 +138,23 @@ export async function createChart(container, options = {}) {
     invalidate();
     return result;
   };
+  let signalsEnabled=false;
   const chart = {
+    timeframes, timeframe:()=>period,
+    setTimeframe:change(ms=>{
+      if(!timeframes.includes(ms))throw new RangeError('Unsupported timeframe');
+      if(engine.timeframe(ms))period=ms;
+    }),
+    scroll(){
+      const [auto,shift,fixedX,shiftX]=engine.scroll_options();
+      return {autoScroll:!!auto,chartShift:!!shift,fixedX:fixedX/scale,shiftX:shiftX/scale};
+    },
+    setAutoScroll:change(on=>engine.auto_scroll(on)),
+    setChartShift:change(on=>engine.chart_shift(on)),
+    removeScript:change(name=>engine.remove_script(name)),
+    scripts:()=>JSON.parse(engine.scripts()).scripts,
+    signals:(start=0,end=chart.viewport().count)=>JSON.parse(engine.signals(start,end))
+      .map(([id,time,price,label])=>({id,time,price,label})),
     element: root, invalidate, setSource: change(setSource),
     setData: change(rows => engine.write(pack(rows), 0)),
     prepend: change(rows => engine.write(pack(rows), 1)),
@@ -140,7 +196,7 @@ export async function createChart(container, options = {}) {
     removeSelected: change(() => engine.drawing_remove_selected()),
     saveDrawings: () => engine.drawings_json(),
     restoreDrawings: change(json => engine.restore(json)),
-    addIndicator: change(name => engine.add_indicator(name)),
+    addIndicator: change(name => {signalsEnabled=true;return engine.add_indicator(name);}),
     setInputs: change((id, inputs) => engine.inputs(id, inputs)),
     removeIndicator: change(id => engine.remove_indicator(id)),
     registerIndicator: change((name, script) => engine.script(name, script)),
@@ -164,11 +220,16 @@ export async function createChart(container, options = {}) {
       cancelAnimationFrame(frame);
       layers.clear();
       try { for (const off of cleanups) off(); }
-      finally { engine.free(); root.remove(); }
+      finally { engine.free(); wrapper.remove(); }
     }
   };
   try {
-    container.append(root);
+    container.append(wrapper);
+    if(controls){
+      const host=document.createElement('div');
+      wrapper.append(host);
+      syncControls=mountControls(host,chart,engine,lifetime.signal);
+    }
     resize();
     observer.observe(root);
     window.addEventListener('resize', resize, {signal:lifetime.signal});
@@ -259,6 +320,10 @@ function interactions(root, engine, scale, signal, invalidate) {
       engine.drawing_deselect();
     } else if (e.key === 'Delete' || e.key === 'Backspace') engine.drawing_remove_selected();
     else if (e.key === 'Enter') engine.drawing_finish();
+    else if (e.key.startsWith('Arrow')) {
+      const delta={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];
+      if(!delta || !engine.nudge(...delta))return;
+    }
     else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z')
       e.shiftKey ? engine.drawing_redo() : engine.drawing_undo();
     else return;

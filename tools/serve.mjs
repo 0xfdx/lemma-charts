@@ -7,6 +7,7 @@ export function serve(port = 0) {
     const path = req.url.split('?')[0];
     const files = new Map([
       ['/', ['examples/index.html','text/html']],
+      ['/controls.js',['controls.js','text/javascript']],
       ['/index.js',['index.js','text/javascript']],
       ['/pkg/lemma_charts.js',['pkg/lemma_charts.js','text/javascript']],
       ['/pkg/lemma_charts_bg.wasm',['pkg/lemma_charts_bg.wasm','application/wasm']]

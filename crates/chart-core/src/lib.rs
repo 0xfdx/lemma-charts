@@ -19,3 +19,4 @@ pub use scene::{Color, Label, LabelKind, Rect, Scene, Stats, Theme};
 pub use scroll::{Mark, OlderBars, OlderRequest, Scroll};
 pub use series::{Bar, Series};
 pub use view::{PriceScale, View};
+pub mod timeframes;

@@ -1629,7 +1629,11 @@ impl Chart {
                         .map_or(name, |described| described.title.as_str()),
                 )
                 .text("about", &about_of(source))
-                // A script that does not run counts as an indicator here.
+                .flag(
+                    "strategy",
+                    run.as_ref().is_ok_and(|v| !v.signals.is_empty()),
+                )
+                .text("source", source)
                 .flag("custom", custom);
             if custom {
                 fields = fields
@@ -2238,4 +2242,60 @@ impl Chart {
         scene.rect(pw, first, line, last - first, theme.edge);
         scene.rect(0.0, last, view.width, line, theme.edge);
     }
+}
+
+impl Chart {
+    pub fn signal_marks(&mut self, from: usize, to: usize) -> Vec<(u32, i64, f64, String)> {
+        let mut out = Vec::new();
+        for item in &mut self.indicators.list {
+            let desc = &item.described;
+            if desc.signals.is_empty() {
+                continue;
+            }
+            item.worked.fit(&desc.plan, &self.series);
+            for i in from..to.min(self.series.len()) {
+                for (label, place) in &desc.signals {
+                    let value = item.worked.value(&desc.plan, *place, &self.series, i);
+                    if value.is_finite() && value > 0. {
+                        let b = self.series.bar(i);
+                        out.push((item.id, b.time, b.close, label.clone()));
+                    }
+                }
+            }
+        }
+        out
+    }
+}
+#[test]
+fn signals_track_revised_bars_without_execution() {
+    let mut chart = Chart::new(600., 400., 1.);
+    chart
+        .set_script("test", r#"strategy("Test"); buy_when(above(close,open));"#)
+        .unwrap();
+    let id = chart.add_indicator("test").unwrap();
+    let b = crate::Bar {
+        time: 0,
+        open: 2.,
+        high: 3.,
+        low: 1.,
+        close: 3.,
+        volume: 0.,
+    };
+    chart.set_bars(&[b]);
+    assert_eq!(
+        chart.signal_marks(0, 1),
+        vec![(id, 0, 3., "buy_when".into())]
+    );
+    chart.apply_bar(crate::Bar { close: 1., ..b });
+    assert!(chart.signal_marks(0, 1).is_empty());
+    assert!(chart.add_indicator("ma_cross").is_some());
+    assert!(chart.add_indicator("breakout").is_some());
+    assert!(
+        chart
+            .set_script(
+                "bad",
+                r#"strategy("Test"); stop_loss(5); buy_when(above(close,open));"#
+            )
+            .is_err()
+    );
 }
