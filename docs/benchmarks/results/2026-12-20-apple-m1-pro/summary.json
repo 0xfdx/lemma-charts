@@ -1,0 +1,6369 @@
+{
+  "env": {
+    "date": "2026-12-20T17:58:55.819Z",
+    "label": "Apple M1 Pro laptop, 16 GB, headless Chrome",
+    "commit": "8f45a35cbe58d6cc207d3bc8730242ad621cd822fc931f1cf48870b48916b66c",
+    "uncommittedChanges": false,
+    "seed": 1,
+    "trials": 5,
+    "profile": "full",
+    "computer": {
+      "os": "macOS 27.2.1",
+      "arch": "arm64",
+      "cpu": "Apple M1 Pro",
+      "cores": 10,
+      "memoryGb": 16,
+      "power": {
+        "source": "AC Power",
+        "lowPowerMode": false
+      }
+    },
+    "browser": {
+      "name": "Chrome 159.0.8154.110",
+      "headless": true,
+      "launchArgs": [],
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)",
+      "softwareRendering": false,
+      "webgpu": {
+        "vendor": "apple",
+        "architecture": "metal-3",
+        "description": "",
+        "softwareFallback": false
+      },
+      "devicePixelRatio": 1,
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "chartSize": {
+        "width": 1200,
+        "height": 600
+      },
+      "refreshMs": 16.67,
+      "cacheState": "A new browser with an empty profile for every trial."
+    },
+    "versions": {
+      "lemma-charts": "0.1.0 (this checkout, commit above)",
+      "lightweight-charts": "5.4.0",
+      "echarts": "6.1.0",
+      "node": "v20.19.3",
+      "playwright-core": "1.66.1",
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)"
+    },
+    "lemmaBuild": {
+      "command": "wasm-pack build crates/chart-web --target web --release --out-dir ../../pkg --out-name lemma_charts",
+      "cargoProfile": "release: opt-level 3, lto on, codegen-units 1",
+      "wasmBytes": 4628415,
+      "forcedWebGL2": false
+    },
+    "jobs": 68,
+    "wallClockMinutes": 29.9
+  },
+  "rows": [
+    {
+      "workload": "initial",
+      "lib": "lemma",
+      "library": "Lemma Charts",
+      "version": "this checkout",
+      "backend": "webgpu",
+      "params": {
+        "size": 10000,
+        "view": "recent",
+        "format": "objects"
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "paintMs": {
+          "median": 33.595,
+          "min": 32.62,
+          "max": 34.03,
+          "n": 5
+        },
+        "workMs": {
+          "median": 18.59,
+          "min": 18.3,
+          "max": 20.535,
+          "n": 5
+        },
+        "submitMs": {
+          "median": 4.345,
+          "min": 3.895,
+          "max": 5.46,
+          "n": 5
+        },
+        "frameMs": {
+          "median": 3.72,
+          "min": 2.73,
+          "max": 4.38,
+          "n": 5
+        },
+        "prepareMs": {
+          "median": 0.825,
+          "min": 0.725,
+          "max": 3.205,
+          "n": 5
+        },
+        "createMs": {
+          "median": 26.9,
+          "min": 26.705,
+          "max": 145.965,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "initial",
+      "lib": "lemma",
+      "library": "Lemma Charts",
+      "version": "this checkout",
+      "backend": "webgpu",
+      "params": {
+        "size": 10000,
+        "view": "recent",
+        "format": "packed"
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "paintMs": {
+          "median": 33.755,
+          "min": 33.33,
+          "max": 34.45,
+          "n": 5
+        },
+        "workMs": {
+          "median": 18.955,
+          "min": 18.595,
+          "max": 20.31,
+          "n": 5
+        },
+        "submitMs": {
+          "median": 1.855,
+          "min": 1.66,
+          "max": 2.085,
+          "n": 5
+        },
+        "frameMs": {
+          "median": 3.45,
+          "min": 3.12,
+          "max": 4.59,
+          "n": 5
+        },
+        "prepareMs": {
+          "median": 0.05,
+          "min": 0.05,
+          "max": 0.09,
+          "n": 5
+        },
+        "createMs": {
+          "median": 28.12,
+          "min": 26.71,
+          "max": 39.02,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "initial",
+      "lib": "lightweight",
+      "library": "Lightweight Charts",
+      "version": "5.4.0",
+      "backend": "canvas2d",
+      "params": {
+        "size": 10000,
+        "view": "recent"
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "paintMs": {
+          "median": 38.22,
+          "min": 37.385,
+          "max": 50.465,
+          "n": 5
+        },
+        "workMs": {
+          "median": 37.55,
+          "min": 36.725,
+          "max": 49.665,
+          "n": 5
+        },
+        "submitMs": {
+          "median": 8.465,
+          "min": 8.065,
+          "max": 9.605,
+          "n": 5
+        },
+        "frameMs": {
+          "median": 22.1,
+          "min": 21.715,
+          "max": 34.21,
+          "n": 5
+        },
+        "prepareMs": {
+          "median": 0.72,
+          "min": 0.635,
+          "max": 0.795,
+          "n": 5
+        },
+        "createMs": {
+          "median": 4.265,
+          "min": 4.015,
+          "max": 6.035,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "initial",
+      "lib": "echarts",
+      "library": "Apache ECharts",
+      "version": "6.1.0",
+      "backend": "canvas2d",
+      "params": {
+        "size": 10000,
+        "view": "recent"
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "paintMs": {
+          "median": 50.81,
+          "min": 49.59,
+          "max": 83.33,
+          "n": 5
+        },
+        "workMs": {
+          "median": 49.77,
+          "min": 45.75,
+          "max": 73.275,
+          "n": 5
+        },
+        "submitMs": {
+          "median": 48.215,
+          "min": 44.235,
+          "max": 71.265,
+          "n": 5
+        },
+        "frameMs": {
+          "median": 13.575,
+          "min": 2.345,
+          "max": 16.785,
+          "n": 5
+        },
+        "prepareMs": {
+          "median": 0.84,
+          "min": 0.615,
+          "max": 1.04,
+          "n": 5
+        },
+        "createMs": {
+          "median": 1.365,
+          "min": 1.29,
+          "max": 1.595,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "initial",
+      "lib": "lemma",
+      "library": "Lemma Charts",
+      "version": "this checkout",
+      "backend": "webgpu",
+      "params": {
+        "size": 10000,
+        "view": "all",
+        "format": "objects"
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "paintMs": {
+          "median": 33.4,
+          "min": 33.07,
+          "max": 33.98,
+          "n": 5
+        },
+        "workMs": {
+          "median": 18.635,
+          "min": 18.245,
+          "max": 19.88,
+          "n": 5
+        },
+        "submitMs": {
+          "median": 4.39,
+          "min": 4.03,
+          "max": 4.715,
+          "n": 5
+        },
+        "frameMs": {
+          "median": 3.895,
+          "min": 2.54,
+          "max": 4.345,
+          "n": 5
+        },
+        "prepareMs": {
+          "median": 0.83,
+          "min": 0.73,
+          "max": 1.165,
+          "n": 5
+        },
+        "createMs": {
+          "median": 30.955,
+          "min": 29.605,
+          "max": 35.745,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "initial",
+      "lib": "lemma",
+      "library": "Lemma Charts",
+      "version": "this checkout",
+      "backend": "webgpu",
+      "params": {
+        "size": 10000,
+        "view": "all",
+        "format": "packed"
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "paintMs": {
+          "median": 33.38,
+          "min": 32.855,
+          "max": 33.385,
+          "n": 5
+        },
+        "workMs": {
+          "median": 18.875,
+          "min": 18.59,
+          "max": 19.34,
+          "n": 5
+        },
+        "submitMs": {
+          "median": 1.815,
+          "min": 1.72,
+          "max": 2.11,
+          "n": 5
+        },
+        "frameMs": {
+          "median": 3.545,
+          "min": 3.02,
+          "max": 4.47,
+          "n": 5
+        },
+        "prepareMs": {
+          "median": 0.055,
+          "min": 0.05,
+          "max": 0.065,
+          "n": 5
+        },
+        "createMs": {
+          "median": 30.395,
+          "min": 27.575,
+          "max": 35.285,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "initial",
+      "lib": "lightweight",
+      "library": "Lightweight Charts",
+      "version": "5.4.0",
+      "backend": "canvas2d",
+      "params": {
+        "size": 10000,
+        "view": "all"
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": "Asked for 10,000 bars on screen. The library showed 2,287 bars.",
+      "checksOk": true,
+      "viewReached": false,
+      "picturesOk": true,
+      "metrics": {
+        "paintMs": {
+          "median": 42.29,
+          "min": 40.7,
+          "max": 43.98,
+          "n": 5
+        },
+        "workMs": {
+          "median": 41.045,
+          "min": 39.52,
+          "max": 42.185,
+          "n": 5
+        },
+        "submitMs": {
+          "median": 9.065,
+          "min": 8.65,
+          "max": 11.69,
+          "n": 5
+        },
+        "frameMs": {
+          "median": 25.06,
+          "min": 24.595,
+          "max": 26.06,
+          "n": 5
+        },
+        "prepareMs": {
+          "median": 0.72,
+          "min": 0.67,
+          "max": 0.745,
+          "n": 5
+        },
+        "createMs": {
+          "median": 4.28,
+          "min": 4.17,
+          "max": 4.96,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "initial",
+      "lib": "lightweight",
+      "library": "Lightweight Charts",
+      "version": "5.4.0",
+      "backend": "canvas2d",
+      "params": {
+        "variant": "dense",
+        "size": 10000,
+        "view": "all"
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "paintMs": {
+          "median": 41.03,
+          "min": 39.025,
+          "max": 42.6,
+          "n": 5
+        },
+        "workMs": {
+          "median": 39.975,
+          "min": 38.155,
+          "max": 41.49,
+          "n": 5
+        },
+        "submitMs": {
+          "median": 8.195,
+          "min": 7.685,
+          "max": 8.62,
+          "n": 5
+        },
+        "frameMs": {
+          "median": 24.875,
+          "min": 22.46,
+          "max": 25.995,
+          "n": 5
+        },
+        "prepareMs": {
+          "median": 0.715,
+          "min": 0.585,
+          "max": 0.775,
+          "n": 5
+        },
+        "createMs": {
+          "median": 4.34,
+          "min": 4.07,
+          "max": 4.56,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "initial",
+      "lib": "echarts",
+      "library": "Apache ECharts",
+      "version": "6.1.0",
+      "backend": "canvas2d",
+      "params": {
+        "size": 10000,
+        "view": "all"
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "paintMs": {
+          "median": 100.42,
+          "min": 99.945,
+          "max": 116.65,
+          "n": 5
+        },
+        "workMs": {
+          "median": 84.145,
+          "min": 83.885,
+          "max": 100.865,
+          "n": 5
+        },
+        "submitMs": {
+          "median": 44.18,
+          "min": 42.72,
+          "max": 50.425,
+          "n": 5
+        },
+        "frameMs": {
+          "median": 1.565,
+          "min": 1.415,
+          "max": 2.12,
+          "n": 5
+        },
+        "prepareMs": {
+          "median": 0.65,
+          "min": 0.625,
+          "max": 1.2,
+          "n": 5
+        },
+        "createMs": {
+          "median": 1.36,
+          "min": 1.305,
+          "max": 1.485,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "initial",
+      "lib": "lemma",
+      "library": "Lemma Charts",
+      "version": "this checkout",
+      "backend": "webgpu",
+      "params": {
+        "size": 100000,
+        "view": "recent",
+        "format": "objects"
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "paintMs": {
+          "median": 33.335,
+          "min": 32.59,
+          "max": 33.585,
+          "n": 5
+        },
+        "workMs": {
+          "median": 20.165,
+          "min": 18.675,
+          "max": 20.78,
+          "n": 5
+        },
+        "submitMs": {
+          "median": 16.985,
+          "min": 15.695,
+          "max": 17.87,
+          "n": 5
+        },
+        "frameMs": {
+          "median": 4.44,
+          "min": 2.875,
+          "max": 5.74,
+          "n": 5
+        },
+        "prepareMs": {
+          "median": 5.565,
+          "min": 4.985,
+          "max": 7.285,
+          "n": 5
+        },
+        "createMs": {
+          "median": 32.295,
+          "min": 30.055,
+          "max": 35.055,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "initial",
+      "lib": "lemma",
+      "library": "Lemma Charts",
+      "version": "this checkout",
+      "backend": "webgpu",
+      "params": {
+        "size": 100000,
+        "view": "recent",
+        "format": "packed"
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "paintMs": {
+          "median": 33.325,
+          "min": 32.745,
+          "max": 33.625,
+          "n": 5
+        },
+        "workMs": {
+          "median": 18.895,
+          "min": 18.335,
+          "max": 19.485,
+          "n": 5
+        },
+        "submitMs": {
+          "median": 7.89,
+          "min": 7.71,
+          "max": 9.88,
+          "n": 5
+        },
+        "frameMs": {
+          "median": 3.41,
+          "min": 3.21,
+          "max": 4.725,
+          "n": 5
+        },
+        "prepareMs": {
+          "median": 0.08,
+          "min": 0.06,
+          "max": 0.095,
+          "n": 5
+        },
+        "createMs": {
+          "median": 28.625,
+          "min": 26.275,
+          "max": 32.8,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "initial",
+      "lib": "lightweight",
+      "library": "Lightweight Charts",
+      "version": "5.4.0",
+      "backend": "canvas2d",
+      "params": {
+        "size": 100000,
+        "view": "recent"
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "paintMs": {
+          "median": 105.605,
+          "min": 103.915,
+          "max": 118.11,
+          "n": 5
+        },
+        "workMs": {
+          "median": 104.815,
+          "min": 103.215,
+          "max": 117.295,
+          "n": 5
+        },
+        "submitMs": {
+          "median": 53.71,
+          "min": 51.185,
+          "max": 60.335,
+          "n": 5
+        },
+        "frameMs": {
+          "median": 56.09,
+          "min": 54.4,
+          "max": 68.735,
+          "n": 5
+        },
+        "prepareMs": {
+          "median": 4.58,
+          "min": 4.365,
+          "max": 5.47,
+          "n": 5
+        },
+        "createMs": {
+          "median": 4.54,
+          "min": 4.16,
+          "max": 5.66,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "initial",
+      "lib": "echarts",
+      "library": "Apache ECharts",
+      "version": "6.1.0",
+      "backend": "canvas2d",
+      "params": {
+        "size": 100000,
+        "view": "recent"
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "paintMs": {
+          "median": 133.32,
+          "min": 116.2,
+          "max": 133.42,
+          "n": 5
+        },
+        "workMs": {
+          "median": 118.035,
+          "min": 111.14,
+          "max": 122.015,
+          "n": 5
+        },
+        "submitMs": {
+          "median": 116.025,
+          "min": 109.405,
+          "max": 120.225,
+          "n": 5
+        },
+        "frameMs": {
+          "median": 6.045,
+          "min": 2.565,
+          "max": 14.385,
+          "n": 5
+        },
+        "prepareMs": {
+          "median": 3.475,
+          "min": 2.865,
+          "max": 4.19,
+          "n": 5
+        },
+        "createMs": {
+          "median": 1.43,
+          "min": 1.33,
+          "max": 1.54,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "initial",
+      "lib": "lemma",
+      "library": "Lemma Charts",
+      "version": "this checkout",
+      "backend": "webgpu",
+      "params": {
+        "size": 100000,
+        "view": "all",
+        "format": "objects"
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "paintMs": {
+          "median": 33.065,
+          "min": 32.645,
+          "max": 33.36,
+          "n": 5
+        },
+        "workMs": {
+          "median": 20.685,
+          "min": 19.47,
+          "max": 23.36,
+          "n": 5
+        },
+        "submitMs": {
+          "median": 17.785,
+          "min": 16.27,
+          "max": 20.72,
+          "n": 5
+        },
+        "frameMs": {
+          "median": 5.24,
+          "min": 3.855,
+          "max": 8.585,
+          "n": 5
+        },
+        "prepareMs": {
+          "median": 5.01,
+          "min": 4.85,
+          "max": 5.595,
+          "n": 5
+        },
+        "createMs": {
+          "median": 27.905,
+          "min": 26.245,
+          "max": 32.33,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "initial",
+      "lib": "lemma",
+      "library": "Lemma Charts",
+      "version": "this checkout",
+      "backend": "webgpu",
+      "params": {
+        "size": 100000,
+        "view": "all",
+        "format": "packed"
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "paintMs": {
+          "median": 33.265,
+          "min": 33,
+          "max": 33.57,
+          "n": 5
+        },
+        "workMs": {
+          "median": 18.635,
+          "min": 17.94,
+          "max": 19.945,
+          "n": 5
+        },
+        "submitMs": {
+          "median": 8.5,
+          "min": 7.705,
+          "max": 9.38,
+          "n": 5
+        },
+        "frameMs": {
+          "median": 3.785,
+          "min": 2.945,
+          "max": 5.34,
+          "n": 5
+        },
+        "prepareMs": {
+          "median": 0.075,
+          "min": 0.07,
+          "max": 0.095,
+          "n": 5
+        },
+        "createMs": {
+          "median": 27.06,
+          "min": 26.16,
+          "max": 28.865,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "initial",
+      "lib": "lightweight",
+      "library": "Lightweight Charts",
+      "version": "5.4.0",
+      "backend": "canvas2d",
+      "params": {
+        "size": 100000,
+        "view": "all"
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": "Asked for 100,000 bars on screen. The library showed 2,279 bars.",
+      "checksOk": true,
+      "viewReached": false,
+      "picturesOk": true,
+      "metrics": {
+        "paintMs": {
+          "median": 119.065,
+          "min": 103.55,
+          "max": 125.165,
+          "n": 5
+        },
+        "workMs": {
+          "median": 117.785,
+          "min": 102.35,
+          "max": 123.71,
+          "n": 5
+        },
+        "submitMs": {
+          "median": 58.645,
+          "min": 49.97,
+          "max": 62.69,
+          "n": 5
+        },
+        "frameMs": {
+          "median": 68.96,
+          "min": 53.54,
+          "max": 74.93,
+          "n": 5
+        },
+        "prepareMs": {
+          "median": 5.145,
+          "min": 4.645,
+          "max": 6.565,
+          "n": 5
+        },
+        "createMs": {
+          "median": 4.45,
+          "min": 4.265,
+          "max": 5.125,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "initial",
+      "lib": "lightweight",
+      "library": "Lightweight Charts",
+      "version": "5.4.0",
+      "backend": "canvas2d",
+      "params": {
+        "variant": "dense",
+        "size": 100000,
+        "view": "all"
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "paintMs": {
+          "median": 100.94,
+          "min": 92.895,
+          "max": 113.81,
+          "n": 5
+        },
+        "workMs": {
+          "median": 99.53,
+          "min": 91.515,
+          "max": 112.375,
+          "n": 5
+        },
+        "submitMs": {
+          "median": 53.11,
+          "min": 48.39,
+          "max": 62.26,
+          "n": 5
+        },
+        "frameMs": {
+          "median": 59.435,
+          "min": 49.87,
+          "max": 62.975,
+          "n": 5
+        },
+        "prepareMs": {
+          "median": 4.695,
+          "min": 4.325,
+          "max": 4.88,
+          "n": 5
+        },
+        "createMs": {
+          "median": 4.29,
+          "min": 4.195,
+          "max": 4.515,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "initial",
+      "lib": "echarts",
+      "library": "Apache ECharts",
+      "version": "6.1.0",
+      "backend": "canvas2d",
+      "params": {
+        "size": 100000,
+        "view": "all"
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "paintMs": {
+          "median": 682.725,
+          "min": 667.325,
+          "max": 683.335,
+          "n": 5
+        },
+        "workMs": {
+          "median": 666.895,
+          "min": 650.995,
+          "max": 667.06,
+          "n": 5
+        },
+        "submitMs": {
+          "median": 117.77,
+          "min": 115.905,
+          "max": 120.255,
+          "n": 5
+        },
+        "frameMs": {
+          "median": 1.43,
+          "min": 0.805,
+          "max": 1.5,
+          "n": 5
+        },
+        "prepareMs": {
+          "median": 3.24,
+          "min": 2.995,
+          "max": 3.485,
+          "n": 5
+        },
+        "createMs": {
+          "median": 1.41,
+          "min": 1.36,
+          "max": 1.45,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "initial",
+      "lib": "lemma",
+      "library": "Lemma Charts",
+      "version": "this checkout",
+      "backend": "webgpu",
+      "params": {
+        "size": 1000000,
+        "view": "recent",
+        "format": "objects"
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "paintMs": {
+          "median": 150.29,
+          "min": 149.495,
+          "max": 150.345,
+          "n": 5
+        },
+        "workMs": {
+          "median": 140.935,
+          "min": 137.23,
+          "max": 142.45,
+          "n": 5
+        },
+        "submitMs": {
+          "median": 136.6,
+          "min": 134.545,
+          "max": 140.12,
+          "n": 5
+        },
+        "frameMs": {
+          "median": 8.505,
+          "min": 4.89,
+          "max": 10.015,
+          "n": 5
+        },
+        "prepareMs": {
+          "median": 68.195,
+          "min": 65.63,
+          "max": 78.62,
+          "n": 5
+        },
+        "createMs": {
+          "median": 45.57,
+          "min": 33.08,
+          "max": 63.035,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "initial",
+      "lib": "lemma",
+      "library": "Lemma Charts",
+      "version": "this checkout",
+      "backend": "webgpu",
+      "params": {
+        "size": 1000000,
+        "view": "recent",
+        "format": "packed"
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "paintMs": {
+          "median": 84.13,
+          "min": 82.445,
+          "max": 85.125,
+          "n": 5
+        },
+        "workMs": {
+          "median": 77.76,
+          "min": 73.125,
+          "max": 85.075,
+          "n": 5
+        },
+        "submitMs": {
+          "median": 73.555,
+          "min": 69.785,
+          "max": 80.885,
+          "n": 5
+        },
+        "frameMs": {
+          "median": 11.875,
+          "min": 6.805,
+          "max": 20.01,
+          "n": 5
+        },
+        "prepareMs": {
+          "median": 0.09,
+          "min": 0.075,
+          "max": 0.105,
+          "n": 5
+        },
+        "createMs": {
+          "median": 27.14,
+          "min": 25.955,
+          "max": 28.345,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "initial",
+      "lib": "lemma",
+      "library": "Lemma Charts",
+      "version": "this checkout",
+      "backend": "webgl2",
+      "params": {
+        "variant": "webgl2",
+        "size": 1000000,
+        "view": "recent",
+        "format": "objects"
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "paintMs": {
+          "median": 150.05,
+          "min": 149.51,
+          "max": 150.555,
+          "n": 5
+        },
+        "workMs": {
+          "median": 143.03,
+          "min": 137.085,
+          "max": 147.775,
+          "n": 5
+        },
+        "submitMs": {
+          "median": 140.235,
+          "min": 134.805,
+          "max": 144.285,
+          "n": 5
+        },
+        "frameMs": {
+          "median": 10.715,
+          "min": 4.72,
+          "max": 15.325,
+          "n": 5
+        },
+        "prepareMs": {
+          "median": 58.6,
+          "min": 53.86,
+          "max": 76.295,
+          "n": 5
+        },
+        "createMs": {
+          "median": 120.28,
+          "min": 97.135,
+          "max": 145.555,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "initial",
+      "lib": "lightweight",
+      "library": "Lightweight Charts",
+      "version": "5.4.0",
+      "backend": "canvas2d",
+      "params": {
+        "size": 1000000,
+        "view": "recent"
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "paintMs": {
+          "median": 1043.015,
+          "min": 969.275,
+          "max": 1087.21,
+          "n": 5
+        },
+        "workMs": {
+          "median": 1042.305,
+          "min": 968.57,
+          "max": 1086.485,
+          "n": 5
+        },
+        "submitMs": {
+          "median": 743.445,
+          "min": 684.085,
+          "max": 791.2,
+          "n": 5
+        },
+        "frameMs": {
+          "median": 301.785,
+          "min": 285.99,
+          "max": 309.91,
+          "n": 5
+        },
+        "prepareMs": {
+          "median": 46.79,
+          "min": 43.715,
+          "max": 52.575,
+          "n": 5
+        },
+        "createMs": {
+          "median": 4.325,
+          "min": 4.17,
+          "max": 4.365,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "initial",
+      "lib": "echarts",
+      "library": "Apache ECharts",
+      "version": "6.1.0",
+      "backend": "canvas2d",
+      "params": {
+        "size": 1000000,
+        "view": "recent"
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "paintMs": {
+          "median": 1016,
+          "min": 916.465,
+          "max": 1100.51,
+          "n": 5
+        },
+        "workMs": {
+          "median": 1003.285,
+          "min": 909.865,
+          "max": 1085.5,
+          "n": 5
+        },
+        "submitMs": {
+          "median": 1000.58,
+          "min": 907.365,
+          "max": 1082.74,
+          "n": 5
+        },
+        "frameMs": {
+          "median": 6.695,
+          "min": 2.875,
+          "max": 11.13,
+          "n": 5
+        },
+        "prepareMs": {
+          "median": 31.36,
+          "min": 30.045,
+          "max": 35.94,
+          "n": 5
+        },
+        "createMs": {
+          "median": 1.65,
+          "min": 1.59,
+          "max": 1.775,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "initial",
+      "lib": "lemma",
+      "library": "Lemma Charts",
+      "version": "this checkout",
+      "backend": "webgpu",
+      "params": {
+        "size": 1000000,
+        "view": "all",
+        "format": "objects"
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "paintMs": {
+          "median": 132.74,
+          "min": 132.245,
+          "max": 150.245,
+          "n": 5
+        },
+        "workMs": {
+          "median": 122.69,
+          "min": 118.93,
+          "max": 139.095,
+          "n": 5
+        },
+        "submitMs": {
+          "median": 120.295,
+          "min": 116.225,
+          "max": 136.29,
+          "n": 5
+        },
+        "frameMs": {
+          "median": 6.705,
+          "min": 3.185,
+          "max": 16.42,
+          "n": 5
+        },
+        "prepareMs": {
+          "median": 57.34,
+          "min": 52.86,
+          "max": 74.165,
+          "n": 5
+        },
+        "createMs": {
+          "median": 28.505,
+          "min": 27.995,
+          "max": 62.065,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "initial",
+      "lib": "lemma",
+      "library": "Lemma Charts",
+      "version": "this checkout",
+      "backend": "webgpu",
+      "params": {
+        "size": 1000000,
+        "view": "all",
+        "format": "packed"
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "paintMs": {
+          "median": 83.3,
+          "min": 83.165,
+          "max": 84.25,
+          "n": 5
+        },
+        "workMs": {
+          "median": 75.595,
+          "min": 73.015,
+          "max": 77.455,
+          "n": 5
+        },
+        "submitMs": {
+          "median": 71.895,
+          "min": 69.54,
+          "max": 73.695,
+          "n": 5
+        },
+        "frameMs": {
+          "median": 10.025,
+          "min": 7.545,
+          "max": 11.08,
+          "n": 5
+        },
+        "prepareMs": {
+          "median": 0.09,
+          "min": 0.085,
+          "max": 0.095,
+          "n": 5
+        },
+        "createMs": {
+          "median": 26.475,
+          "min": 26.24,
+          "max": 27.88,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "initial",
+      "lib": "lemma",
+      "library": "Lemma Charts",
+      "version": "this checkout",
+      "backend": "webgl2",
+      "params": {
+        "variant": "webgl2",
+        "size": 1000000,
+        "view": "all",
+        "format": "objects"
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "paintMs": {
+          "median": 149.92,
+          "min": 133.3,
+          "max": 166.71,
+          "n": 5
+        },
+        "workMs": {
+          "median": 142.895,
+          "min": 125.635,
+          "max": 155.505,
+          "n": 5
+        },
+        "submitMs": {
+          "median": 139.88,
+          "min": 122.87,
+          "max": 151.97,
+          "n": 5
+        },
+        "frameMs": {
+          "median": 10.815,
+          "min": 6.67,
+          "max": 16.09,
+          "n": 5
+        },
+        "prepareMs": {
+          "median": 53.415,
+          "min": 52.01,
+          "max": 68.89,
+          "n": 5
+        },
+        "createMs": {
+          "median": 72.875,
+          "min": 65.76,
+          "max": 172.795,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "initial",
+      "lib": "lightweight",
+      "library": "Lightweight Charts",
+      "version": "5.4.0",
+      "backend": "canvas2d",
+      "params": {
+        "size": 1000000,
+        "view": "all"
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": "Asked for 1,000,000 bars on screen. The library showed 2,279 bars.",
+      "checksOk": true,
+      "viewReached": false,
+      "picturesOk": true,
+      "metrics": {
+        "paintMs": {
+          "median": 978.71,
+          "min": 959.655,
+          "max": 1099.67,
+          "n": 5
+        },
+        "workMs": {
+          "median": 977.395,
+          "min": 958.405,
+          "max": 1098.42,
+          "n": 5
+        },
+        "submitMs": {
+          "median": 692.805,
+          "min": 670.44,
+          "max": 799.48,
+          "n": 5
+        },
+        "frameMs": {
+          "median": 295.275,
+          "min": 290.59,
+          "max": 301.88,
+          "n": 5
+        },
+        "prepareMs": {
+          "median": 45.13,
+          "min": 43.495,
+          "max": 47.585,
+          "n": 5
+        },
+        "createMs": {
+          "median": 4.26,
+          "min": 4.25,
+          "max": 4.385,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "initial",
+      "lib": "lightweight",
+      "library": "Lightweight Charts",
+      "version": "5.4.0",
+      "backend": "canvas2d",
+      "params": {
+        "variant": "dense",
+        "size": 1000000,
+        "view": "all"
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "paintMs": {
+          "median": 893.655,
+          "min": 851.205,
+          "max": 1098.535,
+          "n": 5
+        },
+        "workMs": {
+          "median": 890.435,
+          "min": 847.845,
+          "max": 1095.11,
+          "n": 5
+        },
+        "submitMs": {
+          "median": 682.52,
+          "min": 595.7,
+          "max": 856.18,
+          "n": 5
+        },
+        "frameMs": {
+          "median": 234.65,
+          "min": 208.22,
+          "max": 271.81,
+          "n": 5
+        },
+        "prepareMs": {
+          "median": 49.69,
+          "min": 45.11,
+          "max": 73.075,
+          "n": 5
+        },
+        "createMs": {
+          "median": 4.335,
+          "min": 4.17,
+          "max": 4.555,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "initial",
+      "lib": "lightweight",
+      "library": "Lightweight Charts",
+      "version": "5.4.0",
+      "backend": "canvas2d",
+      "params": {
+        "variant": "dense-precomputed",
+        "size": 1000000,
+        "view": "all"
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "paintMs": {
+          "median": 924.225,
+          "min": 864.93,
+          "max": 1032.055,
+          "n": 5
+        },
+        "workMs": {
+          "median": 920.89,
+          "min": 861.795,
+          "max": 1028.53,
+          "n": 5
+        },
+        "submitMs": {
+          "median": 705.84,
+          "min": 665.05,
+          "max": 809.165,
+          "n": 5
+        },
+        "frameMs": {
+          "median": 228.775,
+          "min": 212.54,
+          "max": 238.01,
+          "n": 5
+        },
+        "prepareMs": {
+          "median": 48.715,
+          "min": 45.865,
+          "max": 50.34,
+          "n": 5
+        },
+        "createMs": {
+          "median": 4.29,
+          "min": 4.145,
+          "max": 4.84,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "initial",
+      "lib": "echarts",
+      "library": "Apache ECharts",
+      "version": "6.1.0",
+      "backend": "canvas2d",
+      "params": {
+        "size": 1000000,
+        "view": "all"
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "paintMs": {
+          "median": 6532.61,
+          "min": 6449.7,
+          "max": 6599.87,
+          "n": 5
+        },
+        "workMs": {
+          "median": 6516.885,
+          "min": 6433.51,
+          "max": 6583.835,
+          "n": 5
+        },
+        "submitMs": {
+          "median": 979.615,
+          "min": 881.945,
+          "max": 1037.63,
+          "n": 5
+        },
+        "frameMs": {
+          "median": 1.68,
+          "min": 1.59,
+          "max": 1.955,
+          "n": 5
+        },
+        "prepareMs": {
+          "median": 32.48,
+          "min": 30.175,
+          "max": 35.325,
+          "n": 5
+        },
+        "createMs": {
+          "median": 1.675,
+          "min": 1.63,
+          "max": 1.73,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "panzoom",
+      "lib": "lemma",
+      "library": "Lemma Charts",
+      "version": "this checkout",
+      "backend": "webgpu",
+      "params": {
+        "size": 1000000,
+        "durationMs": 12000
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "fps": {
+          "median": 60,
+          "min": 60,
+          "max": 60,
+          "n": 5
+        },
+        "dropped": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 5
+        },
+        "frames": {
+          "median": 720,
+          "min": 720,
+          "max": 720,
+          "n": 5
+        },
+        "unfinishedFrames": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 5
+        },
+        "busyMs.median": {
+          "median": 1.605,
+          "min": 1.52,
+          "max": 1.67,
+          "n": 5
+        },
+        "busyMs.p95": {
+          "median": 2.551,
+          "min": 1.85,
+          "max": 2.785,
+          "n": 5
+        },
+        "busyMs.p99": {
+          "median": 3.385,
+          "min": 2.589,
+          "max": 3.845,
+          "n": 5
+        },
+        "busyMs.max": {
+          "median": 5.33,
+          "min": 4.33,
+          "max": 7.78,
+          "n": 5
+        },
+        "frameMs.median": {
+          "median": 16.665,
+          "min": 16.665,
+          "max": 16.665,
+          "n": 5
+        },
+        "frameMs.p95": {
+          "median": 16.67,
+          "min": 16.67,
+          "max": 16.67,
+          "n": 5
+        },
+        "frameMs.p99": {
+          "median": 16.67,
+          "min": 16.67,
+          "max": 16.67,
+          "n": 5
+        },
+        "frameMs.max": {
+          "median": 16.67,
+          "min": 16.67,
+          "max": 16.67,
+          "n": 5
+        },
+        "latencyMs.median": {
+          "median": 16.65,
+          "min": 16.645,
+          "max": 16.66,
+          "n": 5
+        },
+        "latencyMs.p95": {
+          "median": 17.491,
+          "min": 17.42,
+          "max": 17.576,
+          "n": 5
+        },
+        "callMs.median": {
+          "median": 0.015,
+          "min": 0.015,
+          "max": 0.02,
+          "n": 5
+        },
+        "parts.0.fps": {
+          "median": 60,
+          "min": 60,
+          "max": 60,
+          "n": 5
+        },
+        "parts.1.fps": {
+          "median": 60,
+          "min": 60,
+          "max": 60,
+          "n": 5
+        },
+        "parts.2.fps": {
+          "median": 60,
+          "min": 60,
+          "max": 60,
+          "n": 5
+        },
+        "parts.3.fps": {
+          "median": 60,
+          "min": 60,
+          "max": 60,
+          "n": 5
+        },
+        "parts.0.busyMs.median": {
+          "median": 1.6,
+          "min": 1.312,
+          "max": 1.628,
+          "n": 5
+        },
+        "parts.1.busyMs.median": {
+          "median": 1.585,
+          "min": 1.51,
+          "max": 1.705,
+          "n": 5
+        },
+        "parts.2.busyMs.median": {
+          "median": 1.637,
+          "min": 1.457,
+          "max": 1.698,
+          "n": 5
+        },
+        "parts.3.busyMs.median": {
+          "median": 1.613,
+          "min": 1.507,
+          "max": 1.705,
+          "n": 5
+        },
+        "parts.0.busyMs.p95": {
+          "median": 1.901,
+          "min": 1.53,
+          "max": 2.252,
+          "n": 5
+        },
+        "parts.1.busyMs.p95": {
+          "median": 2.771,
+          "min": 1.91,
+          "max": 2.93,
+          "n": 5
+        },
+        "parts.2.busyMs.p95": {
+          "median": 2.32,
+          "min": 1.886,
+          "max": 2.951,
+          "n": 5
+        },
+        "parts.3.busyMs.p95": {
+          "median": 2.246,
+          "min": 1.735,
+          "max": 3.015,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "panzoom",
+      "lib": "lemma",
+      "library": "Lemma Charts",
+      "version": "this checkout",
+      "backend": "webgl2",
+      "params": {
+        "variant": "webgl2",
+        "size": 1000000,
+        "durationMs": 12000
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "fps": {
+          "median": 60,
+          "min": 60,
+          "max": 60,
+          "n": 5
+        },
+        "dropped": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 5
+        },
+        "frames": {
+          "median": 720,
+          "min": 720,
+          "max": 720,
+          "n": 5
+        },
+        "unfinishedFrames": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 5
+        },
+        "busyMs.median": {
+          "median": 1.66,
+          "min": 1.593,
+          "max": 1.733,
+          "n": 5
+        },
+        "busyMs.p95": {
+          "median": 2.095,
+          "min": 1.976,
+          "max": 2.536,
+          "n": 5
+        },
+        "busyMs.p99": {
+          "median": 3.163,
+          "min": 2.357,
+          "max": 3.552,
+          "n": 5
+        },
+        "busyMs.max": {
+          "median": 3.97,
+          "min": 3.565,
+          "max": 7.62,
+          "n": 5
+        },
+        "frameMs.median": {
+          "median": 16.665,
+          "min": 16.665,
+          "max": 16.665,
+          "n": 5
+        },
+        "frameMs.p95": {
+          "median": 16.67,
+          "min": 16.67,
+          "max": 16.67,
+          "n": 5
+        },
+        "frameMs.p99": {
+          "median": 16.67,
+          "min": 16.67,
+          "max": 16.67,
+          "n": 5
+        },
+        "frameMs.max": {
+          "median": 16.67,
+          "min": 16.67,
+          "max": 16.67,
+          "n": 5
+        },
+        "latencyMs.median": {
+          "median": 16.65,
+          "min": 16.638,
+          "max": 16.66,
+          "n": 5
+        },
+        "latencyMs.p95": {
+          "median": 17.476,
+          "min": 17.4,
+          "max": 17.521,
+          "n": 5
+        },
+        "callMs.median": {
+          "median": 0.015,
+          "min": 0.015,
+          "max": 0.015,
+          "n": 5
+        },
+        "parts.0.fps": {
+          "median": 60,
+          "min": 60,
+          "max": 60,
+          "n": 5
+        },
+        "parts.1.fps": {
+          "median": 60,
+          "min": 60,
+          "max": 60,
+          "n": 5
+        },
+        "parts.2.fps": {
+          "median": 60,
+          "min": 60,
+          "max": 60,
+          "n": 5
+        },
+        "parts.3.fps": {
+          "median": 60,
+          "min": 60,
+          "max": 60,
+          "n": 5
+        },
+        "parts.0.busyMs.median": {
+          "median": 1.653,
+          "min": 1.485,
+          "max": 1.675,
+          "n": 5
+        },
+        "parts.1.busyMs.median": {
+          "median": 1.755,
+          "min": 1.652,
+          "max": 1.805,
+          "n": 5
+        },
+        "parts.2.busyMs.median": {
+          "median": 1.725,
+          "min": 1.555,
+          "max": 1.735,
+          "n": 5
+        },
+        "parts.3.busyMs.median": {
+          "median": 1.635,
+          "min": 1.55,
+          "max": 1.755,
+          "n": 5
+        },
+        "parts.0.busyMs.p95": {
+          "median": 2.027,
+          "min": 1.938,
+          "max": 2.858,
+          "n": 5
+        },
+        "parts.1.busyMs.p95": {
+          "median": 2.106,
+          "min": 1.947,
+          "max": 3.37,
+          "n": 5
+        },
+        "parts.2.busyMs.p95": {
+          "median": 1.936,
+          "min": 1.925,
+          "max": 2.601,
+          "n": 5
+        },
+        "parts.3.busyMs.p95": {
+          "median": 2.087,
+          "min": 1.825,
+          "max": 2.891,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "panzoom",
+      "lib": "lightweight",
+      "library": "Lightweight Charts",
+      "version": "5.4.0",
+      "backend": "canvas2d",
+      "params": {
+        "size": 1000000,
+        "durationMs": 12000
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": "The path asks for all 1,000,000 bars on screen at its widest. The library showed 2,279 bars.",
+      "checksOk": true,
+      "viewReached": false,
+      "picturesOk": true,
+      "metrics": {
+        "fps": {
+          "median": 60,
+          "min": 60,
+          "max": 60,
+          "n": 5
+        },
+        "dropped": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 5
+        },
+        "frames": {
+          "median": 719,
+          "min": 719,
+          "max": 719,
+          "n": 5
+        },
+        "unfinishedFrames": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 5
+        },
+        "busyMs.median": {
+          "median": 2.44,
+          "min": 2.385,
+          "max": 2.49,
+          "n": 5
+        },
+        "busyMs.p95": {
+          "median": 6,
+          "min": 5.89,
+          "max": 6.205,
+          "n": 5
+        },
+        "busyMs.p99": {
+          "median": 6.481,
+          "min": 6.223,
+          "max": 6.675,
+          "n": 5
+        },
+        "busyMs.max": {
+          "median": 13.17,
+          "min": 7.78,
+          "max": 16.025,
+          "n": 5
+        },
+        "frameMs.median": {
+          "median": 16.665,
+          "min": 16.665,
+          "max": 16.665,
+          "n": 5
+        },
+        "frameMs.p95": {
+          "median": 16.67,
+          "min": 16.67,
+          "max": 16.67,
+          "n": 5
+        },
+        "frameMs.p99": {
+          "median": 16.67,
+          "min": 16.67,
+          "max": 16.67,
+          "n": 5
+        },
+        "frameMs.max": {
+          "median": 16.67,
+          "min": 16.67,
+          "max": 16.67,
+          "n": 5
+        },
+        "latencyMs.median": {
+          "median": 16.665,
+          "min": 16.66,
+          "max": 16.665,
+          "n": 5
+        },
+        "latencyMs.p95": {
+          "median": 17.505,
+          "min": 17.281,
+          "max": 17.551,
+          "n": 5
+        },
+        "callMs.median": {
+          "median": 0.005,
+          "min": 0.005,
+          "max": 0.005,
+          "n": 5
+        },
+        "parts.0.fps": {
+          "median": 60,
+          "min": 60,
+          "max": 60,
+          "n": 5
+        },
+        "parts.1.fps": {
+          "median": 60,
+          "min": 60,
+          "max": 60,
+          "n": 5
+        },
+        "parts.2.fps": {
+          "median": 60,
+          "min": 60,
+          "max": 60,
+          "n": 5
+        },
+        "parts.3.fps": {
+          "median": 60,
+          "min": 60,
+          "max": 60,
+          "n": 5
+        },
+        "parts.0.busyMs.median": {
+          "median": 1.928,
+          "min": 1.687,
+          "max": 2.06,
+          "n": 5
+        },
+        "parts.1.busyMs.median": {
+          "median": 2.46,
+          "min": 2.33,
+          "max": 2.547,
+          "n": 5
+        },
+        "parts.2.busyMs.median": {
+          "median": 3.21,
+          "min": 3.15,
+          "max": 3.255,
+          "n": 5
+        },
+        "parts.3.busyMs.median": {
+          "median": 2.445,
+          "min": 2.385,
+          "max": 2.455,
+          "n": 5
+        },
+        "parts.0.busyMs.p95": {
+          "median": 2.281,
+          "min": 1.94,
+          "max": 2.475,
+          "n": 5
+        },
+        "parts.1.busyMs.p95": {
+          "median": 6.18,
+          "min": 5.98,
+          "max": 6.455,
+          "n": 5
+        },
+        "parts.2.busyMs.p95": {
+          "median": 3.645,
+          "min": 3.637,
+          "max": 4.345,
+          "n": 5
+        },
+        "parts.3.busyMs.p95": {
+          "median": 6.081,
+          "min": 5.971,
+          "max": 6.295,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "panzoom",
+      "lib": "lightweight",
+      "library": "Lightweight Charts",
+      "version": "5.4.0",
+      "backend": "canvas2d",
+      "params": {
+        "variant": "dense",
+        "size": 1000000,
+        "durationMs": 12000
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "fps": {
+          "median": 55.33,
+          "min": 54.91,
+          "max": 55.33,
+          "n": 5
+        },
+        "dropped": {
+          "median": 56,
+          "min": 56,
+          "max": 61,
+          "n": 5
+        },
+        "frames": {
+          "median": 663,
+          "min": 658,
+          "max": 663,
+          "n": 5
+        },
+        "unfinishedFrames": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 5
+        },
+        "busyMs.median": {
+          "median": 2.8,
+          "min": 2.295,
+          "max": 2.857,
+          "n": 5
+        },
+        "busyMs.p95": {
+          "median": 8.635,
+          "min": 8.081,
+          "max": 9.238,
+          "n": 5
+        },
+        "busyMs.p99": {
+          "median": 50.506,
+          "min": 48.332,
+          "max": 51.028,
+          "n": 5
+        },
+        "busyMs.max": {
+          "median": 354.02,
+          "min": 352.765,
+          "max": 399.165,
+          "n": 5
+        },
+        "frameMs.median": {
+          "median": 16.665,
+          "min": 16.665,
+          "max": 16.665,
+          "n": 5
+        },
+        "frameMs.p95": {
+          "median": 16.67,
+          "min": 16.67,
+          "max": 16.67,
+          "n": 5
+        },
+        "frameMs.p99": {
+          "median": 39.668,
+          "min": 39.663,
+          "max": 40.496,
+          "n": 5
+        },
+        "frameMs.max": {
+          "median": 349.99,
+          "min": 349.99,
+          "max": 383.315,
+          "n": 5
+        },
+        "latencyMs.median": {
+          "median": 16.66,
+          "min": 16.655,
+          "max": 16.672,
+          "n": 5
+        },
+        "latencyMs.p95": {
+          "median": 17.615,
+          "min": 17.534,
+          "max": 17.756,
+          "n": 5
+        },
+        "callMs.median": {
+          "median": 0.005,
+          "min": 0.005,
+          "max": 0.005,
+          "n": 5
+        },
+        "parts.0.fps": {
+          "median": 60,
+          "min": 60,
+          "max": 60,
+          "n": 5
+        },
+        "parts.1.fps": {
+          "median": 49.95,
+          "min": 48.94,
+          "max": 50.28,
+          "n": 5
+        },
+        "parts.2.fps": {
+          "median": 60,
+          "min": 60,
+          "max": 60,
+          "n": 5
+        },
+        "parts.3.fps": {
+          "median": 51,
+          "min": 49.95,
+          "max": 51.34,
+          "n": 5
+        },
+        "parts.0.busyMs.median": {
+          "median": 1.918,
+          "min": 1.883,
+          "max": 1.983,
+          "n": 5
+        },
+        "parts.1.busyMs.median": {
+          "median": 6.173,
+          "min": 5.38,
+          "max": 6.23,
+          "n": 5
+        },
+        "parts.2.busyMs.median": {
+          "median": 2.64,
+          "min": 1.98,
+          "max": 2.69,
+          "n": 5
+        },
+        "parts.3.busyMs.median": {
+          "median": 5.815,
+          "min": 5.285,
+          "max": 5.865,
+          "n": 5
+        },
+        "parts.0.busyMs.p95": {
+          "median": 2.19,
+          "min": 2.172,
+          "max": 2.34,
+          "n": 5
+        },
+        "parts.1.busyMs.p95": {
+          "median": 13.755,
+          "min": 13.347,
+          "max": 16.951,
+          "n": 5
+        },
+        "parts.2.busyMs.p95": {
+          "median": 2.945,
+          "min": 2.37,
+          "max": 3,
+          "n": 5
+        },
+        "parts.3.busyMs.p95": {
+          "median": 14.648,
+          "min": 10.973,
+          "max": 17.547,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "panzoom",
+      "lib": "lightweight",
+      "library": "Lightweight Charts",
+      "version": "5.4.0",
+      "backend": "canvas2d",
+      "params": {
+        "variant": "dense-precomputed",
+        "size": 1000000,
+        "durationMs": 12000
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "fps": {
+          "median": 56.58,
+          "min": 56.5,
+          "max": 56.83,
+          "n": 5
+        },
+        "dropped": {
+          "median": 41,
+          "min": 38,
+          "max": 42,
+          "n": 5
+        },
+        "frames": {
+          "median": 678,
+          "min": 677,
+          "max": 681,
+          "n": 5
+        },
+        "unfinishedFrames": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 5
+        },
+        "busyMs.median": {
+          "median": 2.9,
+          "min": 2.82,
+          "max": 3.02,
+          "n": 5
+        },
+        "busyMs.p95": {
+          "median": 8.696,
+          "min": 8.424,
+          "max": 9.048,
+          "n": 5
+        },
+        "busyMs.p99": {
+          "median": 38.853,
+          "min": 37.647,
+          "max": 41.132,
+          "n": 5
+        },
+        "busyMs.max": {
+          "median": 261.285,
+          "min": 259.375,
+          "max": 269.345,
+          "n": 5
+        },
+        "frameMs.median": {
+          "median": 16.665,
+          "min": 16.665,
+          "max": 16.665,
+          "n": 5
+        },
+        "frameMs.p95": {
+          "median": 16.67,
+          "min": 16.67,
+          "max": 16.67,
+          "n": 5
+        },
+        "frameMs.p99": {
+          "median": 37.167,
+          "min": 36.664,
+          "max": 37.333,
+          "n": 5
+        },
+        "frameMs.max": {
+          "median": 249.99,
+          "min": 249.985,
+          "max": 266.66,
+          "n": 5
+        },
+        "latencyMs.median": {
+          "median": 16.663,
+          "min": 16.655,
+          "max": 16.675,
+          "n": 5
+        },
+        "latencyMs.p95": {
+          "median": 17.631,
+          "min": 17.537,
+          "max": 17.702,
+          "n": 5
+        },
+        "callMs.median": {
+          "median": 0.005,
+          "min": 0.005,
+          "max": 0.005,
+          "n": 5
+        },
+        "parts.0.fps": {
+          "median": 60,
+          "min": 60,
+          "max": 60,
+          "n": 5
+        },
+        "parts.1.fps": {
+          "median": 55.64,
+          "min": 55.31,
+          "max": 55.98,
+          "n": 5
+        },
+        "parts.2.fps": {
+          "median": 60,
+          "min": 60,
+          "max": 60,
+          "n": 5
+        },
+        "parts.3.fps": {
+          "median": 51,
+          "min": 50.34,
+          "max": 51.34,
+          "n": 5
+        },
+        "parts.0.busyMs.median": {
+          "median": 1.963,
+          "min": 1.72,
+          "max": 2.01,
+          "n": 5
+        },
+        "parts.1.busyMs.median": {
+          "median": 6.13,
+          "min": 6.053,
+          "max": 6.225,
+          "n": 5
+        },
+        "parts.2.busyMs.median": {
+          "median": 2.647,
+          "min": 2.453,
+          "max": 2.695,
+          "n": 5
+        },
+        "parts.3.busyMs.median": {
+          "median": 5.88,
+          "min": 5.74,
+          "max": 5.892,
+          "n": 5
+        },
+        "parts.0.busyMs.p95": {
+          "median": 2.256,
+          "min": 2.195,
+          "max": 2.395,
+          "n": 5
+        },
+        "parts.1.busyMs.p95": {
+          "median": 11.469,
+          "min": 10.945,
+          "max": 14.226,
+          "n": 5
+        },
+        "parts.2.busyMs.p95": {
+          "median": 2.992,
+          "min": 2.921,
+          "max": 3.156,
+          "n": 5
+        },
+        "parts.3.busyMs.p95": {
+          "median": 13.816,
+          "min": 12.031,
+          "max": 18.863,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "panzoom",
+      "lib": "echarts",
+      "library": "Apache ECharts",
+      "version": "6.1.0",
+      "backend": "canvas2d",
+      "params": {
+        "size": 1000000,
+        "durationMs": 12000
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "fps": {
+          "median": 60,
+          "min": 60,
+          "max": 60,
+          "n": 5
+        },
+        "dropped": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 5
+        },
+        "frames": {
+          "median": 720,
+          "min": 719,
+          "max": 720,
+          "n": 5
+        },
+        "unfinishedFrames": {
+          "median": 365,
+          "min": 365,
+          "max": 365,
+          "n": 5
+        },
+        "busyMs.median": {
+          "median": 6.62,
+          "min": 6.6,
+          "max": 6.718,
+          "n": 5
+        },
+        "busyMs.p95": {
+          "median": 9.281,
+          "min": 9.1,
+          "max": 9.545,
+          "n": 5
+        },
+        "busyMs.p99": {
+          "median": 13.966,
+          "min": 12.994,
+          "max": 14.792,
+          "n": 5
+        },
+        "busyMs.max": {
+          "median": 16.42,
+          "min": 16.09,
+          "max": 17.76,
+          "n": 5
+        },
+        "frameMs.median": {
+          "median": 16.665,
+          "min": 16.665,
+          "max": 16.665,
+          "n": 5
+        },
+        "frameMs.p95": {
+          "median": 16.67,
+          "min": 16.67,
+          "max": 16.67,
+          "n": 5
+        },
+        "frameMs.p99": {
+          "median": 16.67,
+          "min": 16.67,
+          "max": 16.67,
+          "n": 5
+        },
+        "frameMs.max": {
+          "median": 16.67,
+          "min": 16.67,
+          "max": 16.67,
+          "n": 5
+        },
+        "latencyMs.median": {
+          "median": 16.665,
+          "min": 16.645,
+          "max": 16.67,
+          "n": 5
+        },
+        "latencyMs.p95": {
+          "median": 17.6,
+          "min": 17.451,
+          "max": 17.701,
+          "n": 5
+        },
+        "callMs.median": {
+          "median": 4.285,
+          "min": 4.235,
+          "max": 4.303,
+          "n": 5
+        },
+        "parts.0.fps": {
+          "median": 60,
+          "min": 60,
+          "max": 60,
+          "n": 5
+        },
+        "parts.1.fps": {
+          "median": 60,
+          "min": 60,
+          "max": 60,
+          "n": 5
+        },
+        "parts.2.fps": {
+          "median": 60,
+          "min": 60,
+          "max": 60,
+          "n": 5
+        },
+        "parts.3.fps": {
+          "median": 60,
+          "min": 60,
+          "max": 60,
+          "n": 5
+        },
+        "parts.0.busyMs.median": {
+          "median": 6.258,
+          "min": 6.175,
+          "max": 6.28,
+          "n": 5
+        },
+        "parts.1.busyMs.median": {
+          "median": 6.65,
+          "min": 6.59,
+          "max": 6.875,
+          "n": 5
+        },
+        "parts.2.busyMs.median": {
+          "median": 8.357,
+          "min": 8.25,
+          "max": 8.47,
+          "n": 5
+        },
+        "parts.3.busyMs.median": {
+          "median": 6.305,
+          "min": 6.215,
+          "max": 6.38,
+          "n": 5
+        },
+        "parts.0.busyMs.p95": {
+          "median": 6.816,
+          "min": 6.726,
+          "max": 6.891,
+          "n": 5
+        },
+        "parts.1.busyMs.p95": {
+          "median": 13.742,
+          "min": 12.527,
+          "max": 14.713,
+          "n": 5
+        },
+        "parts.2.busyMs.p95": {
+          "median": 9.246,
+          "min": 8.917,
+          "max": 9.507,
+          "n": 5
+        },
+        "parts.3.busyMs.p95": {
+          "median": 7.736,
+          "min": 7.625,
+          "max": 8.02,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "panzoom",
+      "lib": "lemma",
+      "library": "Lemma Charts",
+      "version": "this checkout",
+      "backend": "webgpu",
+      "params": {
+        "dpr": 2,
+        "size": 1000000,
+        "durationMs": 12000
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "fps": {
+          "median": 60,
+          "min": 60,
+          "max": 60,
+          "n": 5
+        },
+        "dropped": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 5
+        },
+        "frames": {
+          "median": 720,
+          "min": 719,
+          "max": 720,
+          "n": 5
+        },
+        "unfinishedFrames": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 5
+        },
+        "busyMs.median": {
+          "median": 1.635,
+          "min": 1.365,
+          "max": 1.67,
+          "n": 5
+        },
+        "busyMs.p95": {
+          "median": 2.02,
+          "min": 1.97,
+          "max": 2.796,
+          "n": 5
+        },
+        "busyMs.p99": {
+          "median": 3.397,
+          "min": 2.798,
+          "max": 3.784,
+          "n": 5
+        },
+        "busyMs.max": {
+          "median": 4.535,
+          "min": 3.36,
+          "max": 6.03,
+          "n": 5
+        },
+        "frameMs.median": {
+          "median": 16.665,
+          "min": 16.665,
+          "max": 16.665,
+          "n": 5
+        },
+        "frameMs.p95": {
+          "median": 16.67,
+          "min": 16.67,
+          "max": 16.67,
+          "n": 5
+        },
+        "frameMs.p99": {
+          "median": 16.67,
+          "min": 16.67,
+          "max": 16.67,
+          "n": 5
+        },
+        "frameMs.max": {
+          "median": 16.67,
+          "min": 16.67,
+          "max": 16.67,
+          "n": 5
+        },
+        "latencyMs.median": {
+          "median": 16.655,
+          "min": 16.645,
+          "max": 16.67,
+          "n": 5
+        },
+        "latencyMs.p95": {
+          "median": 17.452,
+          "min": 17.39,
+          "max": 17.565,
+          "n": 5
+        },
+        "callMs.median": {
+          "median": 0.015,
+          "min": 0.015,
+          "max": 0.015,
+          "n": 5
+        },
+        "parts.0.fps": {
+          "median": 60,
+          "min": 60,
+          "max": 60,
+          "n": 5
+        },
+        "parts.1.fps": {
+          "median": 60,
+          "min": 60,
+          "max": 60,
+          "n": 5
+        },
+        "parts.2.fps": {
+          "median": 60,
+          "min": 60,
+          "max": 60,
+          "n": 5
+        },
+        "parts.3.fps": {
+          "median": 60,
+          "min": 60,
+          "max": 60,
+          "n": 5
+        },
+        "parts.0.busyMs.median": {
+          "median": 1.648,
+          "min": 1.12,
+          "max": 1.675,
+          "n": 5
+        },
+        "parts.1.busyMs.median": {
+          "median": 1.685,
+          "min": 1.422,
+          "max": 1.725,
+          "n": 5
+        },
+        "parts.2.busyMs.median": {
+          "median": 1.63,
+          "min": 1.417,
+          "max": 1.68,
+          "n": 5
+        },
+        "parts.3.busyMs.median": {
+          "median": 1.615,
+          "min": 1.385,
+          "max": 1.67,
+          "n": 5
+        },
+        "parts.0.busyMs.p95": {
+          "median": 1.982,
+          "min": 1.721,
+          "max": 3.172,
+          "n": 5
+        },
+        "parts.1.busyMs.p95": {
+          "median": 2.392,
+          "min": 1.896,
+          "max": 3.365,
+          "n": 5
+        },
+        "parts.2.busyMs.p95": {
+          "median": 1.995,
+          "min": 1.85,
+          "max": 2.73,
+          "n": 5
+        },
+        "parts.3.busyMs.p95": {
+          "median": 1.845,
+          "min": 1.756,
+          "max": 2.312,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "panzoom",
+      "lib": "lightweight",
+      "library": "Lightweight Charts",
+      "version": "5.4.0",
+      "backend": "canvas2d",
+      "params": {
+        "variant": "dense",
+        "dpr": 2,
+        "size": 1000000,
+        "durationMs": 12000
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "fps": {
+          "median": 55.08,
+          "min": 52.24,
+          "max": 55.41,
+          "n": 5
+        },
+        "dropped": {
+          "median": 59,
+          "min": 55,
+          "max": 93,
+          "n": 5
+        },
+        "frames": {
+          "median": 660,
+          "min": 626,
+          "max": 664,
+          "n": 5
+        },
+        "unfinishedFrames": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 5
+        },
+        "busyMs.median": {
+          "median": 3.33,
+          "min": 3.3,
+          "max": 3.39,
+          "n": 5
+        },
+        "busyMs.p95": {
+          "median": 9.055,
+          "min": 8.736,
+          "max": 10.727,
+          "n": 5
+        },
+        "busyMs.p99": {
+          "median": 51.055,
+          "min": 50.166,
+          "max": 104.061,
+          "n": 5
+        },
+        "busyMs.max": {
+          "median": 360.53,
+          "min": 321.235,
+          "max": 387.895,
+          "n": 5
+        },
+        "frameMs.median": {
+          "median": 16.665,
+          "min": 16.665,
+          "max": 16.665,
+          "n": 5
+        },
+        "frameMs.p95": {
+          "median": 16.67,
+          "min": 16.67,
+          "max": 16.67,
+          "n": 5
+        },
+        "frameMs.p99": {
+          "median": 40.501,
+          "min": 40.001,
+          "max": 95.825,
+          "n": 5
+        },
+        "frameMs.max": {
+          "median": 349.985,
+          "min": 316.655,
+          "max": 383.315,
+          "n": 5
+        },
+        "latencyMs.median": {
+          "median": 16.66,
+          "min": 16.657,
+          "max": 16.67,
+          "n": 5
+        },
+        "latencyMs.p95": {
+          "median": 17.615,
+          "min": 17.56,
+          "max": 17.812,
+          "n": 5
+        },
+        "callMs.median": {
+          "median": 0.005,
+          "min": 0.005,
+          "max": 0.005,
+          "n": 5
+        },
+        "parts.0.fps": {
+          "median": 60,
+          "min": 60,
+          "max": 60,
+          "n": 5
+        },
+        "parts.1.fps": {
+          "median": 49.95,
+          "min": 49,
+          "max": 50.62,
+          "n": 5
+        },
+        "parts.2.fps": {
+          "median": 60,
+          "min": 60,
+          "max": 60,
+          "n": 5
+        },
+        "parts.3.fps": {
+          "median": 50.67,
+          "min": 38.67,
+          "max": 51,
+          "n": 5
+        },
+        "parts.0.busyMs.median": {
+          "median": 1.902,
+          "min": 1.83,
+          "max": 1.98,
+          "n": 5
+        },
+        "parts.1.busyMs.median": {
+          "median": 6.59,
+          "min": 6.54,
+          "max": 6.64,
+          "n": 5
+        },
+        "parts.2.busyMs.median": {
+          "median": 3.152,
+          "min": 3.137,
+          "max": 3.215,
+          "n": 5
+        },
+        "parts.3.busyMs.median": {
+          "median": 6.155,
+          "min": 6.05,
+          "max": 6.55,
+          "n": 5
+        },
+        "parts.0.busyMs.p95": {
+          "median": 2.2,
+          "min": 2.091,
+          "max": 2.241,
+          "n": 5
+        },
+        "parts.1.busyMs.p95": {
+          "median": 15.896,
+          "min": 12.925,
+          "max": 16.165,
+          "n": 5
+        },
+        "parts.2.busyMs.p95": {
+          "median": 3.506,
+          "min": 3.46,
+          "max": 3.882,
+          "n": 5
+        },
+        "parts.3.busyMs.p95": {
+          "median": 14.752,
+          "min": 13.801,
+          "max": 88.135,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "panzoom",
+      "lib": "echarts",
+      "library": "Apache ECharts",
+      "version": "6.1.0",
+      "backend": "canvas2d",
+      "params": {
+        "dpr": 2,
+        "size": 1000000,
+        "durationMs": 12000
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "fps": {
+          "median": 60,
+          "min": 60,
+          "max": 60,
+          "n": 5
+        },
+        "dropped": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 5
+        },
+        "frames": {
+          "median": 720,
+          "min": 719,
+          "max": 720,
+          "n": 5
+        },
+        "unfinishedFrames": {
+          "median": 365,
+          "min": 365,
+          "max": 365,
+          "n": 5
+        },
+        "busyMs.median": {
+          "median": 6.678,
+          "min": 6.098,
+          "max": 6.718,
+          "n": 5
+        },
+        "busyMs.p95": {
+          "median": 9.266,
+          "min": 8.927,
+          "max": 9.536,
+          "n": 5
+        },
+        "busyMs.p99": {
+          "median": 13.732,
+          "min": 13.354,
+          "max": 14.255,
+          "n": 5
+        },
+        "busyMs.max": {
+          "median": 16.125,
+          "min": 15.485,
+          "max": 16.9,
+          "n": 5
+        },
+        "frameMs.median": {
+          "median": 16.665,
+          "min": 16.665,
+          "max": 16.665,
+          "n": 5
+        },
+        "frameMs.p95": {
+          "median": 16.67,
+          "min": 16.67,
+          "max": 16.67,
+          "n": 5
+        },
+        "frameMs.p99": {
+          "median": 16.67,
+          "min": 16.67,
+          "max": 16.67,
+          "n": 5
+        },
+        "frameMs.max": {
+          "median": 16.67,
+          "min": 16.67,
+          "max": 16.67,
+          "n": 5
+        },
+        "latencyMs.median": {
+          "median": 16.66,
+          "min": 16.655,
+          "max": 16.66,
+          "n": 5
+        },
+        "latencyMs.p95": {
+          "median": 17.611,
+          "min": 17.061,
+          "max": 17.696,
+          "n": 5
+        },
+        "callMs.median": {
+          "median": 4.27,
+          "min": 4.225,
+          "max": 4.36,
+          "n": 5
+        },
+        "parts.0.fps": {
+          "median": 60,
+          "min": 60,
+          "max": 60,
+          "n": 5
+        },
+        "parts.1.fps": {
+          "median": 60,
+          "min": 60,
+          "max": 60,
+          "n": 5
+        },
+        "parts.2.fps": {
+          "median": 60,
+          "min": 60,
+          "max": 60,
+          "n": 5
+        },
+        "parts.3.fps": {
+          "median": 60,
+          "min": 60,
+          "max": 60,
+          "n": 5
+        },
+        "parts.0.busyMs.median": {
+          "median": 6.175,
+          "min": 5.638,
+          "max": 6.425,
+          "n": 5
+        },
+        "parts.1.busyMs.median": {
+          "median": 6.86,
+          "min": 6.28,
+          "max": 6.93,
+          "n": 5
+        },
+        "parts.2.busyMs.median": {
+          "median": 8.342,
+          "min": 7.98,
+          "max": 8.433,
+          "n": 5
+        },
+        "parts.3.busyMs.median": {
+          "median": 6.342,
+          "min": 5.758,
+          "max": 6.42,
+          "n": 5
+        },
+        "parts.0.busyMs.p95": {
+          "median": 6.73,
+          "min": 6.308,
+          "max": 6.946,
+          "n": 5
+        },
+        "parts.1.busyMs.p95": {
+          "median": 13.111,
+          "min": 13.013,
+          "max": 13.547,
+          "n": 5
+        },
+        "parts.2.busyMs.p95": {
+          "median": 9.219,
+          "min": 8.82,
+          "max": 9.441,
+          "n": 5
+        },
+        "parts.3.busyMs.p95": {
+          "median": 7.72,
+          "min": 7.27,
+          "max": 7.97,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "stream",
+      "lib": "lemma",
+      "library": "Lemma Charts",
+      "version": "this checkout",
+      "backend": "webgpu",
+      "params": {
+        "size": 100000,
+        "rate": 100,
+        "durationMs": 10000
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "achievedPerSecond": {
+          "median": 100.09,
+          "min": 100.05,
+          "max": 100.1,
+          "n": 5
+        },
+        "applied": {
+          "median": 1000,
+          "min": 1000,
+          "max": 1000,
+          "n": 5
+        },
+        "missed": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 5
+        },
+        "lateOver50ms": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 5
+        },
+        "callMs.median": {
+          "median": 0.01,
+          "min": 0.01,
+          "max": 0.01,
+          "n": 5
+        },
+        "callMs.p99": {
+          "median": 0.035,
+          "min": 0.03,
+          "max": 0.035,
+          "n": 5
+        },
+        "newestPriceAgeAtFrameMs.median": {
+          "median": 6.663,
+          "min": 6.558,
+          "max": 6.995,
+          "n": 5
+        },
+        "newestPriceAgeAtFrameMs.p95": {
+          "median": 13.321,
+          "min": 13.201,
+          "max": 13.715,
+          "n": 5
+        },
+        "fps": {
+          "median": 60,
+          "min": 60,
+          "max": 60,
+          "n": 5
+        },
+        "dropped": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 5
+        },
+        "frameMs.p95": {
+          "median": 16.67,
+          "min": 16.67,
+          "max": 16.67,
+          "n": 5
+        },
+        "longTasks": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "stream",
+      "lib": "lightweight",
+      "library": "Lightweight Charts",
+      "version": "5.4.0",
+      "backend": "canvas2d",
+      "params": {
+        "size": 100000,
+        "rate": 100,
+        "durationMs": 10000
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "achievedPerSecond": {
+          "median": 100.01,
+          "min": 99.78,
+          "max": 100.08,
+          "n": 5
+        },
+        "applied": {
+          "median": 1000,
+          "min": 998,
+          "max": 1000,
+          "n": 5
+        },
+        "missed": {
+          "median": 0,
+          "min": 0,
+          "max": 2,
+          "n": 5
+        },
+        "lateOver50ms": {
+          "median": 17,
+          "min": 11,
+          "max": 23,
+          "n": 5
+        },
+        "callMs.median": {
+          "median": 0.745,
+          "min": 0.72,
+          "max": 0.755,
+          "n": 5
+        },
+        "callMs.p99": {
+          "median": 0.992,
+          "min": 0.9,
+          "max": 1.045,
+          "n": 5
+        },
+        "newestPriceAgeAtFrameMs.median": {
+          "median": 25.51,
+          "min": 24.207,
+          "max": 25.675,
+          "n": 5
+        },
+        "newestPriceAgeAtFrameMs.p95": {
+          "median": 35.987,
+          "min": 34.532,
+          "max": 37.387,
+          "n": 5
+        },
+        "fps": {
+          "median": 48.3,
+          "min": 46.7,
+          "max": 50.92,
+          "n": 5
+        },
+        "dropped": {
+          "median": 117,
+          "min": 91,
+          "max": 133,
+          "n": 5
+        },
+        "frameMs.p95": {
+          "median": 33.335,
+          "min": 33.335,
+          "max": 33.335,
+          "n": 5
+        },
+        "longTasks": {
+          "median": 9,
+          "min": 8,
+          "max": 13,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "stream",
+      "lib": "echarts",
+      "library": "Apache ECharts",
+      "version": "6.1.0",
+      "backend": "canvas2d",
+      "params": {
+        "size": 100000,
+        "rate": 100,
+        "durationMs": 10000
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "achievedPerSecond": {
+          "median": 99.43,
+          "min": 99.2,
+          "max": 100.03,
+          "n": 5
+        },
+        "applied": {
+          "median": 997,
+          "min": 994,
+          "max": 1000,
+          "n": 5
+        },
+        "missed": {
+          "median": 3,
+          "min": 0,
+          "max": 6,
+          "n": 5
+        },
+        "lateOver50ms": {
+          "median": 270,
+          "min": 261,
+          "max": 280,
+          "n": 5
+        },
+        "callMs.median": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 5
+        },
+        "callMs.p99": {
+          "median": 0.01,
+          "min": 0.01,
+          "max": 0.01,
+          "n": 5
+        },
+        "newestPriceAgeAtFrameMs.median": {
+          "median": 63.18,
+          "min": 9.94,
+          "max": 64.845,
+          "n": 5
+        },
+        "newestPriceAgeAtFrameMs.p95": {
+          "median": 86.002,
+          "min": 83.189,
+          "max": 104.74,
+          "n": 5
+        },
+        "fps": {
+          "median": 22.82,
+          "min": 21.86,
+          "max": 23.12,
+          "n": 5
+        },
+        "dropped": {
+          "median": 373,
+          "min": 370,
+          "max": 382,
+          "n": 5
+        },
+        "frameMs.p95": {
+          "median": 83.33,
+          "min": 83.33,
+          "max": 99.99,
+          "n": 5
+        },
+        "longTasks": {
+          "median": 136,
+          "min": 134,
+          "max": 141,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "stream",
+      "lib": "lemma",
+      "library": "Lemma Charts",
+      "version": "this checkout",
+      "backend": "webgpu",
+      "params": {
+        "size": 100000,
+        "rate": 1000,
+        "durationMs": 10000
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "achievedPerSecond": {
+          "median": 999.66,
+          "min": 999.51,
+          "max": 1000.04,
+          "n": 5
+        },
+        "applied": {
+          "median": 9998,
+          "min": 9997,
+          "max": 10000,
+          "n": 5
+        },
+        "missed": {
+          "median": 2,
+          "min": 0,
+          "max": 3,
+          "n": 5
+        },
+        "lateOver50ms": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 5
+        },
+        "callMs.median": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 5
+        },
+        "callMs.p99": {
+          "median": 0.015,
+          "min": 0.01,
+          "max": 0.015,
+          "n": 5
+        },
+        "newestPriceAgeAtFrameMs.median": {
+          "median": 2.69,
+          "min": 2.395,
+          "max": 2.72,
+          "n": 5
+        },
+        "newestPriceAgeAtFrameMs.p95": {
+          "median": 4.88,
+          "min": 4.775,
+          "max": 5.101,
+          "n": 5
+        },
+        "fps": {
+          "median": 60,
+          "min": 60,
+          "max": 60,
+          "n": 5
+        },
+        "dropped": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 5
+        },
+        "frameMs.p95": {
+          "median": 16.67,
+          "min": 16.67,
+          "max": 16.67,
+          "n": 5
+        },
+        "longTasks": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "stream",
+      "lib": "lightweight",
+      "library": "Lightweight Charts",
+      "version": "5.4.0",
+      "backend": "canvas2d",
+      "params": {
+        "size": 100000,
+        "rate": 1000,
+        "durationMs": 10000
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "achievedPerSecond": {
+          "median": 383.87,
+          "min": 370.82,
+          "max": 386.98,
+          "n": 5
+        },
+        "applied": {
+          "median": 3843,
+          "min": 3716,
+          "max": 3870,
+          "n": 5
+        },
+        "missed": {
+          "median": 6157,
+          "min": 6130,
+          "max": 6284,
+          "n": 5
+        },
+        "lateOver50ms": {
+          "median": 3821,
+          "min": 3696,
+          "max": 3847,
+          "n": 5
+        },
+        "callMs.median": {
+          "median": 0.68,
+          "min": 0.665,
+          "max": 0.69,
+          "n": 5
+        },
+        "callMs.p99": {
+          "median": 0.822,
+          "min": 0.814,
+          "max": 0.845,
+          "n": 5
+        },
+        "newestPriceAgeAtFrameMs.median": {
+          "median": 3124.54,
+          "min": 3106.207,
+          "max": 3219.6,
+          "n": 5
+        },
+        "newestPriceAgeAtFrameMs.p95": {
+          "median": 5881.006,
+          "min": 5846.282,
+          "max": 6000.778,
+          "n": 5
+        },
+        "fps": {
+          "median": 31.7,
+          "min": 31.05,
+          "max": 31.9,
+          "n": 5
+        },
+        "dropped": {
+          "median": 283,
+          "min": 281,
+          "max": 290,
+          "n": 5
+        },
+        "frameMs.p95": {
+          "median": 49.995,
+          "min": 33.336,
+          "max": 49.995,
+          "n": 5
+        },
+        "longTasks": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "stream",
+      "lib": "echarts",
+      "library": "Apache ECharts",
+      "version": "6.1.0",
+      "backend": "canvas2d",
+      "params": {
+        "size": 100000,
+        "rate": 1000,
+        "durationMs": 10000
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "achievedPerSecond": {
+          "median": 992.71,
+          "min": 989.84,
+          "max": 994.06,
+          "n": 5
+        },
+        "applied": {
+          "median": 9966,
+          "min": 9961,
+          "max": 9995,
+          "n": 5
+        },
+        "missed": {
+          "median": 34,
+          "min": 5,
+          "max": 39,
+          "n": 5
+        },
+        "lateOver50ms": {
+          "median": 2567,
+          "min": 2413,
+          "max": 2721,
+          "n": 5
+        },
+        "callMs.median": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 5
+        },
+        "callMs.p99": {
+          "median": 0.005,
+          "min": 0.005,
+          "max": 0.005,
+          "n": 5
+        },
+        "newestPriceAgeAtFrameMs.median": {
+          "median": 60.945,
+          "min": 59.985,
+          "max": 61.57,
+          "n": 5
+        },
+        "newestPriceAgeAtFrameMs.p95": {
+          "median": 78.38,
+          "min": 75.785,
+          "max": 82.195,
+          "n": 5
+        },
+        "fps": {
+          "median": 23.02,
+          "min": 22.15,
+          "max": 23.7,
+          "n": 5
+        },
+        "dropped": {
+          "median": 371,
+          "min": 366,
+          "max": 381,
+          "n": 5
+        },
+        "frameMs.p95": {
+          "median": 83.33,
+          "min": 83.327,
+          "max": 83.33,
+          "n": 5
+        },
+        "longTasks": {
+          "median": 141,
+          "min": 136,
+          "max": 143,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "indicators",
+      "lib": "lemma",
+      "library": "Lemma Charts",
+      "version": "this checkout",
+      "backend": "webgpu",
+      "params": {
+        "size": 100000,
+        "kind": "sma"
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "addBusyMs": {
+          "median": 28.455,
+          "min": 27.82,
+          "max": 32.865,
+          "n": 5
+        },
+        "addCallMs": {
+          "median": 13.475,
+          "min": 13.315,
+          "max": 14.34,
+          "n": 5
+        },
+        "addMs": {
+          "median": 22.91,
+          "min": 22.23,
+          "max": 23.005,
+          "n": 5
+        },
+        "updateBusyMs.median": {
+          "median": 1.752,
+          "min": 1.603,
+          "max": 2.762,
+          "n": 5
+        },
+        "updateBusyMs.p95": {
+          "median": 2.131,
+          "min": 1.999,
+          "max": 3.805,
+          "n": 5
+        },
+        "updateCallMs.median": {
+          "median": 0.035,
+          "min": 0.03,
+          "max": 0.04,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "indicators",
+      "lib": "lightweight",
+      "library": "Lightweight Charts",
+      "version": "5.4.0",
+      "backend": "canvas2d",
+      "params": {
+        "size": 100000,
+        "kind": "sma"
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "addBusyMs": {
+          "median": 75.82,
+          "min": 62.13,
+          "max": 79.1,
+          "n": 5
+        },
+        "addCallMs": {
+          "median": 26.32,
+          "min": 22.065,
+          "max": 30.135,
+          "n": 5
+        },
+        "addMs": {
+          "median": 64.89,
+          "min": 59.395,
+          "max": 73.34,
+          "n": 5
+        },
+        "updateBusyMs.median": {
+          "median": 41.278,
+          "min": 40.643,
+          "max": 43.56,
+          "n": 5
+        },
+        "updateBusyMs.p95": {
+          "median": 76.529,
+          "min": 76.179,
+          "max": 77.453,
+          "n": 5
+        },
+        "updateCallMs.median": {
+          "median": 2.353,
+          "min": 2.33,
+          "max": 2.45,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "indicators",
+      "lib": "echarts",
+      "library": "Apache ECharts",
+      "version": "6.1.0",
+      "backend": "canvas2d",
+      "params": {
+        "size": 100000,
+        "kind": "sma"
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "addBusyMs": {
+          "median": 113.775,
+          "min": 107.845,
+          "max": 123.33,
+          "n": 5
+        },
+        "addCallMs": {
+          "median": 106.025,
+          "min": 101.46,
+          "max": 108.87,
+          "n": 5
+        },
+        "addMs": {
+          "median": 123.56,
+          "min": 105.59,
+          "max": 124.58,
+          "n": 5
+        },
+        "updateBusyMs.median": {
+          "median": 122.897,
+          "min": 118.382,
+          "max": 140.375,
+          "n": 5
+        },
+        "updateBusyMs.p95": {
+          "median": 141.355,
+          "min": 137.138,
+          "max": 182.336,
+          "n": 5
+        },
+        "updateCallMs.median": {
+          "median": 111.043,
+          "min": 108.565,
+          "max": 128.728,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "indicators",
+      "lib": "lemma",
+      "library": "Lemma Charts",
+      "version": "this checkout",
+      "backend": "webgpu",
+      "params": {
+        "size": 100000,
+        "kind": "ema"
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "addBusyMs": {
+          "median": 27.545,
+          "min": 26.055,
+          "max": 31.605,
+          "n": 5
+        },
+        "addCallMs": {
+          "median": 13.585,
+          "min": 13.165,
+          "max": 14.84,
+          "n": 5
+        },
+        "addMs": {
+          "median": 23.665,
+          "min": 21.71,
+          "max": 24.065,
+          "n": 5
+        },
+        "updateBusyMs.median": {
+          "median": 1.777,
+          "min": 1.667,
+          "max": 2.77,
+          "n": 5
+        },
+        "updateBusyMs.p95": {
+          "median": 2.312,
+          "min": 2.087,
+          "max": 4.907,
+          "n": 5
+        },
+        "updateCallMs.median": {
+          "median": 0.033,
+          "min": 0.03,
+          "max": 0.043,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "indicators",
+      "lib": "lightweight",
+      "library": "Lightweight Charts",
+      "version": "5.4.0",
+      "backend": "canvas2d",
+      "params": {
+        "size": 100000,
+        "kind": "ema"
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "addBusyMs": {
+          "median": 71.34,
+          "min": 64.465,
+          "max": 80.345,
+          "n": 5
+        },
+        "addCallMs": {
+          "median": 25.22,
+          "min": 23.475,
+          "max": 31.89,
+          "n": 5
+        },
+        "addMs": {
+          "median": 63.125,
+          "min": 60.355,
+          "max": 71.315,
+          "n": 5
+        },
+        "updateBusyMs.median": {
+          "median": 40.732,
+          "min": 39.698,
+          "max": 43.035,
+          "n": 5
+        },
+        "updateBusyMs.p95": {
+          "median": 68.732,
+          "min": 53.472,
+          "max": 76.097,
+          "n": 5
+        },
+        "updateCallMs.median": {
+          "median": 2.363,
+          "min": 2.317,
+          "max": 2.527,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "indicators",
+      "lib": "echarts",
+      "library": "Apache ECharts",
+      "version": "6.1.0",
+      "backend": "canvas2d",
+      "params": {
+        "size": 100000,
+        "kind": "ema"
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "addBusyMs": {
+          "median": 119.45,
+          "min": 117.27,
+          "max": 124.35,
+          "n": 5
+        },
+        "addCallMs": {
+          "median": 104.07,
+          "min": 103.045,
+          "max": 114.63,
+          "n": 5
+        },
+        "addMs": {
+          "median": 107.99,
+          "min": 106.955,
+          "max": 123.05,
+          "n": 5
+        },
+        "updateBusyMs.median": {
+          "median": 126.242,
+          "min": 119.035,
+          "max": 134.155,
+          "n": 5
+        },
+        "updateBusyMs.p95": {
+          "median": 147.836,
+          "min": 134.417,
+          "max": 153.155,
+          "n": 5
+        },
+        "updateCallMs.median": {
+          "median": 114.475,
+          "min": 108.915,
+          "max": 125.618,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "indicators",
+      "lib": "lemma",
+      "library": "Lemma Charts",
+      "version": "this checkout",
+      "backend": "webgpu",
+      "params": {
+        "size": 100000,
+        "kind": "rsi"
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "addBusyMs": {
+          "median": 40.25,
+          "min": 38.47,
+          "max": 41.705,
+          "n": 5
+        },
+        "addCallMs": {
+          "median": 14.13,
+          "min": 13.73,
+          "max": 14.8,
+          "n": 5
+        },
+        "addMs": {
+          "median": 31.32,
+          "min": 30.11,
+          "max": 39.08,
+          "n": 5
+        },
+        "updateBusyMs.median": {
+          "median": 1.745,
+          "min": 1.523,
+          "max": 1.892,
+          "n": 5
+        },
+        "updateBusyMs.p95": {
+          "median": 2.266,
+          "min": 2.074,
+          "max": 2.377,
+          "n": 5
+        },
+        "updateCallMs.median": {
+          "median": 0.038,
+          "min": 0.03,
+          "max": 0.042,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "indicators",
+      "lib": "lightweight",
+      "library": "Lightweight Charts",
+      "version": "5.4.0",
+      "backend": "canvas2d",
+      "params": {
+        "size": 100000,
+        "kind": "rsi"
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "addBusyMs": {
+          "median": 71.44,
+          "min": 66.63,
+          "max": 82.385,
+          "n": 5
+        },
+        "addCallMs": {
+          "median": 23.72,
+          "min": 22.88,
+          "max": 27.57,
+          "n": 5
+        },
+        "addMs": {
+          "median": 65.885,
+          "min": 63.305,
+          "max": 70.135,
+          "n": 5
+        },
+        "updateBusyMs.median": {
+          "median": 41.59,
+          "min": 40.035,
+          "max": 42.492,
+          "n": 5
+        },
+        "updateBusyMs.p95": {
+          "median": 66.376,
+          "min": 64.172,
+          "max": 77.987,
+          "n": 5
+        },
+        "updateCallMs.median": {
+          "median": 2.417,
+          "min": 2.385,
+          "max": 2.462,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "indicators",
+      "lib": "echarts",
+      "library": "Apache ECharts",
+      "version": "6.1.0",
+      "backend": "canvas2d",
+      "params": {
+        "size": 100000,
+        "kind": "rsi"
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "addBusyMs": {
+          "median": 123.47,
+          "min": 115.205,
+          "max": 128.95,
+          "n": 5
+        },
+        "addCallMs": {
+          "median": 105.545,
+          "min": 102.24,
+          "max": 116.96,
+          "n": 5
+        },
+        "addMs": {
+          "median": 122.25,
+          "min": 108.235,
+          "max": 123.37,
+          "n": 5
+        },
+        "updateBusyMs.median": {
+          "median": 123.18,
+          "min": 117.42,
+          "max": 129.722,
+          "n": 5
+        },
+        "updateBusyMs.p95": {
+          "median": 140.675,
+          "min": 139.025,
+          "max": 157.933,
+          "n": 5
+        },
+        "updateCallMs.median": {
+          "median": 111.303,
+          "min": 107.965,
+          "max": 120.19,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "drawings",
+      "lib": "lemma",
+      "library": "Lemma Charts",
+      "version": "this checkout",
+      "backend": "webgpu",
+      "params": {
+        "size": 100000,
+        "objects": 1000
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "createBusyMs": {
+          "median": 18.6,
+          "min": 16.545,
+          "max": 22.055,
+          "n": 5
+        },
+        "createCallMs": {
+          "median": 2.315,
+          "min": 2.245,
+          "max": 2.44,
+          "n": 5
+        },
+        "createMs": {
+          "median": 33.3,
+          "min": 32.2,
+          "max": 35.625,
+          "n": 5
+        },
+        "redrawBusyMs.median": {
+          "median": 9.425,
+          "min": 8.887,
+          "max": 10.01,
+          "n": 5
+        },
+        "redrawBusyMs.p95": {
+          "median": 10.376,
+          "min": 9.557,
+          "max": 10.854,
+          "n": 5
+        },
+        "pan.fps": {
+          "median": 60,
+          "min": 60,
+          "max": 60,
+          "n": 5
+        },
+        "pan.dropped": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 5
+        },
+        "pan.busyMs.median": {
+          "median": 8.74,
+          "min": 8.585,
+          "max": 8.975,
+          "n": 5
+        },
+        "pan.busyMs.p95": {
+          "median": 9.326,
+          "min": 9.021,
+          "max": 9.735,
+          "n": 5
+        },
+        "pan.latencyMs.median": {
+          "median": 16.665,
+          "min": 16.61,
+          "max": 16.7,
+          "n": 5
+        },
+        "selectBusyMs.median": {
+          "median": 9.665,
+          "min": 8.815,
+          "max": 10.035,
+          "n": 5
+        },
+        "selectBusyMs.max": {
+          "median": 26.794,
+          "min": 14.449,
+          "max": 33.079,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "drawings",
+      "lib": "lightweight",
+      "library": "lightweight",
+      "version": null,
+      "backend": null,
+      "params": {
+        "size": 100000,
+        "objects": 1000
+      },
+      "trials": 5,
+      "ok": 0,
+      "status": "unsupported",
+      "statuses": {
+        "unsupported": 5
+      },
+      "note": "No built-in drawing objects. A host must write its own with the plugin API.",
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {}
+    },
+    {
+      "workload": "drawings",
+      "lib": "echarts",
+      "library": "Apache ECharts",
+      "version": "6.1.0",
+      "backend": "canvas2d",
+      "params": {
+        "size": 100000,
+        "objects": 1000
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "createBusyMs": {
+          "median": 99.455,
+          "min": 89.02,
+          "max": 108.095,
+          "n": 5
+        },
+        "createCallMs": {
+          "median": 83.275,
+          "min": 76.465,
+          "max": 94.425,
+          "n": 5
+        },
+        "createMs": {
+          "median": 97.365,
+          "min": 82.995,
+          "max": 100.26,
+          "n": 5
+        },
+        "redrawBusyMs.median": {
+          "median": 13.495,
+          "min": 13.44,
+          "max": 14.892,
+          "n": 5
+        },
+        "redrawBusyMs.p95": {
+          "median": 15.242,
+          "min": 15.128,
+          "max": 16.33,
+          "n": 5
+        },
+        "pan.fps": {
+          "median": 60,
+          "min": 60,
+          "max": 60,
+          "n": 5
+        },
+        "pan.dropped": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 5
+        },
+        "pan.busyMs.median": {
+          "median": 13.39,
+          "min": 12.89,
+          "max": 14.005,
+          "n": 5
+        },
+        "pan.busyMs.p95": {
+          "median": 14.805,
+          "min": 14.501,
+          "max": 15.774,
+          "n": 5
+        },
+        "pan.latencyMs.median": {
+          "median": 16.655,
+          "min": 16.65,
+          "max": 16.675,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "memory",
+      "lib": "lemma",
+      "library": "Lemma Charts",
+      "version": "this checkout",
+      "backend": "webgpu",
+      "params": {
+        "size": 100000,
+        "format": "objects"
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "baseline.heapUsedMb": {
+          "median": 1.2,
+          "min": 1.2,
+          "max": 1.2,
+          "n": 5
+        },
+        "steady.heapUsedMb": {
+          "median": 2.2,
+          "min": 2.2,
+          "max": 2.2,
+          "n": 5
+        },
+        "afterDestroy.heapUsedMb": {
+          "median": 2.8,
+          "min": 2.8,
+          "max": 2.8,
+          "n": 5
+        },
+        "baseline.backingStoreMb": {
+          "median": 0.2,
+          "min": 0.2,
+          "max": 0.2,
+          "n": 5
+        },
+        "steady.backingStoreMb": {
+          "median": 0.2,
+          "min": 0.2,
+          "max": 0.2,
+          "n": 5
+        },
+        "afterDestroy.backingStoreMb": {
+          "median": 0.2,
+          "min": 0.2,
+          "max": 0.2,
+          "n": 5
+        },
+        "steady.wasmMb": {
+          "median": 17.3,
+          "min": 17.3,
+          "max": 17.3,
+          "n": 5
+        },
+        "afterDestroy.wasmMb": {
+          "median": 17.3,
+          "min": 17.3,
+          "max": 17.3,
+          "n": 5
+        },
+        "baseline.rendererRssMb": {
+          "median": 267.5,
+          "min": 267,
+          "max": 267.5,
+          "n": 5
+        },
+        "peakRendererRssMb": {
+          "median": 329.6,
+          "min": 329.5,
+          "max": 331.4,
+          "n": 5
+        },
+        "steady.rendererRssMb": {
+          "median": 329.6,
+          "min": 329.5,
+          "max": 331.4,
+          "n": 5
+        },
+        "afterDestroy.rendererRssMb": {
+          "median": 332.2,
+          "min": 332,
+          "max": 334,
+          "n": 5
+        },
+        "baseline.gpuRssMb": {
+          "median": 91.9,
+          "min": 91.5,
+          "max": 92.5,
+          "n": 5
+        },
+        "steady.gpuRssMb": {
+          "median": 99.6,
+          "min": 98.1,
+          "max": 99.8,
+          "n": 5
+        },
+        "afterDestroy.gpuRssMb": {
+          "median": 103.8,
+          "min": 101.6,
+          "max": 103.9,
+          "n": 5
+        },
+        "growth.heapUsedMb": {
+          "median": 1,
+          "min": 1,
+          "max": 1,
+          "n": 5
+        },
+        "growth.rendererRssMb": {
+          "median": 62.4,
+          "min": 62.1,
+          "max": 63.9,
+          "n": 5
+        },
+        "growth.peakRendererRssMb": {
+          "median": 62.4,
+          "min": 62.1,
+          "max": 63.9,
+          "n": 5
+        },
+        "growth.gpuRssMb": {
+          "median": 7.6,
+          "min": 6.2,
+          "max": 7.7,
+          "n": 5
+        },
+        "left.heapUsedMb": {
+          "median": 1.6,
+          "min": 1.6,
+          "max": 1.6,
+          "n": 5
+        },
+        "left.rendererRssMb": {
+          "median": 65,
+          "min": 64.7,
+          "max": 66.5,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "memory",
+      "lib": "lemma",
+      "library": "Lemma Charts",
+      "version": "this checkout",
+      "backend": "webgpu",
+      "params": {
+        "size": 100000,
+        "format": "packed"
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "baseline.heapUsedMb": {
+          "median": 1.2,
+          "min": 1.2,
+          "max": 1.2,
+          "n": 5
+        },
+        "steady.heapUsedMb": {
+          "median": 2.2,
+          "min": 2.2,
+          "max": 2.2,
+          "n": 5
+        },
+        "afterDestroy.heapUsedMb": {
+          "median": 2.8,
+          "min": 2.8,
+          "max": 2.8,
+          "n": 5
+        },
+        "baseline.backingStoreMb": {
+          "median": 0.2,
+          "min": 0.2,
+          "max": 0.2,
+          "n": 5
+        },
+        "steady.backingStoreMb": {
+          "median": 0.2,
+          "min": 0.2,
+          "max": 0.2,
+          "n": 5
+        },
+        "afterDestroy.backingStoreMb": {
+          "median": 0.2,
+          "min": 0.2,
+          "max": 0.2,
+          "n": 5
+        },
+        "steady.wasmMb": {
+          "median": 17.3,
+          "min": 17.3,
+          "max": 17.3,
+          "n": 5
+        },
+        "afterDestroy.wasmMb": {
+          "median": 17.3,
+          "min": 17.3,
+          "max": 17.3,
+          "n": 5
+        },
+        "baseline.rendererRssMb": {
+          "median": 267.3,
+          "min": 267.1,
+          "max": 268.6,
+          "n": 5
+        },
+        "peakRendererRssMb": {
+          "median": 327.1,
+          "min": 325.7,
+          "max": 327.2,
+          "n": 5
+        },
+        "steady.rendererRssMb": {
+          "median": 327.1,
+          "min": 325.7,
+          "max": 327.2,
+          "n": 5
+        },
+        "afterDestroy.rendererRssMb": {
+          "median": 329.8,
+          "min": 319.4,
+          "max": 329.8,
+          "n": 5
+        },
+        "baseline.gpuRssMb": {
+          "median": 91.7,
+          "min": 91.6,
+          "max": 92.2,
+          "n": 5
+        },
+        "steady.gpuRssMb": {
+          "median": 99.4,
+          "min": 99.2,
+          "max": 99.8,
+          "n": 5
+        },
+        "afterDestroy.gpuRssMb": {
+          "median": 103.5,
+          "min": 99.6,
+          "max": 103.9,
+          "n": 5
+        },
+        "growth.heapUsedMb": {
+          "median": 1,
+          "min": 1,
+          "max": 1,
+          "n": 5
+        },
+        "growth.rendererRssMb": {
+          "median": 59.8,
+          "min": 58.5,
+          "max": 59.9,
+          "n": 5
+        },
+        "growth.peakRendererRssMb": {
+          "median": 59.8,
+          "min": 58.5,
+          "max": 59.9,
+          "n": 5
+        },
+        "growth.gpuRssMb": {
+          "median": 7.6,
+          "min": 7.2,
+          "max": 7.8,
+          "n": 5
+        },
+        "left.heapUsedMb": {
+          "median": 1.6,
+          "min": 1.6,
+          "max": 1.6,
+          "n": 5
+        },
+        "left.rendererRssMb": {
+          "median": 62.4,
+          "min": 52.2,
+          "max": 62.5,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "memory",
+      "lib": "lightweight",
+      "library": "Lightweight Charts",
+      "version": "5.4.0",
+      "backend": "canvas2d",
+      "params": {
+        "size": 100000
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "baseline.heapUsedMb": {
+          "median": 1.5,
+          "min": 1.5,
+          "max": 1.5,
+          "n": 5
+        },
+        "steady.heapUsedMb": {
+          "median": 55.2,
+          "min": 55.2,
+          "max": 55.2,
+          "n": 5
+        },
+        "afterDestroy.heapUsedMb": {
+          "median": 3.1,
+          "min": 3.1,
+          "max": 3.1,
+          "n": 5
+        },
+        "baseline.backingStoreMb": {
+          "median": 0.2,
+          "min": 0.2,
+          "max": 0.2,
+          "n": 5
+        },
+        "steady.backingStoreMb": {
+          "median": 0.2,
+          "min": 0.2,
+          "max": 0.2,
+          "n": 5
+        },
+        "afterDestroy.backingStoreMb": {
+          "median": 0.2,
+          "min": 0.2,
+          "max": 0.2,
+          "n": 5
+        },
+        "baseline.rendererRssMb": {
+          "median": 268.9,
+          "min": 268.7,
+          "max": 269.2,
+          "n": 5
+        },
+        "peakRendererRssMb": {
+          "median": 384.5,
+          "min": 383.1,
+          "max": 423.9,
+          "n": 5
+        },
+        "steady.rendererRssMb": {
+          "median": 360.5,
+          "min": 359.8,
+          "max": 361.4,
+          "n": 5
+        },
+        "afterDestroy.rendererRssMb": {
+          "median": 309.6,
+          "min": 308.9,
+          "max": 311.1,
+          "n": 5
+        },
+        "baseline.gpuRssMb": {
+          "median": 91.7,
+          "min": 91.2,
+          "max": 92.2,
+          "n": 5
+        },
+        "steady.gpuRssMb": {
+          "median": 94.4,
+          "min": 94.3,
+          "max": 94.6,
+          "n": 5
+        },
+        "afterDestroy.gpuRssMb": {
+          "median": 98.7,
+          "min": 98.6,
+          "max": 99,
+          "n": 5
+        },
+        "growth.heapUsedMb": {
+          "median": 53.7,
+          "min": 53.7,
+          "max": 53.7,
+          "n": 5
+        },
+        "growth.rendererRssMb": {
+          "median": 91.7,
+          "min": 90.6,
+          "max": 92.7,
+          "n": 5
+        },
+        "growth.peakRendererRssMb": {
+          "median": 115.6,
+          "min": 113.9,
+          "max": 155.2,
+          "n": 5
+        },
+        "growth.gpuRssMb": {
+          "median": 2.8,
+          "min": 2.2,
+          "max": 3.1,
+          "n": 5
+        },
+        "left.heapUsedMb": {
+          "median": 1.6,
+          "min": 1.6,
+          "max": 1.6,
+          "n": 5
+        },
+        "left.rendererRssMb": {
+          "median": 40.8,
+          "min": 39.7,
+          "max": 42.4,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "memory",
+      "lib": "echarts",
+      "library": "Apache ECharts",
+      "version": "6.1.0",
+      "backend": "canvas2d",
+      "params": {
+        "size": 100000
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "baseline.heapUsedMb": {
+          "median": 3.1,
+          "min": 3.1,
+          "max": 3.1,
+          "n": 5
+        },
+        "steady.heapUsedMb": {
+          "median": 44.6,
+          "min": 44.6,
+          "max": 44.6,
+          "n": 5
+        },
+        "afterDestroy.heapUsedMb": {
+          "median": 4.9,
+          "min": 4.9,
+          "max": 4.9,
+          "n": 5
+        },
+        "baseline.backingStoreMb": {
+          "median": 1.1,
+          "min": 1.1,
+          "max": 1.1,
+          "n": 5
+        },
+        "steady.backingStoreMb": {
+          "median": 4.6,
+          "min": 4.6,
+          "max": 4.6,
+          "n": 5
+        },
+        "afterDestroy.backingStoreMb": {
+          "median": 1.1,
+          "min": 1.1,
+          "max": 1.1,
+          "n": 5
+        },
+        "baseline.rendererRssMb": {
+          "median": 279.8,
+          "min": 279.5,
+          "max": 279.9,
+          "n": 5
+        },
+        "peakRendererRssMb": {
+          "median": 378,
+          "min": 368.3,
+          "max": 389.5,
+          "n": 5
+        },
+        "steady.rendererRssMb": {
+          "median": 350.8,
+          "min": 349.4,
+          "max": 351.8,
+          "n": 5
+        },
+        "afterDestroy.rendererRssMb": {
+          "median": 312.9,
+          "min": 311.6,
+          "max": 313.9,
+          "n": 5
+        },
+        "baseline.gpuRssMb": {
+          "median": 92,
+          "min": 91.5,
+          "max": 92.1,
+          "n": 5
+        },
+        "steady.gpuRssMb": {
+          "median": 92.1,
+          "min": 91.7,
+          "max": 92.5,
+          "n": 5
+        },
+        "afterDestroy.gpuRssMb": {
+          "median": 96.6,
+          "min": 96.3,
+          "max": 96.7,
+          "n": 5
+        },
+        "growth.heapUsedMb": {
+          "median": 41.5,
+          "min": 41.5,
+          "max": 41.5,
+          "n": 5
+        },
+        "growth.rendererRssMb": {
+          "median": 71.3,
+          "min": 69.5,
+          "max": 72,
+          "n": 5
+        },
+        "growth.peakRendererRssMb": {
+          "median": 98.4,
+          "min": 88.6,
+          "max": 109.7,
+          "n": 5
+        },
+        "growth.gpuRssMb": {
+          "median": 0.2,
+          "min": 0.1,
+          "max": 0.5,
+          "n": 5
+        },
+        "left.heapUsedMb": {
+          "median": 1.8,
+          "min": 1.8,
+          "max": 1.8,
+          "n": 5
+        },
+        "left.rendererRssMb": {
+          "median": 33.4,
+          "min": 31.7,
+          "max": 34.1,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "memory",
+      "lib": "lemma",
+      "library": "Lemma Charts",
+      "version": "this checkout",
+      "backend": "webgpu",
+      "params": {
+        "size": 1000000,
+        "format": "objects"
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "baseline.heapUsedMb": {
+          "median": 1.2,
+          "min": 1.2,
+          "max": 1.2,
+          "n": 5
+        },
+        "steady.heapUsedMb": {
+          "median": 2.2,
+          "min": 2.2,
+          "max": 2.2,
+          "n": 5
+        },
+        "afterDestroy.heapUsedMb": {
+          "median": 2.8,
+          "min": 2.8,
+          "max": 2.8,
+          "n": 5
+        },
+        "baseline.backingStoreMb": {
+          "median": 0.2,
+          "min": 0.2,
+          "max": 0.2,
+          "n": 5
+        },
+        "steady.backingStoreMb": {
+          "median": 0.2,
+          "min": 0.2,
+          "max": 0.2,
+          "n": 5
+        },
+        "afterDestroy.backingStoreMb": {
+          "median": 0.2,
+          "min": 0.2,
+          "max": 0.2,
+          "n": 5
+        },
+        "steady.wasmMb": {
+          "median": 158,
+          "min": 158,
+          "max": 158,
+          "n": 5
+        },
+        "afterDestroy.wasmMb": {
+          "median": 158,
+          "min": 158,
+          "max": 158,
+          "n": 5
+        },
+        "baseline.rendererRssMb": {
+          "median": 267.2,
+          "min": 266.9,
+          "max": 269.4,
+          "n": 5
+        },
+        "peakRendererRssMb": {
+          "median": 582.7,
+          "min": 570.3,
+          "max": 747.7,
+          "n": 5
+        },
+        "steady.rendererRssMb": {
+          "median": 485.3,
+          "min": 449.4,
+          "max": 489.4,
+          "n": 5
+        },
+        "afterDestroy.rendererRssMb": {
+          "median": 487.8,
+          "min": 452.7,
+          "max": 491.8,
+          "n": 5
+        },
+        "baseline.gpuRssMb": {
+          "median": 91.7,
+          "min": 91.3,
+          "max": 92.3,
+          "n": 5
+        },
+        "steady.gpuRssMb": {
+          "median": 98.9,
+          "min": 87.9,
+          "max": 99.8,
+          "n": 5
+        },
+        "afterDestroy.gpuRssMb": {
+          "median": 102.6,
+          "min": 91.7,
+          "max": 104,
+          "n": 5
+        },
+        "growth.heapUsedMb": {
+          "median": 1,
+          "min": 1,
+          "max": 1,
+          "n": 5
+        },
+        "growth.rendererRssMb": {
+          "median": 218.1,
+          "min": 182.5,
+          "max": 220,
+          "n": 5
+        },
+        "growth.peakRendererRssMb": {
+          "median": 315.5,
+          "min": 303.4,
+          "max": 480.3,
+          "n": 5
+        },
+        "growth.gpuRssMb": {
+          "median": 7.3,
+          "min": -3.8,
+          "max": 8.1,
+          "n": 5
+        },
+        "left.heapUsedMb": {
+          "median": 1.6,
+          "min": 1.6,
+          "max": 1.6,
+          "n": 5
+        },
+        "left.rendererRssMb": {
+          "median": 220.7,
+          "min": 185.8,
+          "max": 222.4,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "memory",
+      "lib": "lemma",
+      "library": "Lemma Charts",
+      "version": "this checkout",
+      "backend": "webgpu",
+      "params": {
+        "size": 1000000,
+        "format": "packed"
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "baseline.heapUsedMb": {
+          "median": 1.2,
+          "min": 1.2,
+          "max": 1.2,
+          "n": 5
+        },
+        "steady.heapUsedMb": {
+          "median": 2.2,
+          "min": 2.2,
+          "max": 2.2,
+          "n": 5
+        },
+        "afterDestroy.heapUsedMb": {
+          "median": 2.8,
+          "min": 2.8,
+          "max": 2.8,
+          "n": 5
+        },
+        "baseline.backingStoreMb": {
+          "median": 0.2,
+          "min": 0.2,
+          "max": 0.2,
+          "n": 5
+        },
+        "steady.backingStoreMb": {
+          "median": 0.2,
+          "min": 0.2,
+          "max": 0.2,
+          "n": 5
+        },
+        "afterDestroy.backingStoreMb": {
+          "median": 0.2,
+          "min": 0.2,
+          "max": 0.2,
+          "n": 5
+        },
+        "steady.wasmMb": {
+          "median": 158,
+          "min": 158,
+          "max": 158,
+          "n": 5
+        },
+        "afterDestroy.wasmMb": {
+          "median": 158,
+          "min": 158,
+          "max": 158,
+          "n": 5
+        },
+        "baseline.rendererRssMb": {
+          "median": 267.4,
+          "min": 267,
+          "max": 267.5,
+          "n": 5
+        },
+        "peakRendererRssMb": {
+          "median": 480.1,
+          "min": 467.4,
+          "max": 501.1,
+          "n": 5
+        },
+        "steady.rendererRssMb": {
+          "median": 467.4,
+          "min": 467,
+          "max": 467.7,
+          "n": 5
+        },
+        "afterDestroy.rendererRssMb": {
+          "median": 470,
+          "min": 314.2,
+          "max": 470.3,
+          "n": 5
+        },
+        "baseline.gpuRssMb": {
+          "median": 92,
+          "min": 91,
+          "max": 94.2,
+          "n": 5
+        },
+        "steady.gpuRssMb": {
+          "median": 99.4,
+          "min": 98.9,
+          "max": 101.7,
+          "n": 5
+        },
+        "afterDestroy.gpuRssMb": {
+          "median": 103.4,
+          "min": 93.9,
+          "max": 106,
+          "n": 5
+        },
+        "growth.heapUsedMb": {
+          "median": 1,
+          "min": 1,
+          "max": 1,
+          "n": 5
+        },
+        "growth.rendererRssMb": {
+          "median": 200,
+          "min": 199.7,
+          "max": 200.6,
+          "n": 5
+        },
+        "growth.peakRendererRssMb": {
+          "median": 212.8,
+          "min": 200,
+          "max": 234.1,
+          "n": 5
+        },
+        "growth.gpuRssMb": {
+          "median": 7.5,
+          "min": 7.4,
+          "max": 7.9,
+          "n": 5
+        },
+        "left.heapUsedMb": {
+          "median": 1.6,
+          "min": 1.6,
+          "max": 1.6,
+          "n": 5
+        },
+        "left.rendererRssMb": {
+          "median": 202.7,
+          "min": 46.9,
+          "max": 202.9,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "memory",
+      "lib": "lightweight",
+      "library": "Lightweight Charts",
+      "version": "5.4.0",
+      "backend": "canvas2d",
+      "params": {
+        "size": 1000000
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "baseline.heapUsedMb": {
+          "median": 1.5,
+          "min": 1.5,
+          "max": 1.5,
+          "n": 5
+        },
+        "steady.heapUsedMb": {
+          "median": 526.7,
+          "min": 526.7,
+          "max": 526.7,
+          "n": 5
+        },
+        "afterDestroy.heapUsedMb": {
+          "median": 3.1,
+          "min": 3.1,
+          "max": 3.1,
+          "n": 5
+        },
+        "baseline.backingStoreMb": {
+          "median": 0.2,
+          "min": 0.2,
+          "max": 0.2,
+          "n": 5
+        },
+        "steady.backingStoreMb": {
+          "median": 0.2,
+          "min": 0.2,
+          "max": 0.2,
+          "n": 5
+        },
+        "afterDestroy.backingStoreMb": {
+          "median": 0.2,
+          "min": 0.2,
+          "max": 0.2,
+          "n": 5
+        },
+        "baseline.rendererRssMb": {
+          "median": 268.7,
+          "min": 268.3,
+          "max": 268.9,
+          "n": 5
+        },
+        "peakRendererRssMb": {
+          "median": 953.9,
+          "min": 940.1,
+          "max": 997.2,
+          "n": 5
+        },
+        "steady.rendererRssMb": {
+          "median": 843.3,
+          "min": 836.2,
+          "max": 866.5,
+          "n": 5
+        },
+        "afterDestroy.rendererRssMb": {
+          "median": 316.8,
+          "min": 297.8,
+          "max": 321.4,
+          "n": 5
+        },
+        "baseline.gpuRssMb": {
+          "median": 91.7,
+          "min": 91.5,
+          "max": 92,
+          "n": 5
+        },
+        "steady.gpuRssMb": {
+          "median": 78.7,
+          "min": 75.9,
+          "max": 88.5,
+          "n": 5
+        },
+        "afterDestroy.gpuRssMb": {
+          "median": 81.3,
+          "min": 80.9,
+          "max": 84.4,
+          "n": 5
+        },
+        "growth.heapUsedMb": {
+          "median": 525.2,
+          "min": 525.2,
+          "max": 525.2,
+          "n": 5
+        },
+        "growth.rendererRssMb": {
+          "median": 574.6,
+          "min": 567.3,
+          "max": 597.6,
+          "n": 5
+        },
+        "growth.peakRendererRssMb": {
+          "median": 685.2,
+          "min": 671.5,
+          "max": 728.3,
+          "n": 5
+        },
+        "growth.gpuRssMb": {
+          "median": -13,
+          "min": -15.6,
+          "max": -3.2,
+          "n": 5
+        },
+        "left.heapUsedMb": {
+          "median": 1.6,
+          "min": 1.6,
+          "max": 1.6,
+          "n": 5
+        },
+        "left.rendererRssMb": {
+          "median": 48.5,
+          "min": 28.9,
+          "max": 52.7,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "memory",
+      "lib": "echarts",
+      "library": "Apache ECharts",
+      "version": "6.1.0",
+      "backend": "canvas2d",
+      "params": {
+        "size": 1000000
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "baseline.heapUsedMb": {
+          "median": 3.1,
+          "min": 3.1,
+          "max": 3.1,
+          "n": 5
+        },
+        "steady.heapUsedMb": {
+          "median": 396.9,
+          "min": 396.9,
+          "max": 396.9,
+          "n": 5
+        },
+        "afterDestroy.heapUsedMb": {
+          "median": 4.9,
+          "min": 4.9,
+          "max": 4.9,
+          "n": 5
+        },
+        "baseline.backingStoreMb": {
+          "median": 1.1,
+          "min": 1.1,
+          "max": 1.1,
+          "n": 5
+        },
+        "steady.backingStoreMb": {
+          "median": 35.5,
+          "min": 35.5,
+          "max": 35.5,
+          "n": 5
+        },
+        "afterDestroy.backingStoreMb": {
+          "median": 1.1,
+          "min": 1.1,
+          "max": 1.1,
+          "n": 5
+        },
+        "baseline.rendererRssMb": {
+          "median": 279.9,
+          "min": 279.5,
+          "max": 280.1,
+          "n": 5
+        },
+        "peakRendererRssMb": {
+          "median": 903.8,
+          "min": 888.3,
+          "max": 910.9,
+          "n": 5
+        },
+        "steady.rendererRssMb": {
+          "median": 733.7,
+          "min": 655.3,
+          "max": 768.9,
+          "n": 5
+        },
+        "afterDestroy.rendererRssMb": {
+          "median": 290.3,
+          "min": 284.5,
+          "max": 346.5,
+          "n": 5
+        },
+        "baseline.gpuRssMb": {
+          "median": 91.5,
+          "min": 91.4,
+          "max": 92.3,
+          "n": 5
+        },
+        "steady.gpuRssMb": {
+          "median": 84.9,
+          "min": 82.7,
+          "max": 87.8,
+          "n": 5
+        },
+        "afterDestroy.gpuRssMb": {
+          "median": 84.1,
+          "min": 81.3,
+          "max": 92.2,
+          "n": 5
+        },
+        "growth.heapUsedMb": {
+          "median": 393.8,
+          "min": 393.8,
+          "max": 393.8,
+          "n": 5
+        },
+        "growth.rendererRssMb": {
+          "median": 454.2,
+          "min": 375.3,
+          "max": 489,
+          "n": 5
+        },
+        "growth.peakRendererRssMb": {
+          "median": 624.3,
+          "min": 608.8,
+          "max": 631,
+          "n": 5
+        },
+        "growth.gpuRssMb": {
+          "median": -6.6,
+          "min": -8.7,
+          "max": -3.9,
+          "n": 5
+        },
+        "left.heapUsedMb": {
+          "median": 1.8,
+          "min": 1.8,
+          "max": 1.8,
+          "n": 5
+        },
+        "left.rendererRssMb": {
+          "median": 10.8,
+          "min": 5,
+          "max": 66.6,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "startup",
+      "lib": "lemma",
+      "library": "Lemma Charts",
+      "version": "this checkout",
+      "backend": "webgpu",
+      "params": {
+        "cache": "cold"
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "libraryTransferredBytes": {
+          "median": 1645368,
+          "min": 1645368,
+          "max": 1645368,
+          "n": 5
+        },
+        "libraryRawBytes": {
+          "median": 4816100,
+          "min": 4816100,
+          "max": 4816100,
+          "n": 5
+        },
+        "libraryRequests": {
+          "median": 4,
+          "min": 4,
+          "max": 4,
+          "n": 5
+        },
+        "libraryLoadedMs": {
+          "median": 22.885,
+          "min": 20.745,
+          "max": 28.275,
+          "n": 5
+        },
+        "chartCreatedMs": {
+          "median": 55.665,
+          "min": 52.965,
+          "max": 68.225,
+          "n": 5
+        },
+        "firstRenderMs": {
+          "median": 19.605,
+          "min": 17.225,
+          "max": 26.795,
+          "n": 5
+        },
+        "firstPictureMs": {
+          "median": 79.08,
+          "min": 72.06,
+          "max": 90.045,
+          "n": 5
+        },
+        "wasmCompileMs": {
+          "median": 4.065,
+          "min": 3.875,
+          "max": 5.39,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "startup",
+      "lib": "lemma",
+      "library": "Lemma Charts",
+      "version": "this checkout",
+      "backend": "webgpu",
+      "params": {
+        "cache": "warm"
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "libraryTransferredBytes": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 5
+        },
+        "libraryRawBytes": {
+          "median": 4816100,
+          "min": 4816100,
+          "max": 4816100,
+          "n": 5
+        },
+        "libraryRequests": {
+          "median": 4,
+          "min": 4,
+          "max": 4,
+          "n": 5
+        },
+        "libraryLoadedMs": {
+          "median": 24.955,
+          "min": 17.05,
+          "max": 64.11,
+          "n": 5
+        },
+        "chartCreatedMs": {
+          "median": 53.855,
+          "min": 46.325,
+          "max": 92.285,
+          "n": 5
+        },
+        "firstRenderMs": {
+          "median": 21.425,
+          "min": 14.655,
+          "max": 23.185,
+          "n": 5
+        },
+        "firstPictureMs": {
+          "median": 76.785,
+          "min": 62.54,
+          "max": 116.875,
+          "n": 5
+        },
+        "wasmCompileMs": {
+          "median": 4.12,
+          "min": 4.01,
+          "max": 5.56,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "startup",
+      "lib": "lightweight",
+      "library": "Lightweight Charts",
+      "version": "5.4.0",
+      "backend": "canvas2d",
+      "params": {
+        "cache": "cold"
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "libraryTransferredBytes": {
+          "median": 63447,
+          "min": 63447,
+          "max": 63447,
+          "n": 5
+        },
+        "libraryRawBytes": {
+          "median": 199886,
+          "min": 199886,
+          "max": 199886,
+          "n": 5
+        },
+        "libraryRequests": {
+          "median": 1,
+          "min": 1,
+          "max": 1,
+          "n": 5
+        },
+        "libraryLoadedMs": {
+          "median": 25.43,
+          "min": 22.615,
+          "max": 30.88,
+          "n": 5
+        },
+        "chartCreatedMs": {
+          "median": 29.435,
+          "min": 26.765,
+          "max": 35.23,
+          "n": 5
+        },
+        "firstRenderMs": {
+          "median": 38.12,
+          "min": 33.675,
+          "max": 41.455,
+          "n": 5
+        },
+        "firstPictureMs": {
+          "median": 66.09,
+          "min": 64.315,
+          "max": 78.45,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "startup",
+      "lib": "lightweight",
+      "library": "Lightweight Charts",
+      "version": "5.4.0",
+      "backend": "canvas2d",
+      "params": {
+        "cache": "warm"
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "libraryTransferredBytes": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 5
+        },
+        "libraryRawBytes": {
+          "median": 199886,
+          "min": 199886,
+          "max": 199886,
+          "n": 5
+        },
+        "libraryRequests": {
+          "median": 1,
+          "min": 1,
+          "max": 1,
+          "n": 5
+        },
+        "libraryLoadedMs": {
+          "median": 21.735,
+          "min": 18.86,
+          "max": 29.42,
+          "n": 5
+        },
+        "chartCreatedMs": {
+          "median": 25.7,
+          "min": 23,
+          "max": 33.495,
+          "n": 5
+        },
+        "firstRenderMs": {
+          "median": 37.495,
+          "min": 33.22,
+          "max": 42.38,
+          "n": 5
+        },
+        "firstPictureMs": {
+          "median": 64.345,
+          "min": 58.115,
+          "max": 77.085,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "startup",
+      "lib": "echarts",
+      "library": "Apache ECharts",
+      "version": "6.1.0",
+      "backend": "canvas2d",
+      "params": {
+        "cache": "cold"
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "libraryTransferredBytes": {
+          "median": 370231,
+          "min": 370231,
+          "max": 370231,
+          "n": 5
+        },
+        "libraryRawBytes": {
+          "median": 1121654,
+          "min": 1121654,
+          "max": 1121654,
+          "n": 5
+        },
+        "libraryRequests": {
+          "median": 1,
+          "min": 1,
+          "max": 1,
+          "n": 5
+        },
+        "libraryLoadedMs": {
+          "median": 48.28,
+          "min": 46.755,
+          "max": 58.225,
+          "n": 5
+        },
+        "chartCreatedMs": {
+          "median": 49.775,
+          "min": 47.97,
+          "max": 59.43,
+          "n": 5
+        },
+        "firstRenderMs": {
+          "median": 40.425,
+          "min": 38.685,
+          "max": 43.395,
+          "n": 5
+        },
+        "firstPictureMs": {
+          "median": 90.455,
+          "min": 87.86,
+          "max": 103.29,
+          "n": 5
+        }
+      }
+    },
+    {
+      "workload": "startup",
+      "lib": "echarts",
+      "library": "Apache ECharts",
+      "version": "6.1.0",
+      "backend": "canvas2d",
+      "params": {
+        "cache": "warm"
+      },
+      "trials": 5,
+      "ok": 5,
+      "status": "ok",
+      "statuses": {
+        "ok": 5
+      },
+      "note": null,
+      "checksOk": true,
+      "viewReached": true,
+      "picturesOk": true,
+      "metrics": {
+        "libraryTransferredBytes": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "n": 5
+        },
+        "libraryRawBytes": {
+          "median": 1121654,
+          "min": 1121654,
+          "max": 1121654,
+          "n": 5
+        },
+        "libraryRequests": {
+          "median": 1,
+          "min": 1,
+          "max": 1,
+          "n": 5
+        },
+        "libraryLoadedMs": {
+          "median": 55.99,
+          "min": 41.045,
+          "max": 91.385,
+          "n": 5
+        },
+        "chartCreatedMs": {
+          "median": 57.235,
+          "min": 42.3,
+          "max": 92.615,
+          "n": 5
+        },
+        "firstRenderMs": {
+          "median": 38.5,
+          "min": 37.735,
+          "max": 42.105,
+          "n": 5
+        },
+        "firstPictureMs": {
+          "median": 97.855,
+          "min": 81.52,
+          "max": 135.79,
+          "n": 5
+        }
+      }
+    }
+  ]
+}

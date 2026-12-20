@@ -1,0 +1,777 @@
+workload,library,version,backend,variant,dpr,size,view,format,rate,kind,objects,cache,durationMs,status,trials_ok,trials,metric,median,min,max
+initial,Lemma Charts,this checkout,webgpu,,,10000,recent,objects,,,,,,ok,5,5,paintMs,33.595,32.62,34.03
+initial,Lemma Charts,this checkout,webgpu,,,10000,recent,objects,,,,,,ok,5,5,workMs,18.59,18.3,20.535
+initial,Lemma Charts,this checkout,webgpu,,,10000,recent,objects,,,,,,ok,5,5,submitMs,4.345,3.895,5.46
+initial,Lemma Charts,this checkout,webgpu,,,10000,recent,objects,,,,,,ok,5,5,frameMs,3.72,2.73,4.38
+initial,Lemma Charts,this checkout,webgpu,,,10000,recent,objects,,,,,,ok,5,5,prepareMs,0.825,0.725,3.205
+initial,Lemma Charts,this checkout,webgpu,,,10000,recent,objects,,,,,,ok,5,5,createMs,26.9,26.705,145.965
+initial,Lemma Charts,this checkout,webgpu,,,10000,recent,packed,,,,,,ok,5,5,paintMs,33.755,33.33,34.45
+initial,Lemma Charts,this checkout,webgpu,,,10000,recent,packed,,,,,,ok,5,5,workMs,18.955,18.595,20.31
+initial,Lemma Charts,this checkout,webgpu,,,10000,recent,packed,,,,,,ok,5,5,submitMs,1.855,1.66,2.085
+initial,Lemma Charts,this checkout,webgpu,,,10000,recent,packed,,,,,,ok,5,5,frameMs,3.45,3.12,4.59
+initial,Lemma Charts,this checkout,webgpu,,,10000,recent,packed,,,,,,ok,5,5,prepareMs,0.05,0.05,0.09
+initial,Lemma Charts,this checkout,webgpu,,,10000,recent,packed,,,,,,ok,5,5,createMs,28.12,26.71,39.02
+initial,Lightweight Charts,5.4.0,canvas2d,,,10000,recent,,,,,,,ok,5,5,paintMs,38.22,37.385,50.465
+initial,Lightweight Charts,5.4.0,canvas2d,,,10000,recent,,,,,,,ok,5,5,workMs,37.55,36.725,49.665
+initial,Lightweight Charts,5.4.0,canvas2d,,,10000,recent,,,,,,,ok,5,5,submitMs,8.465,8.065,9.605
+initial,Lightweight Charts,5.4.0,canvas2d,,,10000,recent,,,,,,,ok,5,5,frameMs,22.1,21.715,34.21
+initial,Lightweight Charts,5.4.0,canvas2d,,,10000,recent,,,,,,,ok,5,5,prepareMs,0.72,0.635,0.795
+initial,Lightweight Charts,5.4.0,canvas2d,,,10000,recent,,,,,,,ok,5,5,createMs,4.265,4.015,6.035
+initial,Apache ECharts,6.1.0,canvas2d,,,10000,recent,,,,,,,ok,5,5,paintMs,50.81,49.59,83.33
+initial,Apache ECharts,6.1.0,canvas2d,,,10000,recent,,,,,,,ok,5,5,workMs,49.77,45.75,73.275
+initial,Apache ECharts,6.1.0,canvas2d,,,10000,recent,,,,,,,ok,5,5,submitMs,48.215,44.235,71.265
+initial,Apache ECharts,6.1.0,canvas2d,,,10000,recent,,,,,,,ok,5,5,frameMs,13.575,2.345,16.785
+initial,Apache ECharts,6.1.0,canvas2d,,,10000,recent,,,,,,,ok,5,5,prepareMs,0.84,0.615,1.04
+initial,Apache ECharts,6.1.0,canvas2d,,,10000,recent,,,,,,,ok,5,5,createMs,1.365,1.29,1.595
+initial,Lemma Charts,this checkout,webgpu,,,10000,all,objects,,,,,,ok,5,5,paintMs,33.4,33.07,33.98
+initial,Lemma Charts,this checkout,webgpu,,,10000,all,objects,,,,,,ok,5,5,workMs,18.635,18.245,19.88
+initial,Lemma Charts,this checkout,webgpu,,,10000,all,objects,,,,,,ok,5,5,submitMs,4.39,4.03,4.715
+initial,Lemma Charts,this checkout,webgpu,,,10000,all,objects,,,,,,ok,5,5,frameMs,3.895,2.54,4.345
+initial,Lemma Charts,this checkout,webgpu,,,10000,all,objects,,,,,,ok,5,5,prepareMs,0.83,0.73,1.165
+initial,Lemma Charts,this checkout,webgpu,,,10000,all,objects,,,,,,ok,5,5,createMs,30.955,29.605,35.745
+initial,Lemma Charts,this checkout,webgpu,,,10000,all,packed,,,,,,ok,5,5,paintMs,33.38,32.855,33.385
+initial,Lemma Charts,this checkout,webgpu,,,10000,all,packed,,,,,,ok,5,5,workMs,18.875,18.59,19.34
+initial,Lemma Charts,this checkout,webgpu,,,10000,all,packed,,,,,,ok,5,5,submitMs,1.815,1.72,2.11
+initial,Lemma Charts,this checkout,webgpu,,,10000,all,packed,,,,,,ok,5,5,frameMs,3.545,3.02,4.47
+initial,Lemma Charts,this checkout,webgpu,,,10000,all,packed,,,,,,ok,5,5,prepareMs,0.055,0.05,0.065
+initial,Lemma Charts,this checkout,webgpu,,,10000,all,packed,,,,,,ok,5,5,createMs,30.395,27.575,35.285
+initial,Lightweight Charts,5.4.0,canvas2d,,,10000,all,,,,,,,ok,5,5,paintMs,42.29,40.7,43.98
+initial,Lightweight Charts,5.4.0,canvas2d,,,10000,all,,,,,,,ok,5,5,workMs,41.045,39.52,42.185
+initial,Lightweight Charts,5.4.0,canvas2d,,,10000,all,,,,,,,ok,5,5,submitMs,9.065,8.65,11.69
+initial,Lightweight Charts,5.4.0,canvas2d,,,10000,all,,,,,,,ok,5,5,frameMs,25.06,24.595,26.06
+initial,Lightweight Charts,5.4.0,canvas2d,,,10000,all,,,,,,,ok,5,5,prepareMs,0.72,0.67,0.745
+initial,Lightweight Charts,5.4.0,canvas2d,,,10000,all,,,,,,,ok,5,5,createMs,4.28,4.17,4.96
+initial,Lightweight Charts,5.4.0,canvas2d,dense,,10000,all,,,,,,,ok,5,5,paintMs,41.03,39.025,42.6
+initial,Lightweight Charts,5.4.0,canvas2d,dense,,10000,all,,,,,,,ok,5,5,workMs,39.975,38.155,41.49
+initial,Lightweight Charts,5.4.0,canvas2d,dense,,10000,all,,,,,,,ok,5,5,submitMs,8.195,7.685,8.62
+initial,Lightweight Charts,5.4.0,canvas2d,dense,,10000,all,,,,,,,ok,5,5,frameMs,24.875,22.46,25.995
+initial,Lightweight Charts,5.4.0,canvas2d,dense,,10000,all,,,,,,,ok,5,5,prepareMs,0.715,0.585,0.775
+initial,Lightweight Charts,5.4.0,canvas2d,dense,,10000,all,,,,,,,ok,5,5,createMs,4.34,4.07,4.56
+initial,Apache ECharts,6.1.0,canvas2d,,,10000,all,,,,,,,ok,5,5,paintMs,100.42,99.945,116.65
+initial,Apache ECharts,6.1.0,canvas2d,,,10000,all,,,,,,,ok,5,5,workMs,84.145,83.885,100.865
+initial,Apache ECharts,6.1.0,canvas2d,,,10000,all,,,,,,,ok,5,5,submitMs,44.18,42.72,50.425
+initial,Apache ECharts,6.1.0,canvas2d,,,10000,all,,,,,,,ok,5,5,frameMs,1.565,1.415,2.12
+initial,Apache ECharts,6.1.0,canvas2d,,,10000,all,,,,,,,ok,5,5,prepareMs,0.65,0.625,1.2
+initial,Apache ECharts,6.1.0,canvas2d,,,10000,all,,,,,,,ok,5,5,createMs,1.36,1.305,1.485
+initial,Lemma Charts,this checkout,webgpu,,,100000,recent,objects,,,,,,ok,5,5,paintMs,33.335,32.59,33.585
+initial,Lemma Charts,this checkout,webgpu,,,100000,recent,objects,,,,,,ok,5,5,workMs,20.165,18.675,20.78
+initial,Lemma Charts,this checkout,webgpu,,,100000,recent,objects,,,,,,ok,5,5,submitMs,16.985,15.695,17.87
+initial,Lemma Charts,this checkout,webgpu,,,100000,recent,objects,,,,,,ok,5,5,frameMs,4.44,2.875,5.74
+initial,Lemma Charts,this checkout,webgpu,,,100000,recent,objects,,,,,,ok,5,5,prepareMs,5.565,4.985,7.285
+initial,Lemma Charts,this checkout,webgpu,,,100000,recent,objects,,,,,,ok,5,5,createMs,32.295,30.055,35.055
+initial,Lemma Charts,this checkout,webgpu,,,100000,recent,packed,,,,,,ok,5,5,paintMs,33.325,32.745,33.625
+initial,Lemma Charts,this checkout,webgpu,,,100000,recent,packed,,,,,,ok,5,5,workMs,18.895,18.335,19.485
+initial,Lemma Charts,this checkout,webgpu,,,100000,recent,packed,,,,,,ok,5,5,submitMs,7.89,7.71,9.88
+initial,Lemma Charts,this checkout,webgpu,,,100000,recent,packed,,,,,,ok,5,5,frameMs,3.41,3.21,4.725
+initial,Lemma Charts,this checkout,webgpu,,,100000,recent,packed,,,,,,ok,5,5,prepareMs,0.08,0.06,0.095
+initial,Lemma Charts,this checkout,webgpu,,,100000,recent,packed,,,,,,ok,5,5,createMs,28.625,26.275,32.8
+initial,Lightweight Charts,5.4.0,canvas2d,,,100000,recent,,,,,,,ok,5,5,paintMs,105.605,103.915,118.11
+initial,Lightweight Charts,5.4.0,canvas2d,,,100000,recent,,,,,,,ok,5,5,workMs,104.815,103.215,117.295
+initial,Lightweight Charts,5.4.0,canvas2d,,,100000,recent,,,,,,,ok,5,5,submitMs,53.71,51.185,60.335
+initial,Lightweight Charts,5.4.0,canvas2d,,,100000,recent,,,,,,,ok,5,5,frameMs,56.09,54.4,68.735
+initial,Lightweight Charts,5.4.0,canvas2d,,,100000,recent,,,,,,,ok,5,5,prepareMs,4.58,4.365,5.47
+initial,Lightweight Charts,5.4.0,canvas2d,,,100000,recent,,,,,,,ok,5,5,createMs,4.54,4.16,5.66
+initial,Apache ECharts,6.1.0,canvas2d,,,100000,recent,,,,,,,ok,5,5,paintMs,133.32,116.2,133.42
+initial,Apache ECharts,6.1.0,canvas2d,,,100000,recent,,,,,,,ok,5,5,workMs,118.035,111.14,122.015
+initial,Apache ECharts,6.1.0,canvas2d,,,100000,recent,,,,,,,ok,5,5,submitMs,116.025,109.405,120.225
+initial,Apache ECharts,6.1.0,canvas2d,,,100000,recent,,,,,,,ok,5,5,frameMs,6.045,2.565,14.385
+initial,Apache ECharts,6.1.0,canvas2d,,,100000,recent,,,,,,,ok,5,5,prepareMs,3.475,2.865,4.19
+initial,Apache ECharts,6.1.0,canvas2d,,,100000,recent,,,,,,,ok,5,5,createMs,1.43,1.33,1.54
+initial,Lemma Charts,this checkout,webgpu,,,100000,all,objects,,,,,,ok,5,5,paintMs,33.065,32.645,33.36
+initial,Lemma Charts,this checkout,webgpu,,,100000,all,objects,,,,,,ok,5,5,workMs,20.685,19.47,23.36
+initial,Lemma Charts,this checkout,webgpu,,,100000,all,objects,,,,,,ok,5,5,submitMs,17.785,16.27,20.72
+initial,Lemma Charts,this checkout,webgpu,,,100000,all,objects,,,,,,ok,5,5,frameMs,5.24,3.855,8.585
+initial,Lemma Charts,this checkout,webgpu,,,100000,all,objects,,,,,,ok,5,5,prepareMs,5.01,4.85,5.595
+initial,Lemma Charts,this checkout,webgpu,,,100000,all,objects,,,,,,ok,5,5,createMs,27.905,26.245,32.33
+initial,Lemma Charts,this checkout,webgpu,,,100000,all,packed,,,,,,ok,5,5,paintMs,33.265,33,33.57
+initial,Lemma Charts,this checkout,webgpu,,,100000,all,packed,,,,,,ok,5,5,workMs,18.635,17.94,19.945
+initial,Lemma Charts,this checkout,webgpu,,,100000,all,packed,,,,,,ok,5,5,submitMs,8.5,7.705,9.38
+initial,Lemma Charts,this checkout,webgpu,,,100000,all,packed,,,,,,ok,5,5,frameMs,3.785,2.945,5.34
+initial,Lemma Charts,this checkout,webgpu,,,100000,all,packed,,,,,,ok,5,5,prepareMs,0.075,0.07,0.095
+initial,Lemma Charts,this checkout,webgpu,,,100000,all,packed,,,,,,ok,5,5,createMs,27.06,26.16,28.865
+initial,Lightweight Charts,5.4.0,canvas2d,,,100000,all,,,,,,,ok,5,5,paintMs,119.065,103.55,125.165
+initial,Lightweight Charts,5.4.0,canvas2d,,,100000,all,,,,,,,ok,5,5,workMs,117.785,102.35,123.71
+initial,Lightweight Charts,5.4.0,canvas2d,,,100000,all,,,,,,,ok,5,5,submitMs,58.645,49.97,62.69
+initial,Lightweight Charts,5.4.0,canvas2d,,,100000,all,,,,,,,ok,5,5,frameMs,68.96,53.54,74.93
+initial,Lightweight Charts,5.4.0,canvas2d,,,100000,all,,,,,,,ok,5,5,prepareMs,5.145,4.645,6.565
+initial,Lightweight Charts,5.4.0,canvas2d,,,100000,all,,,,,,,ok,5,5,createMs,4.45,4.265,5.125
+initial,Lightweight Charts,5.4.0,canvas2d,dense,,100000,all,,,,,,,ok,5,5,paintMs,100.94,92.895,113.81
+initial,Lightweight Charts,5.4.0,canvas2d,dense,,100000,all,,,,,,,ok,5,5,workMs,99.53,91.515,112.375
+initial,Lightweight Charts,5.4.0,canvas2d,dense,,100000,all,,,,,,,ok,5,5,submitMs,53.11,48.39,62.26
+initial,Lightweight Charts,5.4.0,canvas2d,dense,,100000,all,,,,,,,ok,5,5,frameMs,59.435,49.87,62.975
+initial,Lightweight Charts,5.4.0,canvas2d,dense,,100000,all,,,,,,,ok,5,5,prepareMs,4.695,4.325,4.88
+initial,Lightweight Charts,5.4.0,canvas2d,dense,,100000,all,,,,,,,ok,5,5,createMs,4.29,4.195,4.515
+initial,Apache ECharts,6.1.0,canvas2d,,,100000,all,,,,,,,ok,5,5,paintMs,682.725,667.325,683.335
+initial,Apache ECharts,6.1.0,canvas2d,,,100000,all,,,,,,,ok,5,5,workMs,666.895,650.995,667.06
+initial,Apache ECharts,6.1.0,canvas2d,,,100000,all,,,,,,,ok,5,5,submitMs,117.77,115.905,120.255
+initial,Apache ECharts,6.1.0,canvas2d,,,100000,all,,,,,,,ok,5,5,frameMs,1.43,0.805,1.5
+initial,Apache ECharts,6.1.0,canvas2d,,,100000,all,,,,,,,ok,5,5,prepareMs,3.24,2.995,3.485
+initial,Apache ECharts,6.1.0,canvas2d,,,100000,all,,,,,,,ok,5,5,createMs,1.41,1.36,1.45
+initial,Lemma Charts,this checkout,webgpu,,,1000000,recent,objects,,,,,,ok,5,5,paintMs,150.29,149.495,150.345
+initial,Lemma Charts,this checkout,webgpu,,,1000000,recent,objects,,,,,,ok,5,5,workMs,140.935,137.23,142.45
+initial,Lemma Charts,this checkout,webgpu,,,1000000,recent,objects,,,,,,ok,5,5,submitMs,136.6,134.545,140.12
+initial,Lemma Charts,this checkout,webgpu,,,1000000,recent,objects,,,,,,ok,5,5,frameMs,8.505,4.89,10.015
+initial,Lemma Charts,this checkout,webgpu,,,1000000,recent,objects,,,,,,ok,5,5,prepareMs,68.195,65.63,78.62
+initial,Lemma Charts,this checkout,webgpu,,,1000000,recent,objects,,,,,,ok,5,5,createMs,45.57,33.08,63.035
+initial,Lemma Charts,this checkout,webgpu,,,1000000,recent,packed,,,,,,ok,5,5,paintMs,84.13,82.445,85.125
+initial,Lemma Charts,this checkout,webgpu,,,1000000,recent,packed,,,,,,ok,5,5,workMs,77.76,73.125,85.075
+initial,Lemma Charts,this checkout,webgpu,,,1000000,recent,packed,,,,,,ok,5,5,submitMs,73.555,69.785,80.885
+initial,Lemma Charts,this checkout,webgpu,,,1000000,recent,packed,,,,,,ok,5,5,frameMs,11.875,6.805,20.01
+initial,Lemma Charts,this checkout,webgpu,,,1000000,recent,packed,,,,,,ok,5,5,prepareMs,0.09,0.075,0.105
+initial,Lemma Charts,this checkout,webgpu,,,1000000,recent,packed,,,,,,ok,5,5,createMs,27.14,25.955,28.345
+initial,Lemma Charts,this checkout,webgl2,webgl2,,1000000,recent,objects,,,,,,ok,5,5,paintMs,150.05,149.51,150.555
+initial,Lemma Charts,this checkout,webgl2,webgl2,,1000000,recent,objects,,,,,,ok,5,5,workMs,143.03,137.085,147.775
+initial,Lemma Charts,this checkout,webgl2,webgl2,,1000000,recent,objects,,,,,,ok,5,5,submitMs,140.235,134.805,144.285
+initial,Lemma Charts,this checkout,webgl2,webgl2,,1000000,recent,objects,,,,,,ok,5,5,frameMs,10.715,4.72,15.325
+initial,Lemma Charts,this checkout,webgl2,webgl2,,1000000,recent,objects,,,,,,ok,5,5,prepareMs,58.6,53.86,76.295
+initial,Lemma Charts,this checkout,webgl2,webgl2,,1000000,recent,objects,,,,,,ok,5,5,createMs,120.28,97.135,145.555
+initial,Lightweight Charts,5.4.0,canvas2d,,,1000000,recent,,,,,,,ok,5,5,paintMs,1043.015,969.275,1087.21
+initial,Lightweight Charts,5.4.0,canvas2d,,,1000000,recent,,,,,,,ok,5,5,workMs,1042.305,968.57,1086.485
+initial,Lightweight Charts,5.4.0,canvas2d,,,1000000,recent,,,,,,,ok,5,5,submitMs,743.445,684.085,791.2
+initial,Lightweight Charts,5.4.0,canvas2d,,,1000000,recent,,,,,,,ok,5,5,frameMs,301.785,285.99,309.91
+initial,Lightweight Charts,5.4.0,canvas2d,,,1000000,recent,,,,,,,ok,5,5,prepareMs,46.79,43.715,52.575
+initial,Lightweight Charts,5.4.0,canvas2d,,,1000000,recent,,,,,,,ok,5,5,createMs,4.325,4.17,4.365
+initial,Apache ECharts,6.1.0,canvas2d,,,1000000,recent,,,,,,,ok,5,5,paintMs,1016,916.465,1100.51
+initial,Apache ECharts,6.1.0,canvas2d,,,1000000,recent,,,,,,,ok,5,5,workMs,1003.285,909.865,1085.5
+initial,Apache ECharts,6.1.0,canvas2d,,,1000000,recent,,,,,,,ok,5,5,submitMs,1000.58,907.365,1082.74
+initial,Apache ECharts,6.1.0,canvas2d,,,1000000,recent,,,,,,,ok,5,5,frameMs,6.695,2.875,11.13
+initial,Apache ECharts,6.1.0,canvas2d,,,1000000,recent,,,,,,,ok,5,5,prepareMs,31.36,30.045,35.94
+initial,Apache ECharts,6.1.0,canvas2d,,,1000000,recent,,,,,,,ok,5,5,createMs,1.65,1.59,1.775
+initial,Lemma Charts,this checkout,webgpu,,,1000000,all,objects,,,,,,ok,5,5,paintMs,132.74,132.245,150.245
+initial,Lemma Charts,this checkout,webgpu,,,1000000,all,objects,,,,,,ok,5,5,workMs,122.69,118.93,139.095
+initial,Lemma Charts,this checkout,webgpu,,,1000000,all,objects,,,,,,ok,5,5,submitMs,120.295,116.225,136.29
+initial,Lemma Charts,this checkout,webgpu,,,1000000,all,objects,,,,,,ok,5,5,frameMs,6.705,3.185,16.42
+initial,Lemma Charts,this checkout,webgpu,,,1000000,all,objects,,,,,,ok,5,5,prepareMs,57.34,52.86,74.165
+initial,Lemma Charts,this checkout,webgpu,,,1000000,all,objects,,,,,,ok,5,5,createMs,28.505,27.995,62.065
+initial,Lemma Charts,this checkout,webgpu,,,1000000,all,packed,,,,,,ok,5,5,paintMs,83.3,83.165,84.25
+initial,Lemma Charts,this checkout,webgpu,,,1000000,all,packed,,,,,,ok,5,5,workMs,75.595,73.015,77.455
+initial,Lemma Charts,this checkout,webgpu,,,1000000,all,packed,,,,,,ok,5,5,submitMs,71.895,69.54,73.695
+initial,Lemma Charts,this checkout,webgpu,,,1000000,all,packed,,,,,,ok,5,5,frameMs,10.025,7.545,11.08
+initial,Lemma Charts,this checkout,webgpu,,,1000000,all,packed,,,,,,ok,5,5,prepareMs,0.09,0.085,0.095
+initial,Lemma Charts,this checkout,webgpu,,,1000000,all,packed,,,,,,ok,5,5,createMs,26.475,26.24,27.88
+initial,Lemma Charts,this checkout,webgl2,webgl2,,1000000,all,objects,,,,,,ok,5,5,paintMs,149.92,133.3,166.71
+initial,Lemma Charts,this checkout,webgl2,webgl2,,1000000,all,objects,,,,,,ok,5,5,workMs,142.895,125.635,155.505
+initial,Lemma Charts,this checkout,webgl2,webgl2,,1000000,all,objects,,,,,,ok,5,5,submitMs,139.88,122.87,151.97
+initial,Lemma Charts,this checkout,webgl2,webgl2,,1000000,all,objects,,,,,,ok,5,5,frameMs,10.815,6.67,16.09
+initial,Lemma Charts,this checkout,webgl2,webgl2,,1000000,all,objects,,,,,,ok,5,5,prepareMs,53.415,52.01,68.89
+initial,Lemma Charts,this checkout,webgl2,webgl2,,1000000,all,objects,,,,,,ok,5,5,createMs,72.875,65.76,172.795
+initial,Lightweight Charts,5.4.0,canvas2d,,,1000000,all,,,,,,,ok,5,5,paintMs,978.71,959.655,1099.67
+initial,Lightweight Charts,5.4.0,canvas2d,,,1000000,all,,,,,,,ok,5,5,workMs,977.395,958.405,1098.42
+initial,Lightweight Charts,5.4.0,canvas2d,,,1000000,all,,,,,,,ok,5,5,submitMs,692.805,670.44,799.48
+initial,Lightweight Charts,5.4.0,canvas2d,,,1000000,all,,,,,,,ok,5,5,frameMs,295.275,290.59,301.88
+initial,Lightweight Charts,5.4.0,canvas2d,,,1000000,all,,,,,,,ok,5,5,prepareMs,45.13,43.495,47.585
+initial,Lightweight Charts,5.4.0,canvas2d,,,1000000,all,,,,,,,ok,5,5,createMs,4.26,4.25,4.385
+initial,Lightweight Charts,5.4.0,canvas2d,dense,,1000000,all,,,,,,,ok,5,5,paintMs,893.655,851.205,1098.535
+initial,Lightweight Charts,5.4.0,canvas2d,dense,,1000000,all,,,,,,,ok,5,5,workMs,890.435,847.845,1095.11
+initial,Lightweight Charts,5.4.0,canvas2d,dense,,1000000,all,,,,,,,ok,5,5,submitMs,682.52,595.7,856.18
+initial,Lightweight Charts,5.4.0,canvas2d,dense,,1000000,all,,,,,,,ok,5,5,frameMs,234.65,208.22,271.81
+initial,Lightweight Charts,5.4.0,canvas2d,dense,,1000000,all,,,,,,,ok,5,5,prepareMs,49.69,45.11,73.075
+initial,Lightweight Charts,5.4.0,canvas2d,dense,,1000000,all,,,,,,,ok,5,5,createMs,4.335,4.17,4.555
+initial,Lightweight Charts,5.4.0,canvas2d,dense-precomputed,,1000000,all,,,,,,,ok,5,5,paintMs,924.225,864.93,1032.055
+initial,Lightweight Charts,5.4.0,canvas2d,dense-precomputed,,1000000,all,,,,,,,ok,5,5,workMs,920.89,861.795,1028.53
+initial,Lightweight Charts,5.4.0,canvas2d,dense-precomputed,,1000000,all,,,,,,,ok,5,5,submitMs,705.84,665.05,809.165
+initial,Lightweight Charts,5.4.0,canvas2d,dense-precomputed,,1000000,all,,,,,,,ok,5,5,frameMs,228.775,212.54,238.01
+initial,Lightweight Charts,5.4.0,canvas2d,dense-precomputed,,1000000,all,,,,,,,ok,5,5,prepareMs,48.715,45.865,50.34
+initial,Lightweight Charts,5.4.0,canvas2d,dense-precomputed,,1000000,all,,,,,,,ok,5,5,createMs,4.29,4.145,4.84
+initial,Apache ECharts,6.1.0,canvas2d,,,1000000,all,,,,,,,ok,5,5,paintMs,6532.61,6449.7,6599.87
+initial,Apache ECharts,6.1.0,canvas2d,,,1000000,all,,,,,,,ok,5,5,workMs,6516.885,6433.51,6583.835
+initial,Apache ECharts,6.1.0,canvas2d,,,1000000,all,,,,,,,ok,5,5,submitMs,979.615,881.945,1037.63
+initial,Apache ECharts,6.1.0,canvas2d,,,1000000,all,,,,,,,ok,5,5,frameMs,1.68,1.59,1.955
+initial,Apache ECharts,6.1.0,canvas2d,,,1000000,all,,,,,,,ok,5,5,prepareMs,32.48,30.175,35.325
+initial,Apache ECharts,6.1.0,canvas2d,,,1000000,all,,,,,,,ok,5,5,createMs,1.675,1.63,1.73
+panzoom,Lemma Charts,this checkout,webgpu,,,1000000,,,,,,,12000,ok,5,5,fps,60,60,60
+panzoom,Lemma Charts,this checkout,webgpu,,,1000000,,,,,,,12000,ok,5,5,dropped,0,0,0
+panzoom,Lemma Charts,this checkout,webgpu,,,1000000,,,,,,,12000,ok,5,5,frames,720,720,720
+panzoom,Lemma Charts,this checkout,webgpu,,,1000000,,,,,,,12000,ok,5,5,unfinishedFrames,0,0,0
+panzoom,Lemma Charts,this checkout,webgpu,,,1000000,,,,,,,12000,ok,5,5,busyMs.median,1.605,1.52,1.67
+panzoom,Lemma Charts,this checkout,webgpu,,,1000000,,,,,,,12000,ok,5,5,busyMs.p95,2.551,1.85,2.785
+panzoom,Lemma Charts,this checkout,webgpu,,,1000000,,,,,,,12000,ok,5,5,busyMs.p99,3.385,2.589,3.845
+panzoom,Lemma Charts,this checkout,webgpu,,,1000000,,,,,,,12000,ok,5,5,busyMs.max,5.33,4.33,7.78
+panzoom,Lemma Charts,this checkout,webgpu,,,1000000,,,,,,,12000,ok,5,5,frameMs.median,16.665,16.665,16.665
+panzoom,Lemma Charts,this checkout,webgpu,,,1000000,,,,,,,12000,ok,5,5,frameMs.p95,16.67,16.67,16.67
+panzoom,Lemma Charts,this checkout,webgpu,,,1000000,,,,,,,12000,ok,5,5,frameMs.p99,16.67,16.67,16.67
+panzoom,Lemma Charts,this checkout,webgpu,,,1000000,,,,,,,12000,ok,5,5,frameMs.max,16.67,16.67,16.67
+panzoom,Lemma Charts,this checkout,webgpu,,,1000000,,,,,,,12000,ok,5,5,latencyMs.median,16.65,16.645,16.66
+panzoom,Lemma Charts,this checkout,webgpu,,,1000000,,,,,,,12000,ok,5,5,latencyMs.p95,17.491,17.42,17.576
+panzoom,Lemma Charts,this checkout,webgpu,,,1000000,,,,,,,12000,ok,5,5,callMs.median,0.015,0.015,0.02
+panzoom,Lemma Charts,this checkout,webgpu,,,1000000,,,,,,,12000,ok,5,5,parts.0.fps,60,60,60
+panzoom,Lemma Charts,this checkout,webgpu,,,1000000,,,,,,,12000,ok,5,5,parts.1.fps,60,60,60
+panzoom,Lemma Charts,this checkout,webgpu,,,1000000,,,,,,,12000,ok,5,5,parts.2.fps,60,60,60
+panzoom,Lemma Charts,this checkout,webgpu,,,1000000,,,,,,,12000,ok,5,5,parts.3.fps,60,60,60
+panzoom,Lemma Charts,this checkout,webgpu,,,1000000,,,,,,,12000,ok,5,5,parts.0.busyMs.median,1.6,1.312,1.628
+panzoom,Lemma Charts,this checkout,webgpu,,,1000000,,,,,,,12000,ok,5,5,parts.1.busyMs.median,1.585,1.51,1.705
+panzoom,Lemma Charts,this checkout,webgpu,,,1000000,,,,,,,12000,ok,5,5,parts.2.busyMs.median,1.637,1.457,1.698
+panzoom,Lemma Charts,this checkout,webgpu,,,1000000,,,,,,,12000,ok,5,5,parts.3.busyMs.median,1.613,1.507,1.705
+panzoom,Lemma Charts,this checkout,webgpu,,,1000000,,,,,,,12000,ok,5,5,parts.0.busyMs.p95,1.901,1.53,2.252
+panzoom,Lemma Charts,this checkout,webgpu,,,1000000,,,,,,,12000,ok,5,5,parts.1.busyMs.p95,2.771,1.91,2.93
+panzoom,Lemma Charts,this checkout,webgpu,,,1000000,,,,,,,12000,ok,5,5,parts.2.busyMs.p95,2.32,1.886,2.951
+panzoom,Lemma Charts,this checkout,webgpu,,,1000000,,,,,,,12000,ok,5,5,parts.3.busyMs.p95,2.246,1.735,3.015
+panzoom,Lemma Charts,this checkout,webgl2,webgl2,,1000000,,,,,,,12000,ok,5,5,fps,60,60,60
+panzoom,Lemma Charts,this checkout,webgl2,webgl2,,1000000,,,,,,,12000,ok,5,5,dropped,0,0,0
+panzoom,Lemma Charts,this checkout,webgl2,webgl2,,1000000,,,,,,,12000,ok,5,5,frames,720,720,720
+panzoom,Lemma Charts,this checkout,webgl2,webgl2,,1000000,,,,,,,12000,ok,5,5,unfinishedFrames,0,0,0
+panzoom,Lemma Charts,this checkout,webgl2,webgl2,,1000000,,,,,,,12000,ok,5,5,busyMs.median,1.66,1.593,1.733
+panzoom,Lemma Charts,this checkout,webgl2,webgl2,,1000000,,,,,,,12000,ok,5,5,busyMs.p95,2.095,1.976,2.536
+panzoom,Lemma Charts,this checkout,webgl2,webgl2,,1000000,,,,,,,12000,ok,5,5,busyMs.p99,3.163,2.357,3.552
+panzoom,Lemma Charts,this checkout,webgl2,webgl2,,1000000,,,,,,,12000,ok,5,5,busyMs.max,3.97,3.565,7.62
+panzoom,Lemma Charts,this checkout,webgl2,webgl2,,1000000,,,,,,,12000,ok,5,5,frameMs.median,16.665,16.665,16.665
+panzoom,Lemma Charts,this checkout,webgl2,webgl2,,1000000,,,,,,,12000,ok,5,5,frameMs.p95,16.67,16.67,16.67
+panzoom,Lemma Charts,this checkout,webgl2,webgl2,,1000000,,,,,,,12000,ok,5,5,frameMs.p99,16.67,16.67,16.67
+panzoom,Lemma Charts,this checkout,webgl2,webgl2,,1000000,,,,,,,12000,ok,5,5,frameMs.max,16.67,16.67,16.67
+panzoom,Lemma Charts,this checkout,webgl2,webgl2,,1000000,,,,,,,12000,ok,5,5,latencyMs.median,16.65,16.638,16.66
+panzoom,Lemma Charts,this checkout,webgl2,webgl2,,1000000,,,,,,,12000,ok,5,5,latencyMs.p95,17.476,17.4,17.521
+panzoom,Lemma Charts,this checkout,webgl2,webgl2,,1000000,,,,,,,12000,ok,5,5,callMs.median,0.015,0.015,0.015
+panzoom,Lemma Charts,this checkout,webgl2,webgl2,,1000000,,,,,,,12000,ok,5,5,parts.0.fps,60,60,60
+panzoom,Lemma Charts,this checkout,webgl2,webgl2,,1000000,,,,,,,12000,ok,5,5,parts.1.fps,60,60,60
+panzoom,Lemma Charts,this checkout,webgl2,webgl2,,1000000,,,,,,,12000,ok,5,5,parts.2.fps,60,60,60
+panzoom,Lemma Charts,this checkout,webgl2,webgl2,,1000000,,,,,,,12000,ok,5,5,parts.3.fps,60,60,60
+panzoom,Lemma Charts,this checkout,webgl2,webgl2,,1000000,,,,,,,12000,ok,5,5,parts.0.busyMs.median,1.653,1.485,1.675
+panzoom,Lemma Charts,this checkout,webgl2,webgl2,,1000000,,,,,,,12000,ok,5,5,parts.1.busyMs.median,1.755,1.652,1.805
+panzoom,Lemma Charts,this checkout,webgl2,webgl2,,1000000,,,,,,,12000,ok,5,5,parts.2.busyMs.median,1.725,1.555,1.735
+panzoom,Lemma Charts,this checkout,webgl2,webgl2,,1000000,,,,,,,12000,ok,5,5,parts.3.busyMs.median,1.635,1.55,1.755
+panzoom,Lemma Charts,this checkout,webgl2,webgl2,,1000000,,,,,,,12000,ok,5,5,parts.0.busyMs.p95,2.027,1.938,2.858
+panzoom,Lemma Charts,this checkout,webgl2,webgl2,,1000000,,,,,,,12000,ok,5,5,parts.1.busyMs.p95,2.106,1.947,3.37
+panzoom,Lemma Charts,this checkout,webgl2,webgl2,,1000000,,,,,,,12000,ok,5,5,parts.2.busyMs.p95,1.936,1.925,2.601
+panzoom,Lemma Charts,this checkout,webgl2,webgl2,,1000000,,,,,,,12000,ok,5,5,parts.3.busyMs.p95,2.087,1.825,2.891
+panzoom,Lightweight Charts,5.4.0,canvas2d,,,1000000,,,,,,,12000,ok,5,5,fps,60,60,60
+panzoom,Lightweight Charts,5.4.0,canvas2d,,,1000000,,,,,,,12000,ok,5,5,dropped,0,0,0
+panzoom,Lightweight Charts,5.4.0,canvas2d,,,1000000,,,,,,,12000,ok,5,5,frames,719,719,719
+panzoom,Lightweight Charts,5.4.0,canvas2d,,,1000000,,,,,,,12000,ok,5,5,unfinishedFrames,0,0,0
+panzoom,Lightweight Charts,5.4.0,canvas2d,,,1000000,,,,,,,12000,ok,5,5,busyMs.median,2.44,2.385,2.49
+panzoom,Lightweight Charts,5.4.0,canvas2d,,,1000000,,,,,,,12000,ok,5,5,busyMs.p95,6,5.89,6.205
+panzoom,Lightweight Charts,5.4.0,canvas2d,,,1000000,,,,,,,12000,ok,5,5,busyMs.p99,6.481,6.223,6.675
+panzoom,Lightweight Charts,5.4.0,canvas2d,,,1000000,,,,,,,12000,ok,5,5,busyMs.max,13.17,7.78,16.025
+panzoom,Lightweight Charts,5.4.0,canvas2d,,,1000000,,,,,,,12000,ok,5,5,frameMs.median,16.665,16.665,16.665
+panzoom,Lightweight Charts,5.4.0,canvas2d,,,1000000,,,,,,,12000,ok,5,5,frameMs.p95,16.67,16.67,16.67
+panzoom,Lightweight Charts,5.4.0,canvas2d,,,1000000,,,,,,,12000,ok,5,5,frameMs.p99,16.67,16.67,16.67
+panzoom,Lightweight Charts,5.4.0,canvas2d,,,1000000,,,,,,,12000,ok,5,5,frameMs.max,16.67,16.67,16.67
+panzoom,Lightweight Charts,5.4.0,canvas2d,,,1000000,,,,,,,12000,ok,5,5,latencyMs.median,16.665,16.66,16.665
+panzoom,Lightweight Charts,5.4.0,canvas2d,,,1000000,,,,,,,12000,ok,5,5,latencyMs.p95,17.505,17.281,17.551
+panzoom,Lightweight Charts,5.4.0,canvas2d,,,1000000,,,,,,,12000,ok,5,5,callMs.median,0.005,0.005,0.005
+panzoom,Lightweight Charts,5.4.0,canvas2d,,,1000000,,,,,,,12000,ok,5,5,parts.0.fps,60,60,60
+panzoom,Lightweight Charts,5.4.0,canvas2d,,,1000000,,,,,,,12000,ok,5,5,parts.1.fps,60,60,60
+panzoom,Lightweight Charts,5.4.0,canvas2d,,,1000000,,,,,,,12000,ok,5,5,parts.2.fps,60,60,60
+panzoom,Lightweight Charts,5.4.0,canvas2d,,,1000000,,,,,,,12000,ok,5,5,parts.3.fps,60,60,60
+panzoom,Lightweight Charts,5.4.0,canvas2d,,,1000000,,,,,,,12000,ok,5,5,parts.0.busyMs.median,1.928,1.687,2.06
+panzoom,Lightweight Charts,5.4.0,canvas2d,,,1000000,,,,,,,12000,ok,5,5,parts.1.busyMs.median,2.46,2.33,2.547
+panzoom,Lightweight Charts,5.4.0,canvas2d,,,1000000,,,,,,,12000,ok,5,5,parts.2.busyMs.median,3.21,3.15,3.255
+panzoom,Lightweight Charts,5.4.0,canvas2d,,,1000000,,,,,,,12000,ok,5,5,parts.3.busyMs.median,2.445,2.385,2.455
+panzoom,Lightweight Charts,5.4.0,canvas2d,,,1000000,,,,,,,12000,ok,5,5,parts.0.busyMs.p95,2.281,1.94,2.475
+panzoom,Lightweight Charts,5.4.0,canvas2d,,,1000000,,,,,,,12000,ok,5,5,parts.1.busyMs.p95,6.18,5.98,6.455
+panzoom,Lightweight Charts,5.4.0,canvas2d,,,1000000,,,,,,,12000,ok,5,5,parts.2.busyMs.p95,3.645,3.637,4.345
+panzoom,Lightweight Charts,5.4.0,canvas2d,,,1000000,,,,,,,12000,ok,5,5,parts.3.busyMs.p95,6.081,5.971,6.295
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense,,1000000,,,,,,,12000,ok,5,5,fps,55.33,54.91,55.33
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense,,1000000,,,,,,,12000,ok,5,5,dropped,56,56,61
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense,,1000000,,,,,,,12000,ok,5,5,frames,663,658,663
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense,,1000000,,,,,,,12000,ok,5,5,unfinishedFrames,0,0,0
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense,,1000000,,,,,,,12000,ok,5,5,busyMs.median,2.8,2.295,2.857
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense,,1000000,,,,,,,12000,ok,5,5,busyMs.p95,8.635,8.081,9.238
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense,,1000000,,,,,,,12000,ok,5,5,busyMs.p99,50.506,48.332,51.028
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense,,1000000,,,,,,,12000,ok,5,5,busyMs.max,354.02,352.765,399.165
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense,,1000000,,,,,,,12000,ok,5,5,frameMs.median,16.665,16.665,16.665
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense,,1000000,,,,,,,12000,ok,5,5,frameMs.p95,16.67,16.67,16.67
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense,,1000000,,,,,,,12000,ok,5,5,frameMs.p99,39.668,39.663,40.496
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense,,1000000,,,,,,,12000,ok,5,5,frameMs.max,349.99,349.99,383.315
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense,,1000000,,,,,,,12000,ok,5,5,latencyMs.median,16.66,16.655,16.672
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense,,1000000,,,,,,,12000,ok,5,5,latencyMs.p95,17.615,17.534,17.756
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense,,1000000,,,,,,,12000,ok,5,5,callMs.median,0.005,0.005,0.005
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense,,1000000,,,,,,,12000,ok,5,5,parts.0.fps,60,60,60
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense,,1000000,,,,,,,12000,ok,5,5,parts.1.fps,49.95,48.94,50.28
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense,,1000000,,,,,,,12000,ok,5,5,parts.2.fps,60,60,60
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense,,1000000,,,,,,,12000,ok,5,5,parts.3.fps,51,49.95,51.34
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense,,1000000,,,,,,,12000,ok,5,5,parts.0.busyMs.median,1.918,1.883,1.983
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense,,1000000,,,,,,,12000,ok,5,5,parts.1.busyMs.median,6.173,5.38,6.23
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense,,1000000,,,,,,,12000,ok,5,5,parts.2.busyMs.median,2.64,1.98,2.69
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense,,1000000,,,,,,,12000,ok,5,5,parts.3.busyMs.median,5.815,5.285,5.865
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense,,1000000,,,,,,,12000,ok,5,5,parts.0.busyMs.p95,2.19,2.172,2.34
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense,,1000000,,,,,,,12000,ok,5,5,parts.1.busyMs.p95,13.755,13.347,16.951
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense,,1000000,,,,,,,12000,ok,5,5,parts.2.busyMs.p95,2.945,2.37,3
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense,,1000000,,,,,,,12000,ok,5,5,parts.3.busyMs.p95,14.648,10.973,17.547
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense-precomputed,,1000000,,,,,,,12000,ok,5,5,fps,56.58,56.5,56.83
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense-precomputed,,1000000,,,,,,,12000,ok,5,5,dropped,41,38,42
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense-precomputed,,1000000,,,,,,,12000,ok,5,5,frames,678,677,681
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense-precomputed,,1000000,,,,,,,12000,ok,5,5,unfinishedFrames,0,0,0
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense-precomputed,,1000000,,,,,,,12000,ok,5,5,busyMs.median,2.9,2.82,3.02
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense-precomputed,,1000000,,,,,,,12000,ok,5,5,busyMs.p95,8.696,8.424,9.048
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense-precomputed,,1000000,,,,,,,12000,ok,5,5,busyMs.p99,38.853,37.647,41.132
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense-precomputed,,1000000,,,,,,,12000,ok,5,5,busyMs.max,261.285,259.375,269.345
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense-precomputed,,1000000,,,,,,,12000,ok,5,5,frameMs.median,16.665,16.665,16.665
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense-precomputed,,1000000,,,,,,,12000,ok,5,5,frameMs.p95,16.67,16.67,16.67
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense-precomputed,,1000000,,,,,,,12000,ok,5,5,frameMs.p99,37.167,36.664,37.333
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense-precomputed,,1000000,,,,,,,12000,ok,5,5,frameMs.max,249.99,249.985,266.66
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense-precomputed,,1000000,,,,,,,12000,ok,5,5,latencyMs.median,16.663,16.655,16.675
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense-precomputed,,1000000,,,,,,,12000,ok,5,5,latencyMs.p95,17.631,17.537,17.702
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense-precomputed,,1000000,,,,,,,12000,ok,5,5,callMs.median,0.005,0.005,0.005
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense-precomputed,,1000000,,,,,,,12000,ok,5,5,parts.0.fps,60,60,60
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense-precomputed,,1000000,,,,,,,12000,ok,5,5,parts.1.fps,55.64,55.31,55.98
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense-precomputed,,1000000,,,,,,,12000,ok,5,5,parts.2.fps,60,60,60
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense-precomputed,,1000000,,,,,,,12000,ok,5,5,parts.3.fps,51,50.34,51.34
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense-precomputed,,1000000,,,,,,,12000,ok,5,5,parts.0.busyMs.median,1.963,1.72,2.01
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense-precomputed,,1000000,,,,,,,12000,ok,5,5,parts.1.busyMs.median,6.13,6.053,6.225
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense-precomputed,,1000000,,,,,,,12000,ok,5,5,parts.2.busyMs.median,2.647,2.453,2.695
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense-precomputed,,1000000,,,,,,,12000,ok,5,5,parts.3.busyMs.median,5.88,5.74,5.892
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense-precomputed,,1000000,,,,,,,12000,ok,5,5,parts.0.busyMs.p95,2.256,2.195,2.395
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense-precomputed,,1000000,,,,,,,12000,ok,5,5,parts.1.busyMs.p95,11.469,10.945,14.226
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense-precomputed,,1000000,,,,,,,12000,ok,5,5,parts.2.busyMs.p95,2.992,2.921,3.156
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense-precomputed,,1000000,,,,,,,12000,ok,5,5,parts.3.busyMs.p95,13.816,12.031,18.863
+panzoom,Apache ECharts,6.1.0,canvas2d,,,1000000,,,,,,,12000,ok,5,5,fps,60,60,60
+panzoom,Apache ECharts,6.1.0,canvas2d,,,1000000,,,,,,,12000,ok,5,5,dropped,0,0,0
+panzoom,Apache ECharts,6.1.0,canvas2d,,,1000000,,,,,,,12000,ok,5,5,frames,720,719,720
+panzoom,Apache ECharts,6.1.0,canvas2d,,,1000000,,,,,,,12000,ok,5,5,unfinishedFrames,365,365,365
+panzoom,Apache ECharts,6.1.0,canvas2d,,,1000000,,,,,,,12000,ok,5,5,busyMs.median,6.62,6.6,6.718
+panzoom,Apache ECharts,6.1.0,canvas2d,,,1000000,,,,,,,12000,ok,5,5,busyMs.p95,9.281,9.1,9.545
+panzoom,Apache ECharts,6.1.0,canvas2d,,,1000000,,,,,,,12000,ok,5,5,busyMs.p99,13.966,12.994,14.792
+panzoom,Apache ECharts,6.1.0,canvas2d,,,1000000,,,,,,,12000,ok,5,5,busyMs.max,16.42,16.09,17.76
+panzoom,Apache ECharts,6.1.0,canvas2d,,,1000000,,,,,,,12000,ok,5,5,frameMs.median,16.665,16.665,16.665
+panzoom,Apache ECharts,6.1.0,canvas2d,,,1000000,,,,,,,12000,ok,5,5,frameMs.p95,16.67,16.67,16.67
+panzoom,Apache ECharts,6.1.0,canvas2d,,,1000000,,,,,,,12000,ok,5,5,frameMs.p99,16.67,16.67,16.67
+panzoom,Apache ECharts,6.1.0,canvas2d,,,1000000,,,,,,,12000,ok,5,5,frameMs.max,16.67,16.67,16.67
+panzoom,Apache ECharts,6.1.0,canvas2d,,,1000000,,,,,,,12000,ok,5,5,latencyMs.median,16.665,16.645,16.67
+panzoom,Apache ECharts,6.1.0,canvas2d,,,1000000,,,,,,,12000,ok,5,5,latencyMs.p95,17.6,17.451,17.701
+panzoom,Apache ECharts,6.1.0,canvas2d,,,1000000,,,,,,,12000,ok,5,5,callMs.median,4.285,4.235,4.303
+panzoom,Apache ECharts,6.1.0,canvas2d,,,1000000,,,,,,,12000,ok,5,5,parts.0.fps,60,60,60
+panzoom,Apache ECharts,6.1.0,canvas2d,,,1000000,,,,,,,12000,ok,5,5,parts.1.fps,60,60,60
+panzoom,Apache ECharts,6.1.0,canvas2d,,,1000000,,,,,,,12000,ok,5,5,parts.2.fps,60,60,60
+panzoom,Apache ECharts,6.1.0,canvas2d,,,1000000,,,,,,,12000,ok,5,5,parts.3.fps,60,60,60
+panzoom,Apache ECharts,6.1.0,canvas2d,,,1000000,,,,,,,12000,ok,5,5,parts.0.busyMs.median,6.258,6.175,6.28
+panzoom,Apache ECharts,6.1.0,canvas2d,,,1000000,,,,,,,12000,ok,5,5,parts.1.busyMs.median,6.65,6.59,6.875
+panzoom,Apache ECharts,6.1.0,canvas2d,,,1000000,,,,,,,12000,ok,5,5,parts.2.busyMs.median,8.357,8.25,8.47
+panzoom,Apache ECharts,6.1.0,canvas2d,,,1000000,,,,,,,12000,ok,5,5,parts.3.busyMs.median,6.305,6.215,6.38
+panzoom,Apache ECharts,6.1.0,canvas2d,,,1000000,,,,,,,12000,ok,5,5,parts.0.busyMs.p95,6.816,6.726,6.891
+panzoom,Apache ECharts,6.1.0,canvas2d,,,1000000,,,,,,,12000,ok,5,5,parts.1.busyMs.p95,13.742,12.527,14.713
+panzoom,Apache ECharts,6.1.0,canvas2d,,,1000000,,,,,,,12000,ok,5,5,parts.2.busyMs.p95,9.246,8.917,9.507
+panzoom,Apache ECharts,6.1.0,canvas2d,,,1000000,,,,,,,12000,ok,5,5,parts.3.busyMs.p95,7.736,7.625,8.02
+panzoom,Lemma Charts,this checkout,webgpu,,2,1000000,,,,,,,12000,ok,5,5,fps,60,60,60
+panzoom,Lemma Charts,this checkout,webgpu,,2,1000000,,,,,,,12000,ok,5,5,dropped,0,0,0
+panzoom,Lemma Charts,this checkout,webgpu,,2,1000000,,,,,,,12000,ok,5,5,frames,720,719,720
+panzoom,Lemma Charts,this checkout,webgpu,,2,1000000,,,,,,,12000,ok,5,5,unfinishedFrames,0,0,0
+panzoom,Lemma Charts,this checkout,webgpu,,2,1000000,,,,,,,12000,ok,5,5,busyMs.median,1.635,1.365,1.67
+panzoom,Lemma Charts,this checkout,webgpu,,2,1000000,,,,,,,12000,ok,5,5,busyMs.p95,2.02,1.97,2.796
+panzoom,Lemma Charts,this checkout,webgpu,,2,1000000,,,,,,,12000,ok,5,5,busyMs.p99,3.397,2.798,3.784
+panzoom,Lemma Charts,this checkout,webgpu,,2,1000000,,,,,,,12000,ok,5,5,busyMs.max,4.535,3.36,6.03
+panzoom,Lemma Charts,this checkout,webgpu,,2,1000000,,,,,,,12000,ok,5,5,frameMs.median,16.665,16.665,16.665
+panzoom,Lemma Charts,this checkout,webgpu,,2,1000000,,,,,,,12000,ok,5,5,frameMs.p95,16.67,16.67,16.67
+panzoom,Lemma Charts,this checkout,webgpu,,2,1000000,,,,,,,12000,ok,5,5,frameMs.p99,16.67,16.67,16.67
+panzoom,Lemma Charts,this checkout,webgpu,,2,1000000,,,,,,,12000,ok,5,5,frameMs.max,16.67,16.67,16.67
+panzoom,Lemma Charts,this checkout,webgpu,,2,1000000,,,,,,,12000,ok,5,5,latencyMs.median,16.655,16.645,16.67
+panzoom,Lemma Charts,this checkout,webgpu,,2,1000000,,,,,,,12000,ok,5,5,latencyMs.p95,17.452,17.39,17.565
+panzoom,Lemma Charts,this checkout,webgpu,,2,1000000,,,,,,,12000,ok,5,5,callMs.median,0.015,0.015,0.015
+panzoom,Lemma Charts,this checkout,webgpu,,2,1000000,,,,,,,12000,ok,5,5,parts.0.fps,60,60,60
+panzoom,Lemma Charts,this checkout,webgpu,,2,1000000,,,,,,,12000,ok,5,5,parts.1.fps,60,60,60
+panzoom,Lemma Charts,this checkout,webgpu,,2,1000000,,,,,,,12000,ok,5,5,parts.2.fps,60,60,60
+panzoom,Lemma Charts,this checkout,webgpu,,2,1000000,,,,,,,12000,ok,5,5,parts.3.fps,60,60,60
+panzoom,Lemma Charts,this checkout,webgpu,,2,1000000,,,,,,,12000,ok,5,5,parts.0.busyMs.median,1.648,1.12,1.675
+panzoom,Lemma Charts,this checkout,webgpu,,2,1000000,,,,,,,12000,ok,5,5,parts.1.busyMs.median,1.685,1.422,1.725
+panzoom,Lemma Charts,this checkout,webgpu,,2,1000000,,,,,,,12000,ok,5,5,parts.2.busyMs.median,1.63,1.417,1.68
+panzoom,Lemma Charts,this checkout,webgpu,,2,1000000,,,,,,,12000,ok,5,5,parts.3.busyMs.median,1.615,1.385,1.67
+panzoom,Lemma Charts,this checkout,webgpu,,2,1000000,,,,,,,12000,ok,5,5,parts.0.busyMs.p95,1.982,1.721,3.172
+panzoom,Lemma Charts,this checkout,webgpu,,2,1000000,,,,,,,12000,ok,5,5,parts.1.busyMs.p95,2.392,1.896,3.365
+panzoom,Lemma Charts,this checkout,webgpu,,2,1000000,,,,,,,12000,ok,5,5,parts.2.busyMs.p95,1.995,1.85,2.73
+panzoom,Lemma Charts,this checkout,webgpu,,2,1000000,,,,,,,12000,ok,5,5,parts.3.busyMs.p95,1.845,1.756,2.312
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense,2,1000000,,,,,,,12000,ok,5,5,fps,55.08,52.24,55.41
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense,2,1000000,,,,,,,12000,ok,5,5,dropped,59,55,93
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense,2,1000000,,,,,,,12000,ok,5,5,frames,660,626,664
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense,2,1000000,,,,,,,12000,ok,5,5,unfinishedFrames,0,0,0
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense,2,1000000,,,,,,,12000,ok,5,5,busyMs.median,3.33,3.3,3.39
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense,2,1000000,,,,,,,12000,ok,5,5,busyMs.p95,9.055,8.736,10.727
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense,2,1000000,,,,,,,12000,ok,5,5,busyMs.p99,51.055,50.166,104.061
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense,2,1000000,,,,,,,12000,ok,5,5,busyMs.max,360.53,321.235,387.895
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense,2,1000000,,,,,,,12000,ok,5,5,frameMs.median,16.665,16.665,16.665
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense,2,1000000,,,,,,,12000,ok,5,5,frameMs.p95,16.67,16.67,16.67
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense,2,1000000,,,,,,,12000,ok,5,5,frameMs.p99,40.501,40.001,95.825
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense,2,1000000,,,,,,,12000,ok,5,5,frameMs.max,349.985,316.655,383.315
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense,2,1000000,,,,,,,12000,ok,5,5,latencyMs.median,16.66,16.657,16.67
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense,2,1000000,,,,,,,12000,ok,5,5,latencyMs.p95,17.615,17.56,17.812
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense,2,1000000,,,,,,,12000,ok,5,5,callMs.median,0.005,0.005,0.005
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense,2,1000000,,,,,,,12000,ok,5,5,parts.0.fps,60,60,60
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense,2,1000000,,,,,,,12000,ok,5,5,parts.1.fps,49.95,49,50.62
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense,2,1000000,,,,,,,12000,ok,5,5,parts.2.fps,60,60,60
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense,2,1000000,,,,,,,12000,ok,5,5,parts.3.fps,50.67,38.67,51
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense,2,1000000,,,,,,,12000,ok,5,5,parts.0.busyMs.median,1.902,1.83,1.98
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense,2,1000000,,,,,,,12000,ok,5,5,parts.1.busyMs.median,6.59,6.54,6.64
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense,2,1000000,,,,,,,12000,ok,5,5,parts.2.busyMs.median,3.152,3.137,3.215
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense,2,1000000,,,,,,,12000,ok,5,5,parts.3.busyMs.median,6.155,6.05,6.55
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense,2,1000000,,,,,,,12000,ok,5,5,parts.0.busyMs.p95,2.2,2.091,2.241
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense,2,1000000,,,,,,,12000,ok,5,5,parts.1.busyMs.p95,15.896,12.925,16.165
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense,2,1000000,,,,,,,12000,ok,5,5,parts.2.busyMs.p95,3.506,3.46,3.882
+panzoom,Lightweight Charts,5.4.0,canvas2d,dense,2,1000000,,,,,,,12000,ok,5,5,parts.3.busyMs.p95,14.752,13.801,88.135
+panzoom,Apache ECharts,6.1.0,canvas2d,,2,1000000,,,,,,,12000,ok,5,5,fps,60,60,60
+panzoom,Apache ECharts,6.1.0,canvas2d,,2,1000000,,,,,,,12000,ok,5,5,dropped,0,0,0
+panzoom,Apache ECharts,6.1.0,canvas2d,,2,1000000,,,,,,,12000,ok,5,5,frames,720,719,720
+panzoom,Apache ECharts,6.1.0,canvas2d,,2,1000000,,,,,,,12000,ok,5,5,unfinishedFrames,365,365,365
+panzoom,Apache ECharts,6.1.0,canvas2d,,2,1000000,,,,,,,12000,ok,5,5,busyMs.median,6.678,6.098,6.718
+panzoom,Apache ECharts,6.1.0,canvas2d,,2,1000000,,,,,,,12000,ok,5,5,busyMs.p95,9.266,8.927,9.536
+panzoom,Apache ECharts,6.1.0,canvas2d,,2,1000000,,,,,,,12000,ok,5,5,busyMs.p99,13.732,13.354,14.255
+panzoom,Apache ECharts,6.1.0,canvas2d,,2,1000000,,,,,,,12000,ok,5,5,busyMs.max,16.125,15.485,16.9
+panzoom,Apache ECharts,6.1.0,canvas2d,,2,1000000,,,,,,,12000,ok,5,5,frameMs.median,16.665,16.665,16.665
+panzoom,Apache ECharts,6.1.0,canvas2d,,2,1000000,,,,,,,12000,ok,5,5,frameMs.p95,16.67,16.67,16.67
+panzoom,Apache ECharts,6.1.0,canvas2d,,2,1000000,,,,,,,12000,ok,5,5,frameMs.p99,16.67,16.67,16.67
+panzoom,Apache ECharts,6.1.0,canvas2d,,2,1000000,,,,,,,12000,ok,5,5,frameMs.max,16.67,16.67,16.67
+panzoom,Apache ECharts,6.1.0,canvas2d,,2,1000000,,,,,,,12000,ok,5,5,latencyMs.median,16.66,16.655,16.66
+panzoom,Apache ECharts,6.1.0,canvas2d,,2,1000000,,,,,,,12000,ok,5,5,latencyMs.p95,17.611,17.061,17.696
+panzoom,Apache ECharts,6.1.0,canvas2d,,2,1000000,,,,,,,12000,ok,5,5,callMs.median,4.27,4.225,4.36
+panzoom,Apache ECharts,6.1.0,canvas2d,,2,1000000,,,,,,,12000,ok,5,5,parts.0.fps,60,60,60
+panzoom,Apache ECharts,6.1.0,canvas2d,,2,1000000,,,,,,,12000,ok,5,5,parts.1.fps,60,60,60
+panzoom,Apache ECharts,6.1.0,canvas2d,,2,1000000,,,,,,,12000,ok,5,5,parts.2.fps,60,60,60
+panzoom,Apache ECharts,6.1.0,canvas2d,,2,1000000,,,,,,,12000,ok,5,5,parts.3.fps,60,60,60
+panzoom,Apache ECharts,6.1.0,canvas2d,,2,1000000,,,,,,,12000,ok,5,5,parts.0.busyMs.median,6.175,5.638,6.425
+panzoom,Apache ECharts,6.1.0,canvas2d,,2,1000000,,,,,,,12000,ok,5,5,parts.1.busyMs.median,6.86,6.28,6.93
+panzoom,Apache ECharts,6.1.0,canvas2d,,2,1000000,,,,,,,12000,ok,5,5,parts.2.busyMs.median,8.342,7.98,8.433
+panzoom,Apache ECharts,6.1.0,canvas2d,,2,1000000,,,,,,,12000,ok,5,5,parts.3.busyMs.median,6.342,5.758,6.42
+panzoom,Apache ECharts,6.1.0,canvas2d,,2,1000000,,,,,,,12000,ok,5,5,parts.0.busyMs.p95,6.73,6.308,6.946
+panzoom,Apache ECharts,6.1.0,canvas2d,,2,1000000,,,,,,,12000,ok,5,5,parts.1.busyMs.p95,13.111,13.013,13.547
+panzoom,Apache ECharts,6.1.0,canvas2d,,2,1000000,,,,,,,12000,ok,5,5,parts.2.busyMs.p95,9.219,8.82,9.441
+panzoom,Apache ECharts,6.1.0,canvas2d,,2,1000000,,,,,,,12000,ok,5,5,parts.3.busyMs.p95,7.72,7.27,7.97
+stream,Lemma Charts,this checkout,webgpu,,,100000,,,100,,,,10000,ok,5,5,achievedPerSecond,100.09,100.05,100.1
+stream,Lemma Charts,this checkout,webgpu,,,100000,,,100,,,,10000,ok,5,5,applied,1000,1000,1000
+stream,Lemma Charts,this checkout,webgpu,,,100000,,,100,,,,10000,ok,5,5,missed,0,0,0
+stream,Lemma Charts,this checkout,webgpu,,,100000,,,100,,,,10000,ok,5,5,lateOver50ms,0,0,0
+stream,Lemma Charts,this checkout,webgpu,,,100000,,,100,,,,10000,ok,5,5,callMs.median,0.01,0.01,0.01
+stream,Lemma Charts,this checkout,webgpu,,,100000,,,100,,,,10000,ok,5,5,callMs.p99,0.035,0.03,0.035
+stream,Lemma Charts,this checkout,webgpu,,,100000,,,100,,,,10000,ok,5,5,newestPriceAgeAtFrameMs.median,6.663,6.558,6.995
+stream,Lemma Charts,this checkout,webgpu,,,100000,,,100,,,,10000,ok,5,5,newestPriceAgeAtFrameMs.p95,13.321,13.201,13.715
+stream,Lemma Charts,this checkout,webgpu,,,100000,,,100,,,,10000,ok,5,5,fps,60,60,60
+stream,Lemma Charts,this checkout,webgpu,,,100000,,,100,,,,10000,ok,5,5,dropped,0,0,0
+stream,Lemma Charts,this checkout,webgpu,,,100000,,,100,,,,10000,ok,5,5,frameMs.p95,16.67,16.67,16.67
+stream,Lemma Charts,this checkout,webgpu,,,100000,,,100,,,,10000,ok,5,5,longTasks,0,0,0
+stream,Lightweight Charts,5.4.0,canvas2d,,,100000,,,100,,,,10000,ok,5,5,achievedPerSecond,100.01,99.78,100.08
+stream,Lightweight Charts,5.4.0,canvas2d,,,100000,,,100,,,,10000,ok,5,5,applied,1000,998,1000
+stream,Lightweight Charts,5.4.0,canvas2d,,,100000,,,100,,,,10000,ok,5,5,missed,0,0,2
+stream,Lightweight Charts,5.4.0,canvas2d,,,100000,,,100,,,,10000,ok,5,5,lateOver50ms,17,11,23
+stream,Lightweight Charts,5.4.0,canvas2d,,,100000,,,100,,,,10000,ok,5,5,callMs.median,0.745,0.72,0.755
+stream,Lightweight Charts,5.4.0,canvas2d,,,100000,,,100,,,,10000,ok,5,5,callMs.p99,0.992,0.9,1.045
+stream,Lightweight Charts,5.4.0,canvas2d,,,100000,,,100,,,,10000,ok,5,5,newestPriceAgeAtFrameMs.median,25.51,24.207,25.675
+stream,Lightweight Charts,5.4.0,canvas2d,,,100000,,,100,,,,10000,ok,5,5,newestPriceAgeAtFrameMs.p95,35.987,34.532,37.387
+stream,Lightweight Charts,5.4.0,canvas2d,,,100000,,,100,,,,10000,ok,5,5,fps,48.3,46.7,50.92
+stream,Lightweight Charts,5.4.0,canvas2d,,,100000,,,100,,,,10000,ok,5,5,dropped,117,91,133
+stream,Lightweight Charts,5.4.0,canvas2d,,,100000,,,100,,,,10000,ok,5,5,frameMs.p95,33.335,33.335,33.335
+stream,Lightweight Charts,5.4.0,canvas2d,,,100000,,,100,,,,10000,ok,5,5,longTasks,9,8,13
+stream,Apache ECharts,6.1.0,canvas2d,,,100000,,,100,,,,10000,ok,5,5,achievedPerSecond,99.43,99.2,100.03
+stream,Apache ECharts,6.1.0,canvas2d,,,100000,,,100,,,,10000,ok,5,5,applied,997,994,1000
+stream,Apache ECharts,6.1.0,canvas2d,,,100000,,,100,,,,10000,ok,5,5,missed,3,0,6
+stream,Apache ECharts,6.1.0,canvas2d,,,100000,,,100,,,,10000,ok,5,5,lateOver50ms,270,261,280
+stream,Apache ECharts,6.1.0,canvas2d,,,100000,,,100,,,,10000,ok,5,5,callMs.median,0,0,0
+stream,Apache ECharts,6.1.0,canvas2d,,,100000,,,100,,,,10000,ok,5,5,callMs.p99,0.01,0.01,0.01
+stream,Apache ECharts,6.1.0,canvas2d,,,100000,,,100,,,,10000,ok,5,5,newestPriceAgeAtFrameMs.median,63.18,9.94,64.845
+stream,Apache ECharts,6.1.0,canvas2d,,,100000,,,100,,,,10000,ok,5,5,newestPriceAgeAtFrameMs.p95,86.002,83.189,104.74
+stream,Apache ECharts,6.1.0,canvas2d,,,100000,,,100,,,,10000,ok,5,5,fps,22.82,21.86,23.12
+stream,Apache ECharts,6.1.0,canvas2d,,,100000,,,100,,,,10000,ok,5,5,dropped,373,370,382
+stream,Apache ECharts,6.1.0,canvas2d,,,100000,,,100,,,,10000,ok,5,5,frameMs.p95,83.33,83.33,99.99
+stream,Apache ECharts,6.1.0,canvas2d,,,100000,,,100,,,,10000,ok,5,5,longTasks,136,134,141
+stream,Lemma Charts,this checkout,webgpu,,,100000,,,1000,,,,10000,ok,5,5,achievedPerSecond,999.66,999.51,1000.04
+stream,Lemma Charts,this checkout,webgpu,,,100000,,,1000,,,,10000,ok,5,5,applied,9998,9997,10000
+stream,Lemma Charts,this checkout,webgpu,,,100000,,,1000,,,,10000,ok,5,5,missed,2,0,3
+stream,Lemma Charts,this checkout,webgpu,,,100000,,,1000,,,,10000,ok,5,5,lateOver50ms,0,0,0
+stream,Lemma Charts,this checkout,webgpu,,,100000,,,1000,,,,10000,ok,5,5,callMs.median,0,0,0
+stream,Lemma Charts,this checkout,webgpu,,,100000,,,1000,,,,10000,ok,5,5,callMs.p99,0.015,0.01,0.015
+stream,Lemma Charts,this checkout,webgpu,,,100000,,,1000,,,,10000,ok,5,5,newestPriceAgeAtFrameMs.median,2.69,2.395,2.72
+stream,Lemma Charts,this checkout,webgpu,,,100000,,,1000,,,,10000,ok,5,5,newestPriceAgeAtFrameMs.p95,4.88,4.775,5.101
+stream,Lemma Charts,this checkout,webgpu,,,100000,,,1000,,,,10000,ok,5,5,fps,60,60,60
+stream,Lemma Charts,this checkout,webgpu,,,100000,,,1000,,,,10000,ok,5,5,dropped,0,0,0
+stream,Lemma Charts,this checkout,webgpu,,,100000,,,1000,,,,10000,ok,5,5,frameMs.p95,16.67,16.67,16.67
+stream,Lemma Charts,this checkout,webgpu,,,100000,,,1000,,,,10000,ok,5,5,longTasks,0,0,0
+stream,Lightweight Charts,5.4.0,canvas2d,,,100000,,,1000,,,,10000,ok,5,5,achievedPerSecond,383.87,370.82,386.98
+stream,Lightweight Charts,5.4.0,canvas2d,,,100000,,,1000,,,,10000,ok,5,5,applied,3843,3716,3870
+stream,Lightweight Charts,5.4.0,canvas2d,,,100000,,,1000,,,,10000,ok,5,5,missed,6157,6130,6284
+stream,Lightweight Charts,5.4.0,canvas2d,,,100000,,,1000,,,,10000,ok,5,5,lateOver50ms,3821,3696,3847
+stream,Lightweight Charts,5.4.0,canvas2d,,,100000,,,1000,,,,10000,ok,5,5,callMs.median,0.68,0.665,0.69
+stream,Lightweight Charts,5.4.0,canvas2d,,,100000,,,1000,,,,10000,ok,5,5,callMs.p99,0.822,0.814,0.845
+stream,Lightweight Charts,5.4.0,canvas2d,,,100000,,,1000,,,,10000,ok,5,5,newestPriceAgeAtFrameMs.median,3124.54,3106.207,3219.6
+stream,Lightweight Charts,5.4.0,canvas2d,,,100000,,,1000,,,,10000,ok,5,5,newestPriceAgeAtFrameMs.p95,5881.006,5846.282,6000.778
+stream,Lightweight Charts,5.4.0,canvas2d,,,100000,,,1000,,,,10000,ok,5,5,fps,31.7,31.05,31.9
+stream,Lightweight Charts,5.4.0,canvas2d,,,100000,,,1000,,,,10000,ok,5,5,dropped,283,281,290
+stream,Lightweight Charts,5.4.0,canvas2d,,,100000,,,1000,,,,10000,ok,5,5,frameMs.p95,49.995,33.336,49.995
+stream,Lightweight Charts,5.4.0,canvas2d,,,100000,,,1000,,,,10000,ok,5,5,longTasks,0,0,0
+stream,Apache ECharts,6.1.0,canvas2d,,,100000,,,1000,,,,10000,ok,5,5,achievedPerSecond,992.71,989.84,994.06
+stream,Apache ECharts,6.1.0,canvas2d,,,100000,,,1000,,,,10000,ok,5,5,applied,9966,9961,9995
+stream,Apache ECharts,6.1.0,canvas2d,,,100000,,,1000,,,,10000,ok,5,5,missed,34,5,39
+stream,Apache ECharts,6.1.0,canvas2d,,,100000,,,1000,,,,10000,ok,5,5,lateOver50ms,2567,2413,2721
+stream,Apache ECharts,6.1.0,canvas2d,,,100000,,,1000,,,,10000,ok,5,5,callMs.median,0,0,0
+stream,Apache ECharts,6.1.0,canvas2d,,,100000,,,1000,,,,10000,ok,5,5,callMs.p99,0.005,0.005,0.005
+stream,Apache ECharts,6.1.0,canvas2d,,,100000,,,1000,,,,10000,ok,5,5,newestPriceAgeAtFrameMs.median,60.945,59.985,61.57
+stream,Apache ECharts,6.1.0,canvas2d,,,100000,,,1000,,,,10000,ok,5,5,newestPriceAgeAtFrameMs.p95,78.38,75.785,82.195
+stream,Apache ECharts,6.1.0,canvas2d,,,100000,,,1000,,,,10000,ok,5,5,fps,23.02,22.15,23.7
+stream,Apache ECharts,6.1.0,canvas2d,,,100000,,,1000,,,,10000,ok,5,5,dropped,371,366,381
+stream,Apache ECharts,6.1.0,canvas2d,,,100000,,,1000,,,,10000,ok,5,5,frameMs.p95,83.33,83.327,83.33
+stream,Apache ECharts,6.1.0,canvas2d,,,100000,,,1000,,,,10000,ok,5,5,longTasks,141,136,143
+indicators,Lemma Charts,this checkout,webgpu,,,100000,,,,sma,,,,ok,5,5,addBusyMs,28.455,27.82,32.865
+indicators,Lemma Charts,this checkout,webgpu,,,100000,,,,sma,,,,ok,5,5,addCallMs,13.475,13.315,14.34
+indicators,Lemma Charts,this checkout,webgpu,,,100000,,,,sma,,,,ok,5,5,addMs,22.91,22.23,23.005
+indicators,Lemma Charts,this checkout,webgpu,,,100000,,,,sma,,,,ok,5,5,updateBusyMs.median,1.752,1.603,2.762
+indicators,Lemma Charts,this checkout,webgpu,,,100000,,,,sma,,,,ok,5,5,updateBusyMs.p95,2.131,1.999,3.805
+indicators,Lemma Charts,this checkout,webgpu,,,100000,,,,sma,,,,ok,5,5,updateCallMs.median,0.035,0.03,0.04
+indicators,Lightweight Charts,5.4.0,canvas2d,,,100000,,,,sma,,,,ok,5,5,addBusyMs,75.82,62.13,79.1
+indicators,Lightweight Charts,5.4.0,canvas2d,,,100000,,,,sma,,,,ok,5,5,addCallMs,26.32,22.065,30.135
+indicators,Lightweight Charts,5.4.0,canvas2d,,,100000,,,,sma,,,,ok,5,5,addMs,64.89,59.395,73.34
+indicators,Lightweight Charts,5.4.0,canvas2d,,,100000,,,,sma,,,,ok,5,5,updateBusyMs.median,41.278,40.643,43.56
+indicators,Lightweight Charts,5.4.0,canvas2d,,,100000,,,,sma,,,,ok,5,5,updateBusyMs.p95,76.529,76.179,77.453
+indicators,Lightweight Charts,5.4.0,canvas2d,,,100000,,,,sma,,,,ok,5,5,updateCallMs.median,2.353,2.33,2.45
+indicators,Apache ECharts,6.1.0,canvas2d,,,100000,,,,sma,,,,ok,5,5,addBusyMs,113.775,107.845,123.33
+indicators,Apache ECharts,6.1.0,canvas2d,,,100000,,,,sma,,,,ok,5,5,addCallMs,106.025,101.46,108.87
+indicators,Apache ECharts,6.1.0,canvas2d,,,100000,,,,sma,,,,ok,5,5,addMs,123.56,105.59,124.58
+indicators,Apache ECharts,6.1.0,canvas2d,,,100000,,,,sma,,,,ok,5,5,updateBusyMs.median,122.897,118.382,140.375
+indicators,Apache ECharts,6.1.0,canvas2d,,,100000,,,,sma,,,,ok,5,5,updateBusyMs.p95,141.355,137.138,182.336
+indicators,Apache ECharts,6.1.0,canvas2d,,,100000,,,,sma,,,,ok,5,5,updateCallMs.median,111.043,108.565,128.728
+indicators,Lemma Charts,this checkout,webgpu,,,100000,,,,ema,,,,ok,5,5,addBusyMs,27.545,26.055,31.605
+indicators,Lemma Charts,this checkout,webgpu,,,100000,,,,ema,,,,ok,5,5,addCallMs,13.585,13.165,14.84
+indicators,Lemma Charts,this checkout,webgpu,,,100000,,,,ema,,,,ok,5,5,addMs,23.665,21.71,24.065
+indicators,Lemma Charts,this checkout,webgpu,,,100000,,,,ema,,,,ok,5,5,updateBusyMs.median,1.777,1.667,2.77
+indicators,Lemma Charts,this checkout,webgpu,,,100000,,,,ema,,,,ok,5,5,updateBusyMs.p95,2.312,2.087,4.907
+indicators,Lemma Charts,this checkout,webgpu,,,100000,,,,ema,,,,ok,5,5,updateCallMs.median,0.033,0.03,0.043
+indicators,Lightweight Charts,5.4.0,canvas2d,,,100000,,,,ema,,,,ok,5,5,addBusyMs,71.34,64.465,80.345
+indicators,Lightweight Charts,5.4.0,canvas2d,,,100000,,,,ema,,,,ok,5,5,addCallMs,25.22,23.475,31.89
+indicators,Lightweight Charts,5.4.0,canvas2d,,,100000,,,,ema,,,,ok,5,5,addMs,63.125,60.355,71.315
+indicators,Lightweight Charts,5.4.0,canvas2d,,,100000,,,,ema,,,,ok,5,5,updateBusyMs.median,40.732,39.698,43.035
+indicators,Lightweight Charts,5.4.0,canvas2d,,,100000,,,,ema,,,,ok,5,5,updateBusyMs.p95,68.732,53.472,76.097
+indicators,Lightweight Charts,5.4.0,canvas2d,,,100000,,,,ema,,,,ok,5,5,updateCallMs.median,2.363,2.317,2.527
+indicators,Apache ECharts,6.1.0,canvas2d,,,100000,,,,ema,,,,ok,5,5,addBusyMs,119.45,117.27,124.35
+indicators,Apache ECharts,6.1.0,canvas2d,,,100000,,,,ema,,,,ok,5,5,addCallMs,104.07,103.045,114.63
+indicators,Apache ECharts,6.1.0,canvas2d,,,100000,,,,ema,,,,ok,5,5,addMs,107.99,106.955,123.05
+indicators,Apache ECharts,6.1.0,canvas2d,,,100000,,,,ema,,,,ok,5,5,updateBusyMs.median,126.242,119.035,134.155
+indicators,Apache ECharts,6.1.0,canvas2d,,,100000,,,,ema,,,,ok,5,5,updateBusyMs.p95,147.836,134.417,153.155
+indicators,Apache ECharts,6.1.0,canvas2d,,,100000,,,,ema,,,,ok,5,5,updateCallMs.median,114.475,108.915,125.618
+indicators,Lemma Charts,this checkout,webgpu,,,100000,,,,rsi,,,,ok,5,5,addBusyMs,40.25,38.47,41.705
+indicators,Lemma Charts,this checkout,webgpu,,,100000,,,,rsi,,,,ok,5,5,addCallMs,14.13,13.73,14.8
+indicators,Lemma Charts,this checkout,webgpu,,,100000,,,,rsi,,,,ok,5,5,addMs,31.32,30.11,39.08
+indicators,Lemma Charts,this checkout,webgpu,,,100000,,,,rsi,,,,ok,5,5,updateBusyMs.median,1.745,1.523,1.892
+indicators,Lemma Charts,this checkout,webgpu,,,100000,,,,rsi,,,,ok,5,5,updateBusyMs.p95,2.266,2.074,2.377
+indicators,Lemma Charts,this checkout,webgpu,,,100000,,,,rsi,,,,ok,5,5,updateCallMs.median,0.038,0.03,0.042
+indicators,Lightweight Charts,5.4.0,canvas2d,,,100000,,,,rsi,,,,ok,5,5,addBusyMs,71.44,66.63,82.385
+indicators,Lightweight Charts,5.4.0,canvas2d,,,100000,,,,rsi,,,,ok,5,5,addCallMs,23.72,22.88,27.57
+indicators,Lightweight Charts,5.4.0,canvas2d,,,100000,,,,rsi,,,,ok,5,5,addMs,65.885,63.305,70.135
+indicators,Lightweight Charts,5.4.0,canvas2d,,,100000,,,,rsi,,,,ok,5,5,updateBusyMs.median,41.59,40.035,42.492
+indicators,Lightweight Charts,5.4.0,canvas2d,,,100000,,,,rsi,,,,ok,5,5,updateBusyMs.p95,66.376,64.172,77.987
+indicators,Lightweight Charts,5.4.0,canvas2d,,,100000,,,,rsi,,,,ok,5,5,updateCallMs.median,2.417,2.385,2.462
+indicators,Apache ECharts,6.1.0,canvas2d,,,100000,,,,rsi,,,,ok,5,5,addBusyMs,123.47,115.205,128.95
+indicators,Apache ECharts,6.1.0,canvas2d,,,100000,,,,rsi,,,,ok,5,5,addCallMs,105.545,102.24,116.96
+indicators,Apache ECharts,6.1.0,canvas2d,,,100000,,,,rsi,,,,ok,5,5,addMs,122.25,108.235,123.37
+indicators,Apache ECharts,6.1.0,canvas2d,,,100000,,,,rsi,,,,ok,5,5,updateBusyMs.median,123.18,117.42,129.722
+indicators,Apache ECharts,6.1.0,canvas2d,,,100000,,,,rsi,,,,ok,5,5,updateBusyMs.p95,140.675,139.025,157.933
+indicators,Apache ECharts,6.1.0,canvas2d,,,100000,,,,rsi,,,,ok,5,5,updateCallMs.median,111.303,107.965,120.19
+drawings,Lemma Charts,this checkout,webgpu,,,100000,,,,,1000,,,ok,5,5,createBusyMs,18.6,16.545,22.055
+drawings,Lemma Charts,this checkout,webgpu,,,100000,,,,,1000,,,ok,5,5,createCallMs,2.315,2.245,2.44
+drawings,Lemma Charts,this checkout,webgpu,,,100000,,,,,1000,,,ok,5,5,createMs,33.3,32.2,35.625
+drawings,Lemma Charts,this checkout,webgpu,,,100000,,,,,1000,,,ok,5,5,redrawBusyMs.median,9.425,8.887,10.01
+drawings,Lemma Charts,this checkout,webgpu,,,100000,,,,,1000,,,ok,5,5,redrawBusyMs.p95,10.376,9.557,10.854
+drawings,Lemma Charts,this checkout,webgpu,,,100000,,,,,1000,,,ok,5,5,pan.fps,60,60,60
+drawings,Lemma Charts,this checkout,webgpu,,,100000,,,,,1000,,,ok,5,5,pan.dropped,0,0,0
+drawings,Lemma Charts,this checkout,webgpu,,,100000,,,,,1000,,,ok,5,5,pan.busyMs.median,8.74,8.585,8.975
+drawings,Lemma Charts,this checkout,webgpu,,,100000,,,,,1000,,,ok,5,5,pan.busyMs.p95,9.326,9.021,9.735
+drawings,Lemma Charts,this checkout,webgpu,,,100000,,,,,1000,,,ok,5,5,pan.latencyMs.median,16.665,16.61,16.7
+drawings,Lemma Charts,this checkout,webgpu,,,100000,,,,,1000,,,ok,5,5,selectBusyMs.median,9.665,8.815,10.035
+drawings,Lemma Charts,this checkout,webgpu,,,100000,,,,,1000,,,ok,5,5,selectBusyMs.max,26.794,14.449,33.079
+drawings,lightweight,,,,,100000,,,,,1000,,,unsupported,0,5,,,,
+drawings,Apache ECharts,6.1.0,canvas2d,,,100000,,,,,1000,,,ok,5,5,createBusyMs,99.455,89.02,108.095
+drawings,Apache ECharts,6.1.0,canvas2d,,,100000,,,,,1000,,,ok,5,5,createCallMs,83.275,76.465,94.425
+drawings,Apache ECharts,6.1.0,canvas2d,,,100000,,,,,1000,,,ok,5,5,createMs,97.365,82.995,100.26
+drawings,Apache ECharts,6.1.0,canvas2d,,,100000,,,,,1000,,,ok,5,5,redrawBusyMs.median,13.495,13.44,14.892
+drawings,Apache ECharts,6.1.0,canvas2d,,,100000,,,,,1000,,,ok,5,5,redrawBusyMs.p95,15.242,15.128,16.33
+drawings,Apache ECharts,6.1.0,canvas2d,,,100000,,,,,1000,,,ok,5,5,pan.fps,60,60,60
+drawings,Apache ECharts,6.1.0,canvas2d,,,100000,,,,,1000,,,ok,5,5,pan.dropped,0,0,0
+drawings,Apache ECharts,6.1.0,canvas2d,,,100000,,,,,1000,,,ok,5,5,pan.busyMs.median,13.39,12.89,14.005
+drawings,Apache ECharts,6.1.0,canvas2d,,,100000,,,,,1000,,,ok,5,5,pan.busyMs.p95,14.805,14.501,15.774
+drawings,Apache ECharts,6.1.0,canvas2d,,,100000,,,,,1000,,,ok,5,5,pan.latencyMs.median,16.655,16.65,16.675
+memory,Lemma Charts,this checkout,webgpu,,,100000,,objects,,,,,,ok,5,5,baseline.heapUsedMb,1.2,1.2,1.2
+memory,Lemma Charts,this checkout,webgpu,,,100000,,objects,,,,,,ok,5,5,steady.heapUsedMb,2.2,2.2,2.2
+memory,Lemma Charts,this checkout,webgpu,,,100000,,objects,,,,,,ok,5,5,afterDestroy.heapUsedMb,2.8,2.8,2.8
+memory,Lemma Charts,this checkout,webgpu,,,100000,,objects,,,,,,ok,5,5,baseline.backingStoreMb,0.2,0.2,0.2
+memory,Lemma Charts,this checkout,webgpu,,,100000,,objects,,,,,,ok,5,5,steady.backingStoreMb,0.2,0.2,0.2
+memory,Lemma Charts,this checkout,webgpu,,,100000,,objects,,,,,,ok,5,5,afterDestroy.backingStoreMb,0.2,0.2,0.2
+memory,Lemma Charts,this checkout,webgpu,,,100000,,objects,,,,,,ok,5,5,steady.wasmMb,17.3,17.3,17.3
+memory,Lemma Charts,this checkout,webgpu,,,100000,,objects,,,,,,ok,5,5,afterDestroy.wasmMb,17.3,17.3,17.3
+memory,Lemma Charts,this checkout,webgpu,,,100000,,objects,,,,,,ok,5,5,baseline.rendererRssMb,267.5,267,267.5
+memory,Lemma Charts,this checkout,webgpu,,,100000,,objects,,,,,,ok,5,5,peakRendererRssMb,329.6,329.5,331.4
+memory,Lemma Charts,this checkout,webgpu,,,100000,,objects,,,,,,ok,5,5,steady.rendererRssMb,329.6,329.5,331.4
+memory,Lemma Charts,this checkout,webgpu,,,100000,,objects,,,,,,ok,5,5,afterDestroy.rendererRssMb,332.2,332,334
+memory,Lemma Charts,this checkout,webgpu,,,100000,,objects,,,,,,ok,5,5,baseline.gpuRssMb,91.9,91.5,92.5
+memory,Lemma Charts,this checkout,webgpu,,,100000,,objects,,,,,,ok,5,5,steady.gpuRssMb,99.6,98.1,99.8
+memory,Lemma Charts,this checkout,webgpu,,,100000,,objects,,,,,,ok,5,5,afterDestroy.gpuRssMb,103.8,101.6,103.9
+memory,Lemma Charts,this checkout,webgpu,,,100000,,objects,,,,,,ok,5,5,growth.heapUsedMb,1,1,1
+memory,Lemma Charts,this checkout,webgpu,,,100000,,objects,,,,,,ok,5,5,growth.rendererRssMb,62.4,62.1,63.9
+memory,Lemma Charts,this checkout,webgpu,,,100000,,objects,,,,,,ok,5,5,growth.peakRendererRssMb,62.4,62.1,63.9
+memory,Lemma Charts,this checkout,webgpu,,,100000,,objects,,,,,,ok,5,5,growth.gpuRssMb,7.6,6.2,7.7
+memory,Lemma Charts,this checkout,webgpu,,,100000,,objects,,,,,,ok,5,5,left.heapUsedMb,1.6,1.6,1.6
+memory,Lemma Charts,this checkout,webgpu,,,100000,,objects,,,,,,ok,5,5,left.rendererRssMb,65,64.7,66.5
+memory,Lemma Charts,this checkout,webgpu,,,100000,,packed,,,,,,ok,5,5,baseline.heapUsedMb,1.2,1.2,1.2
+memory,Lemma Charts,this checkout,webgpu,,,100000,,packed,,,,,,ok,5,5,steady.heapUsedMb,2.2,2.2,2.2
+memory,Lemma Charts,this checkout,webgpu,,,100000,,packed,,,,,,ok,5,5,afterDestroy.heapUsedMb,2.8,2.8,2.8
+memory,Lemma Charts,this checkout,webgpu,,,100000,,packed,,,,,,ok,5,5,baseline.backingStoreMb,0.2,0.2,0.2
+memory,Lemma Charts,this checkout,webgpu,,,100000,,packed,,,,,,ok,5,5,steady.backingStoreMb,0.2,0.2,0.2
+memory,Lemma Charts,this checkout,webgpu,,,100000,,packed,,,,,,ok,5,5,afterDestroy.backingStoreMb,0.2,0.2,0.2
+memory,Lemma Charts,this checkout,webgpu,,,100000,,packed,,,,,,ok,5,5,steady.wasmMb,17.3,17.3,17.3
+memory,Lemma Charts,this checkout,webgpu,,,100000,,packed,,,,,,ok,5,5,afterDestroy.wasmMb,17.3,17.3,17.3
+memory,Lemma Charts,this checkout,webgpu,,,100000,,packed,,,,,,ok,5,5,baseline.rendererRssMb,267.3,267.1,268.6
+memory,Lemma Charts,this checkout,webgpu,,,100000,,packed,,,,,,ok,5,5,peakRendererRssMb,327.1,325.7,327.2
+memory,Lemma Charts,this checkout,webgpu,,,100000,,packed,,,,,,ok,5,5,steady.rendererRssMb,327.1,325.7,327.2
+memory,Lemma Charts,this checkout,webgpu,,,100000,,packed,,,,,,ok,5,5,afterDestroy.rendererRssMb,329.8,319.4,329.8
+memory,Lemma Charts,this checkout,webgpu,,,100000,,packed,,,,,,ok,5,5,baseline.gpuRssMb,91.7,91.6,92.2
+memory,Lemma Charts,this checkout,webgpu,,,100000,,packed,,,,,,ok,5,5,steady.gpuRssMb,99.4,99.2,99.8
+memory,Lemma Charts,this checkout,webgpu,,,100000,,packed,,,,,,ok,5,5,afterDestroy.gpuRssMb,103.5,99.6,103.9
+memory,Lemma Charts,this checkout,webgpu,,,100000,,packed,,,,,,ok,5,5,growth.heapUsedMb,1,1,1
+memory,Lemma Charts,this checkout,webgpu,,,100000,,packed,,,,,,ok,5,5,growth.rendererRssMb,59.8,58.5,59.9
+memory,Lemma Charts,this checkout,webgpu,,,100000,,packed,,,,,,ok,5,5,growth.peakRendererRssMb,59.8,58.5,59.9
+memory,Lemma Charts,this checkout,webgpu,,,100000,,packed,,,,,,ok,5,5,growth.gpuRssMb,7.6,7.2,7.8
+memory,Lemma Charts,this checkout,webgpu,,,100000,,packed,,,,,,ok,5,5,left.heapUsedMb,1.6,1.6,1.6
+memory,Lemma Charts,this checkout,webgpu,,,100000,,packed,,,,,,ok,5,5,left.rendererRssMb,62.4,52.2,62.5
+memory,Lightweight Charts,5.4.0,canvas2d,,,100000,,,,,,,,ok,5,5,baseline.heapUsedMb,1.5,1.5,1.5
+memory,Lightweight Charts,5.4.0,canvas2d,,,100000,,,,,,,,ok,5,5,steady.heapUsedMb,55.2,55.2,55.2
+memory,Lightweight Charts,5.4.0,canvas2d,,,100000,,,,,,,,ok,5,5,afterDestroy.heapUsedMb,3.1,3.1,3.1
+memory,Lightweight Charts,5.4.0,canvas2d,,,100000,,,,,,,,ok,5,5,baseline.backingStoreMb,0.2,0.2,0.2
+memory,Lightweight Charts,5.4.0,canvas2d,,,100000,,,,,,,,ok,5,5,steady.backingStoreMb,0.2,0.2,0.2
+memory,Lightweight Charts,5.4.0,canvas2d,,,100000,,,,,,,,ok,5,5,afterDestroy.backingStoreMb,0.2,0.2,0.2
+memory,Lightweight Charts,5.4.0,canvas2d,,,100000,,,,,,,,ok,5,5,baseline.rendererRssMb,268.9,268.7,269.2
+memory,Lightweight Charts,5.4.0,canvas2d,,,100000,,,,,,,,ok,5,5,peakRendererRssMb,384.5,383.1,423.9
+memory,Lightweight Charts,5.4.0,canvas2d,,,100000,,,,,,,,ok,5,5,steady.rendererRssMb,360.5,359.8,361.4
+memory,Lightweight Charts,5.4.0,canvas2d,,,100000,,,,,,,,ok,5,5,afterDestroy.rendererRssMb,309.6,308.9,311.1
+memory,Lightweight Charts,5.4.0,canvas2d,,,100000,,,,,,,,ok,5,5,baseline.gpuRssMb,91.7,91.2,92.2
+memory,Lightweight Charts,5.4.0,canvas2d,,,100000,,,,,,,,ok,5,5,steady.gpuRssMb,94.4,94.3,94.6
+memory,Lightweight Charts,5.4.0,canvas2d,,,100000,,,,,,,,ok,5,5,afterDestroy.gpuRssMb,98.7,98.6,99
+memory,Lightweight Charts,5.4.0,canvas2d,,,100000,,,,,,,,ok,5,5,growth.heapUsedMb,53.7,53.7,53.7
+memory,Lightweight Charts,5.4.0,canvas2d,,,100000,,,,,,,,ok,5,5,growth.rendererRssMb,91.7,90.6,92.7
+memory,Lightweight Charts,5.4.0,canvas2d,,,100000,,,,,,,,ok,5,5,growth.peakRendererRssMb,115.6,113.9,155.2
+memory,Lightweight Charts,5.4.0,canvas2d,,,100000,,,,,,,,ok,5,5,growth.gpuRssMb,2.8,2.2,3.1
+memory,Lightweight Charts,5.4.0,canvas2d,,,100000,,,,,,,,ok,5,5,left.heapUsedMb,1.6,1.6,1.6
+memory,Lightweight Charts,5.4.0,canvas2d,,,100000,,,,,,,,ok,5,5,left.rendererRssMb,40.8,39.7,42.4
+memory,Apache ECharts,6.1.0,canvas2d,,,100000,,,,,,,,ok,5,5,baseline.heapUsedMb,3.1,3.1,3.1
+memory,Apache ECharts,6.1.0,canvas2d,,,100000,,,,,,,,ok,5,5,steady.heapUsedMb,44.6,44.6,44.6
+memory,Apache ECharts,6.1.0,canvas2d,,,100000,,,,,,,,ok,5,5,afterDestroy.heapUsedMb,4.9,4.9,4.9
+memory,Apache ECharts,6.1.0,canvas2d,,,100000,,,,,,,,ok,5,5,baseline.backingStoreMb,1.1,1.1,1.1
+memory,Apache ECharts,6.1.0,canvas2d,,,100000,,,,,,,,ok,5,5,steady.backingStoreMb,4.6,4.6,4.6
+memory,Apache ECharts,6.1.0,canvas2d,,,100000,,,,,,,,ok,5,5,afterDestroy.backingStoreMb,1.1,1.1,1.1
+memory,Apache ECharts,6.1.0,canvas2d,,,100000,,,,,,,,ok,5,5,baseline.rendererRssMb,279.8,279.5,279.9
+memory,Apache ECharts,6.1.0,canvas2d,,,100000,,,,,,,,ok,5,5,peakRendererRssMb,378,368.3,389.5
+memory,Apache ECharts,6.1.0,canvas2d,,,100000,,,,,,,,ok,5,5,steady.rendererRssMb,350.8,349.4,351.8
+memory,Apache ECharts,6.1.0,canvas2d,,,100000,,,,,,,,ok,5,5,afterDestroy.rendererRssMb,312.9,311.6,313.9
+memory,Apache ECharts,6.1.0,canvas2d,,,100000,,,,,,,,ok,5,5,baseline.gpuRssMb,92,91.5,92.1
+memory,Apache ECharts,6.1.0,canvas2d,,,100000,,,,,,,,ok,5,5,steady.gpuRssMb,92.1,91.7,92.5
+memory,Apache ECharts,6.1.0,canvas2d,,,100000,,,,,,,,ok,5,5,afterDestroy.gpuRssMb,96.6,96.3,96.7
+memory,Apache ECharts,6.1.0,canvas2d,,,100000,,,,,,,,ok,5,5,growth.heapUsedMb,41.5,41.5,41.5
+memory,Apache ECharts,6.1.0,canvas2d,,,100000,,,,,,,,ok,5,5,growth.rendererRssMb,71.3,69.5,72
+memory,Apache ECharts,6.1.0,canvas2d,,,100000,,,,,,,,ok,5,5,growth.peakRendererRssMb,98.4,88.6,109.7
+memory,Apache ECharts,6.1.0,canvas2d,,,100000,,,,,,,,ok,5,5,growth.gpuRssMb,0.2,0.1,0.5
+memory,Apache ECharts,6.1.0,canvas2d,,,100000,,,,,,,,ok,5,5,left.heapUsedMb,1.8,1.8,1.8
+memory,Apache ECharts,6.1.0,canvas2d,,,100000,,,,,,,,ok,5,5,left.rendererRssMb,33.4,31.7,34.1
+memory,Lemma Charts,this checkout,webgpu,,,1000000,,objects,,,,,,ok,5,5,baseline.heapUsedMb,1.2,1.2,1.2
+memory,Lemma Charts,this checkout,webgpu,,,1000000,,objects,,,,,,ok,5,5,steady.heapUsedMb,2.2,2.2,2.2
+memory,Lemma Charts,this checkout,webgpu,,,1000000,,objects,,,,,,ok,5,5,afterDestroy.heapUsedMb,2.8,2.8,2.8
+memory,Lemma Charts,this checkout,webgpu,,,1000000,,objects,,,,,,ok,5,5,baseline.backingStoreMb,0.2,0.2,0.2
+memory,Lemma Charts,this checkout,webgpu,,,1000000,,objects,,,,,,ok,5,5,steady.backingStoreMb,0.2,0.2,0.2
+memory,Lemma Charts,this checkout,webgpu,,,1000000,,objects,,,,,,ok,5,5,afterDestroy.backingStoreMb,0.2,0.2,0.2
+memory,Lemma Charts,this checkout,webgpu,,,1000000,,objects,,,,,,ok,5,5,steady.wasmMb,158,158,158
+memory,Lemma Charts,this checkout,webgpu,,,1000000,,objects,,,,,,ok,5,5,afterDestroy.wasmMb,158,158,158
+memory,Lemma Charts,this checkout,webgpu,,,1000000,,objects,,,,,,ok,5,5,baseline.rendererRssMb,267.2,266.9,269.4
+memory,Lemma Charts,this checkout,webgpu,,,1000000,,objects,,,,,,ok,5,5,peakRendererRssMb,582.7,570.3,747.7
+memory,Lemma Charts,this checkout,webgpu,,,1000000,,objects,,,,,,ok,5,5,steady.rendererRssMb,485.3,449.4,489.4
+memory,Lemma Charts,this checkout,webgpu,,,1000000,,objects,,,,,,ok,5,5,afterDestroy.rendererRssMb,487.8,452.7,491.8
+memory,Lemma Charts,this checkout,webgpu,,,1000000,,objects,,,,,,ok,5,5,baseline.gpuRssMb,91.7,91.3,92.3
+memory,Lemma Charts,this checkout,webgpu,,,1000000,,objects,,,,,,ok,5,5,steady.gpuRssMb,98.9,87.9,99.8
+memory,Lemma Charts,this checkout,webgpu,,,1000000,,objects,,,,,,ok,5,5,afterDestroy.gpuRssMb,102.6,91.7,104
+memory,Lemma Charts,this checkout,webgpu,,,1000000,,objects,,,,,,ok,5,5,growth.heapUsedMb,1,1,1
+memory,Lemma Charts,this checkout,webgpu,,,1000000,,objects,,,,,,ok,5,5,growth.rendererRssMb,218.1,182.5,220
+memory,Lemma Charts,this checkout,webgpu,,,1000000,,objects,,,,,,ok,5,5,growth.peakRendererRssMb,315.5,303.4,480.3
+memory,Lemma Charts,this checkout,webgpu,,,1000000,,objects,,,,,,ok,5,5,growth.gpuRssMb,7.3,-3.8,8.1
+memory,Lemma Charts,this checkout,webgpu,,,1000000,,objects,,,,,,ok,5,5,left.heapUsedMb,1.6,1.6,1.6
+memory,Lemma Charts,this checkout,webgpu,,,1000000,,objects,,,,,,ok,5,5,left.rendererRssMb,220.7,185.8,222.4
+memory,Lemma Charts,this checkout,webgpu,,,1000000,,packed,,,,,,ok,5,5,baseline.heapUsedMb,1.2,1.2,1.2
+memory,Lemma Charts,this checkout,webgpu,,,1000000,,packed,,,,,,ok,5,5,steady.heapUsedMb,2.2,2.2,2.2
+memory,Lemma Charts,this checkout,webgpu,,,1000000,,packed,,,,,,ok,5,5,afterDestroy.heapUsedMb,2.8,2.8,2.8
+memory,Lemma Charts,this checkout,webgpu,,,1000000,,packed,,,,,,ok,5,5,baseline.backingStoreMb,0.2,0.2,0.2
+memory,Lemma Charts,this checkout,webgpu,,,1000000,,packed,,,,,,ok,5,5,steady.backingStoreMb,0.2,0.2,0.2
+memory,Lemma Charts,this checkout,webgpu,,,1000000,,packed,,,,,,ok,5,5,afterDestroy.backingStoreMb,0.2,0.2,0.2
+memory,Lemma Charts,this checkout,webgpu,,,1000000,,packed,,,,,,ok,5,5,steady.wasmMb,158,158,158
+memory,Lemma Charts,this checkout,webgpu,,,1000000,,packed,,,,,,ok,5,5,afterDestroy.wasmMb,158,158,158
+memory,Lemma Charts,this checkout,webgpu,,,1000000,,packed,,,,,,ok,5,5,baseline.rendererRssMb,267.4,267,267.5
+memory,Lemma Charts,this checkout,webgpu,,,1000000,,packed,,,,,,ok,5,5,peakRendererRssMb,480.1,467.4,501.1
+memory,Lemma Charts,this checkout,webgpu,,,1000000,,packed,,,,,,ok,5,5,steady.rendererRssMb,467.4,467,467.7
+memory,Lemma Charts,this checkout,webgpu,,,1000000,,packed,,,,,,ok,5,5,afterDestroy.rendererRssMb,470,314.2,470.3
+memory,Lemma Charts,this checkout,webgpu,,,1000000,,packed,,,,,,ok,5,5,baseline.gpuRssMb,92,91,94.2
+memory,Lemma Charts,this checkout,webgpu,,,1000000,,packed,,,,,,ok,5,5,steady.gpuRssMb,99.4,98.9,101.7
+memory,Lemma Charts,this checkout,webgpu,,,1000000,,packed,,,,,,ok,5,5,afterDestroy.gpuRssMb,103.4,93.9,106
+memory,Lemma Charts,this checkout,webgpu,,,1000000,,packed,,,,,,ok,5,5,growth.heapUsedMb,1,1,1
+memory,Lemma Charts,this checkout,webgpu,,,1000000,,packed,,,,,,ok,5,5,growth.rendererRssMb,200,199.7,200.6
+memory,Lemma Charts,this checkout,webgpu,,,1000000,,packed,,,,,,ok,5,5,growth.peakRendererRssMb,212.8,200,234.1
+memory,Lemma Charts,this checkout,webgpu,,,1000000,,packed,,,,,,ok,5,5,growth.gpuRssMb,7.5,7.4,7.9
+memory,Lemma Charts,this checkout,webgpu,,,1000000,,packed,,,,,,ok,5,5,left.heapUsedMb,1.6,1.6,1.6
+memory,Lemma Charts,this checkout,webgpu,,,1000000,,packed,,,,,,ok,5,5,left.rendererRssMb,202.7,46.9,202.9
+memory,Lightweight Charts,5.4.0,canvas2d,,,1000000,,,,,,,,ok,5,5,baseline.heapUsedMb,1.5,1.5,1.5
+memory,Lightweight Charts,5.4.0,canvas2d,,,1000000,,,,,,,,ok,5,5,steady.heapUsedMb,526.7,526.7,526.7
+memory,Lightweight Charts,5.4.0,canvas2d,,,1000000,,,,,,,,ok,5,5,afterDestroy.heapUsedMb,3.1,3.1,3.1
+memory,Lightweight Charts,5.4.0,canvas2d,,,1000000,,,,,,,,ok,5,5,baseline.backingStoreMb,0.2,0.2,0.2
+memory,Lightweight Charts,5.4.0,canvas2d,,,1000000,,,,,,,,ok,5,5,steady.backingStoreMb,0.2,0.2,0.2
+memory,Lightweight Charts,5.4.0,canvas2d,,,1000000,,,,,,,,ok,5,5,afterDestroy.backingStoreMb,0.2,0.2,0.2
+memory,Lightweight Charts,5.4.0,canvas2d,,,1000000,,,,,,,,ok,5,5,baseline.rendererRssMb,268.7,268.3,268.9
+memory,Lightweight Charts,5.4.0,canvas2d,,,1000000,,,,,,,,ok,5,5,peakRendererRssMb,953.9,940.1,997.2
+memory,Lightweight Charts,5.4.0,canvas2d,,,1000000,,,,,,,,ok,5,5,steady.rendererRssMb,843.3,836.2,866.5
+memory,Lightweight Charts,5.4.0,canvas2d,,,1000000,,,,,,,,ok,5,5,afterDestroy.rendererRssMb,316.8,297.8,321.4
+memory,Lightweight Charts,5.4.0,canvas2d,,,1000000,,,,,,,,ok,5,5,baseline.gpuRssMb,91.7,91.5,92
+memory,Lightweight Charts,5.4.0,canvas2d,,,1000000,,,,,,,,ok,5,5,steady.gpuRssMb,78.7,75.9,88.5
+memory,Lightweight Charts,5.4.0,canvas2d,,,1000000,,,,,,,,ok,5,5,afterDestroy.gpuRssMb,81.3,80.9,84.4
+memory,Lightweight Charts,5.4.0,canvas2d,,,1000000,,,,,,,,ok,5,5,growth.heapUsedMb,525.2,525.2,525.2
+memory,Lightweight Charts,5.4.0,canvas2d,,,1000000,,,,,,,,ok,5,5,growth.rendererRssMb,574.6,567.3,597.6
+memory,Lightweight Charts,5.4.0,canvas2d,,,1000000,,,,,,,,ok,5,5,growth.peakRendererRssMb,685.2,671.5,728.3
+memory,Lightweight Charts,5.4.0,canvas2d,,,1000000,,,,,,,,ok,5,5,growth.gpuRssMb,-13,-15.6,-3.2
+memory,Lightweight Charts,5.4.0,canvas2d,,,1000000,,,,,,,,ok,5,5,left.heapUsedMb,1.6,1.6,1.6
+memory,Lightweight Charts,5.4.0,canvas2d,,,1000000,,,,,,,,ok,5,5,left.rendererRssMb,48.5,28.9,52.7
+memory,Apache ECharts,6.1.0,canvas2d,,,1000000,,,,,,,,ok,5,5,baseline.heapUsedMb,3.1,3.1,3.1
+memory,Apache ECharts,6.1.0,canvas2d,,,1000000,,,,,,,,ok,5,5,steady.heapUsedMb,396.9,396.9,396.9
+memory,Apache ECharts,6.1.0,canvas2d,,,1000000,,,,,,,,ok,5,5,afterDestroy.heapUsedMb,4.9,4.9,4.9
+memory,Apache ECharts,6.1.0,canvas2d,,,1000000,,,,,,,,ok,5,5,baseline.backingStoreMb,1.1,1.1,1.1
+memory,Apache ECharts,6.1.0,canvas2d,,,1000000,,,,,,,,ok,5,5,steady.backingStoreMb,35.5,35.5,35.5
+memory,Apache ECharts,6.1.0,canvas2d,,,1000000,,,,,,,,ok,5,5,afterDestroy.backingStoreMb,1.1,1.1,1.1
+memory,Apache ECharts,6.1.0,canvas2d,,,1000000,,,,,,,,ok,5,5,baseline.rendererRssMb,279.9,279.5,280.1
+memory,Apache ECharts,6.1.0,canvas2d,,,1000000,,,,,,,,ok,5,5,peakRendererRssMb,903.8,888.3,910.9
+memory,Apache ECharts,6.1.0,canvas2d,,,1000000,,,,,,,,ok,5,5,steady.rendererRssMb,733.7,655.3,768.9
+memory,Apache ECharts,6.1.0,canvas2d,,,1000000,,,,,,,,ok,5,5,afterDestroy.rendererRssMb,290.3,284.5,346.5
+memory,Apache ECharts,6.1.0,canvas2d,,,1000000,,,,,,,,ok,5,5,baseline.gpuRssMb,91.5,91.4,92.3
+memory,Apache ECharts,6.1.0,canvas2d,,,1000000,,,,,,,,ok,5,5,steady.gpuRssMb,84.9,82.7,87.8
+memory,Apache ECharts,6.1.0,canvas2d,,,1000000,,,,,,,,ok,5,5,afterDestroy.gpuRssMb,84.1,81.3,92.2
+memory,Apache ECharts,6.1.0,canvas2d,,,1000000,,,,,,,,ok,5,5,growth.heapUsedMb,393.8,393.8,393.8
+memory,Apache ECharts,6.1.0,canvas2d,,,1000000,,,,,,,,ok,5,5,growth.rendererRssMb,454.2,375.3,489
+memory,Apache ECharts,6.1.0,canvas2d,,,1000000,,,,,,,,ok,5,5,growth.peakRendererRssMb,624.3,608.8,631
+memory,Apache ECharts,6.1.0,canvas2d,,,1000000,,,,,,,,ok,5,5,growth.gpuRssMb,-6.6,-8.7,-3.9
+memory,Apache ECharts,6.1.0,canvas2d,,,1000000,,,,,,,,ok,5,5,left.heapUsedMb,1.8,1.8,1.8
+memory,Apache ECharts,6.1.0,canvas2d,,,1000000,,,,,,,,ok,5,5,left.rendererRssMb,10.8,5,66.6
+startup,Lemma Charts,this checkout,webgpu,,,,,,,,,cold,,ok,5,5,libraryTransferredBytes,1645368,1645368,1645368
+startup,Lemma Charts,this checkout,webgpu,,,,,,,,,cold,,ok,5,5,libraryRawBytes,4816100,4816100,4816100
+startup,Lemma Charts,this checkout,webgpu,,,,,,,,,cold,,ok,5,5,libraryRequests,4,4,4
+startup,Lemma Charts,this checkout,webgpu,,,,,,,,,cold,,ok,5,5,libraryLoadedMs,22.885,20.745,28.275
+startup,Lemma Charts,this checkout,webgpu,,,,,,,,,cold,,ok,5,5,chartCreatedMs,55.665,52.965,68.225
+startup,Lemma Charts,this checkout,webgpu,,,,,,,,,cold,,ok,5,5,firstRenderMs,19.605,17.225,26.795
+startup,Lemma Charts,this checkout,webgpu,,,,,,,,,cold,,ok,5,5,firstPictureMs,79.08,72.06,90.045
+startup,Lemma Charts,this checkout,webgpu,,,,,,,,,cold,,ok,5,5,wasmCompileMs,4.065,3.875,5.39
+startup,Lemma Charts,this checkout,webgpu,,,,,,,,,warm,,ok,5,5,libraryTransferredBytes,0,0,0
+startup,Lemma Charts,this checkout,webgpu,,,,,,,,,warm,,ok,5,5,libraryRawBytes,4816100,4816100,4816100
+startup,Lemma Charts,this checkout,webgpu,,,,,,,,,warm,,ok,5,5,libraryRequests,4,4,4
+startup,Lemma Charts,this checkout,webgpu,,,,,,,,,warm,,ok,5,5,libraryLoadedMs,24.955,17.05,64.11
+startup,Lemma Charts,this checkout,webgpu,,,,,,,,,warm,,ok,5,5,chartCreatedMs,53.855,46.325,92.285
+startup,Lemma Charts,this checkout,webgpu,,,,,,,,,warm,,ok,5,5,firstRenderMs,21.425,14.655,23.185
+startup,Lemma Charts,this checkout,webgpu,,,,,,,,,warm,,ok,5,5,firstPictureMs,76.785,62.54,116.875
+startup,Lemma Charts,this checkout,webgpu,,,,,,,,,warm,,ok,5,5,wasmCompileMs,4.12,4.01,5.56
+startup,Lightweight Charts,5.4.0,canvas2d,,,,,,,,,cold,,ok,5,5,libraryTransferredBytes,63447,63447,63447
+startup,Lightweight Charts,5.4.0,canvas2d,,,,,,,,,cold,,ok,5,5,libraryRawBytes,199886,199886,199886
+startup,Lightweight Charts,5.4.0,canvas2d,,,,,,,,,cold,,ok,5,5,libraryRequests,1,1,1
+startup,Lightweight Charts,5.4.0,canvas2d,,,,,,,,,cold,,ok,5,5,libraryLoadedMs,25.43,22.615,30.88
+startup,Lightweight Charts,5.4.0,canvas2d,,,,,,,,,cold,,ok,5,5,chartCreatedMs,29.435,26.765,35.23
+startup,Lightweight Charts,5.4.0,canvas2d,,,,,,,,,cold,,ok,5,5,firstRenderMs,38.12,33.675,41.455
+startup,Lightweight Charts,5.4.0,canvas2d,,,,,,,,,cold,,ok,5,5,firstPictureMs,66.09,64.315,78.45
+startup,Lightweight Charts,5.4.0,canvas2d,,,,,,,,,warm,,ok,5,5,libraryTransferredBytes,0,0,0
+startup,Lightweight Charts,5.4.0,canvas2d,,,,,,,,,warm,,ok,5,5,libraryRawBytes,199886,199886,199886
+startup,Lightweight Charts,5.4.0,canvas2d,,,,,,,,,warm,,ok,5,5,libraryRequests,1,1,1
+startup,Lightweight Charts,5.4.0,canvas2d,,,,,,,,,warm,,ok,5,5,libraryLoadedMs,21.735,18.86,29.42
+startup,Lightweight Charts,5.4.0,canvas2d,,,,,,,,,warm,,ok,5,5,chartCreatedMs,25.7,23,33.495
+startup,Lightweight Charts,5.4.0,canvas2d,,,,,,,,,warm,,ok,5,5,firstRenderMs,37.495,33.22,42.38
+startup,Lightweight Charts,5.4.0,canvas2d,,,,,,,,,warm,,ok,5,5,firstPictureMs,64.345,58.115,77.085
+startup,Apache ECharts,6.1.0,canvas2d,,,,,,,,,cold,,ok,5,5,libraryTransferredBytes,370231,370231,370231
+startup,Apache ECharts,6.1.0,canvas2d,,,,,,,,,cold,,ok,5,5,libraryRawBytes,1121654,1121654,1121654
+startup,Apache ECharts,6.1.0,canvas2d,,,,,,,,,cold,,ok,5,5,libraryRequests,1,1,1
+startup,Apache ECharts,6.1.0,canvas2d,,,,,,,,,cold,,ok,5,5,libraryLoadedMs,48.28,46.755,58.225
+startup,Apache ECharts,6.1.0,canvas2d,,,,,,,,,cold,,ok,5,5,chartCreatedMs,49.775,47.97,59.43
+startup,Apache ECharts,6.1.0,canvas2d,,,,,,,,,cold,,ok,5,5,firstRenderMs,40.425,38.685,43.395
+startup,Apache ECharts,6.1.0,canvas2d,,,,,,,,,cold,,ok,5,5,firstPictureMs,90.455,87.86,103.29
+startup,Apache ECharts,6.1.0,canvas2d,,,,,,,,,warm,,ok,5,5,libraryTransferredBytes,0,0,0
+startup,Apache ECharts,6.1.0,canvas2d,,,,,,,,,warm,,ok,5,5,libraryRawBytes,1121654,1121654,1121654
+startup,Apache ECharts,6.1.0,canvas2d,,,,,,,,,warm,,ok,5,5,libraryRequests,1,1,1
+startup,Apache ECharts,6.1.0,canvas2d,,,,,,,,,warm,,ok,5,5,libraryLoadedMs,55.99,41.045,91.385
+startup,Apache ECharts,6.1.0,canvas2d,,,,,,,,,warm,,ok,5,5,chartCreatedMs,57.235,42.3,92.615
+startup,Apache ECharts,6.1.0,canvas2d,,,,,,,,,warm,,ok,5,5,firstRenderMs,38.5,37.735,42.105
+startup,Apache ECharts,6.1.0,canvas2d,,,,,,,,,warm,,ok,5,5,firstPictureMs,97.855,81.52,135.79
