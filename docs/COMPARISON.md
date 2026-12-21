@@ -6,7 +6,7 @@ This page puts Lemma Charts next to three other open-source chart libraries that
 
 | | Lemma Charts | [Lightweight Charts](https://github.com/tradingview/lightweight-charts) | [Apache ECharts](https://github.com/apache/echarts) | [KLineChart](https://github.com/klinecharts/KLineChart) |
 | --- | --- | --- | --- | --- |
-| Version looked at | this repository, 0.2.0 | 5.4.0 (9 Dec 2026) | 6.1.0 (19 May 2026) | 10.1.1 (16 Nov 2026) |
+| Version looked at | this repository, 0.2.1 | 5.4.0 (9 Dec 2026) | 6.1.0 (19 May 2026) | 10.1.1 (16 Nov 2026) |
 | What it is | A financial chart library | A financial chart library | A general chart library with a candlestick type | A financial chart library |
 | License | Apache-2.0 | Apache-2.0, and you must show a notice and a link to TradingView [¹](#notes) | Apache-2.0 | Apache-2.0 |
 | How it draws | WebGPU, or WebGL2 | Canvas 2D [²](#notes) | Canvas 2D or SVG [³](#notes) | Canvas 2D [⁴](#notes) |
