@@ -218,16 +218,19 @@ A plugin is a function that gets the chart and may return a clean-up function. `
 
 ## Colors and size
 
-Colors are numbers like `0x51dec3`.
+The chart starts with its own dark colors: a near-black violet ground, green outlines for rising candles and red for falling ones. Set a theme to use your own. Colors are numbers like `0x32d28d`.
 
 ```js
+// A light theme.
 chart.setTheme({
-  background: 0x0c1017, grid: 0x202935,
-  up: 0x51dec3, down: 0xff7981,
-  crosshair: 0x99aabb, text: 0x99acc4,
+  background: 0xffffff, grid: 0xc9c4e6,
+  up: 0x0f8a5a, down: 0xc9304a,
+  crosshair: 0x8a84b5, text: 0x55517a,
   hollow: false // true draws rising candles as outlines
 });
 ```
+
+The built-in toolbar asks for two fonts by name: Plus Jakarta Sans for text and JetBrains Mono for numbers. The library does not load them. A page that has them shows them, and any other page gets the fonts of the system.
 
 You never call a resize function. The chart watches its container and follows it. It also follows a change of the screen scale, for example when a window moves to another monitor.
 

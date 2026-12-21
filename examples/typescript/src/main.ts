@@ -4,14 +4,18 @@ import { INTERVAL_MS, SYMBOLS } from './feed.js';
 import { lastCloseLine } from './plugin.ts';
 import { createSource } from './source.ts';
 
-/** The colours of the chart. Each one is a number like 0xRRGGBB. */
+/**
+ * The colours of the chart. Each one is a number like 0xRRGGBB. These are
+ * the colours the chart also has when no theme is given, written out so
+ * you can change them.
+ */
 const theme: Theme = {
-  background: 0x0c1017,
-  grid: 0x202935,
-  up: 0x51dec3,
-  down: 0xff7981,
-  crosshair: 0x99aabb,
-  text: 0x99acc4,
+  background: 0x0b0a14,
+  grid: 0x403b6e,
+  up: 0x32d28d,
+  down: 0xf0485f,
+  crosshair: 0x544d84,
+  text: 0xa9a5c8,
   hollow: true
 };
 

@@ -103,7 +103,7 @@ function layout(page, body) {
 <link rel="icon" href="${rel}assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="${rel}assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="${rel}assets/apple-touch-icon.png">
-<meta name="theme-color" content="#0c1017">
+<meta name="theme-color" content="#0b0a14">
 <link rel="stylesheet" href="${rel}assets/site.css">
 ${page.head ?? ''}</head>
 <body>
@@ -231,7 +231,7 @@ function benchHighlights(data, rel) {
 }
 const ORDER = ['lemma', 'lightweight', 'echarts'];
 
-function fill(text, catalog, page, bench) {
+function fill(text, catalog, page, bench, version) {
   const toolCount = catalog.tools.reduce((sum, group) => sum + group.sections.reduce((n, section) => n + section.tools.length, 0), 0);
   const values = {
     indicator_table: () => indicatorTable(catalog),
@@ -243,7 +243,8 @@ function fill(text, catalog, page, bench) {
     signal_count: () => catalog.indicators.filter(item => item.signals.length).length,
     script_help: () => escape(catalog.scriptHelp),
     bench_highlights: () => benchHighlights(bench, up(page)),
-    repo: () => REPO
+    repo: () => REPO,
+    version: () => escape(version)
   };
   return text.replace(/\{\{([a-z_.A-Z]+)\}\}/g, (all, name) => {
     if (name.startsWith('limits.')) {
@@ -299,6 +300,7 @@ function searchEntries(page, html) {
 export async function buildSite() {
   const catalog = JSON.parse(await read('site/data/catalog.json'));
   const bench = await read('docs/benchmarks/latest.json').then(JSON.parse, () => null);
+  const {version} = JSON.parse(await read('package.json'));
   const out = new Map(), search = [];
   for (const page of PAGES) {
     const target = (page.slug ? page.slug + '/' : '') + 'index.html';
@@ -306,7 +308,7 @@ export async function buildSite() {
       out.set(target, await read(page.copy));
       continue;
     }
-    let source = fill(await read(page.file), catalog, page, bench);
+    let source = fill(await read(page.file), catalog, page, bench, version);
     let body = page.file.endsWith('.md') ? marked.parse(source, {gfm: true}) : source;
     // A page can carry extra tags for the head between these two marks.
     const head = body.match(/<!--head-->([\s\S]*?)<!--\/head-->/);

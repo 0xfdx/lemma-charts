@@ -1,11 +1,11 @@
 <!--head-->
 <style>
-  .viz-root { --lemma: #00a888; --lightweight: #e76624; --echarts: #338ced; --track: var(--line); }
-  @media (prefers-color-scheme: light) { .viz-root { --lemma: #00b894; --lightweight: #f47230; --echarts: #257de0; } }
+  .viz-root { --lemma: #7b6cf6; --lightweight: #e76624; --echarts: #16a37f; --track: var(--line); }
+  @media (prefers-color-scheme: light) { .viz-root { --lemma: #6f5ff5; --lightweight: #d9571c; --echarts: #0f8a66; } }
   .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 16px; padding: 0; list-style: none; font-size: 14.5px; color: var(--muted); }
-  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 4px; margin-right: 6px; vertical-align: -1px; }
   #bench-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 500px), 1fr)); gap: 16px; margin: 0 0 28px; }
-  .chart { border: 1px solid var(--line); border-radius: 10px; background: var(--panel); padding: 16px 18px 14px; min-width: 0; }
+  .chart { border: 1px solid var(--line); border-radius: 16px; background: var(--card); padding: 18px 20px 16px; min-width: 0; }
   .chart h3 { margin: 0 0 2px; font-size: 16.5px; }
   .chart .sub { margin: 0 0 12px; font-size: 13.5px; color: var(--muted); }
   .bars { display: grid; grid-template-columns: minmax(96px, max-content) minmax(0, 1fr); gap: 7px 10px; align-items: center; margin: 0; }
@@ -21,7 +21,7 @@
   #bench-tip b { display: block; font-size: 15px; }
   #bench-tip span { color: var(--muted); display: block; }
   #bench-table td, #bench-table th { font-size: 13.5px; padding: 6px 12px 6px 0; }
-  #bench-filter { font: inherit; font-size: 14px; color: var(--ink); background: var(--raised); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; margin: 0 0 12px; }
+  #bench-filter { font: inherit; font-size: 14px; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 10px; min-height: 36px; padding: 0 12px; margin: 0 0 12px; }
 </style>
 <script type="module" src="../assets/benchmarks.js"></script>
 <!--/head-->

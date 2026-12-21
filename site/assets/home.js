@@ -31,7 +31,6 @@ async function start() {
   const chart = await createChart(live, {
     label: 'Live candlestick chart with made-up prices',
     forceWebGL: location.search.includes('webgl'),
-    theme: {background: 0x0c1017, grid: 0x202935, up: 0x51dec3, down: 0xff7981, crosshair: 0x99aabb, text: 0x99acc4},
     data: rows
   });
   chart.addIndicator('sma');

@@ -17,31 +17,66 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
-<meta name="theme-color" content="#0c1017">
+<meta name="theme-color" content="#0b0a14">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0c1017;color:#e9eef8;font:14px system-ui;display:flex;flex-direction:column;height:100dvh}
-header,footer,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-header,footer{padding:16px 3%;justify-content:space-between;border-bottom:1px solid #232b38}
-a{color:#51dec3;text-underline-offset:3px}h1{margin:0;letter-spacing:-.6px;font-size:20px}h1 a{color:inherit;text-decoration:none;display:flex;align-items:center;gap:8px}small,footer{color:#94a5bc;font-size:12px}
-select,button{font:inherit;background:#161e2a;color:inherit;border:1px solid #324055;padding:8px;border-radius:7px;max-width:160px;cursor:pointer}
-button:hover,select:hover{border-color:#51dec3}main{flex:1;min-height:180px}footer{border-top:1px solid #232b38}
-@media(max-width:620px){nav{font-size:12px;gap:5px}select{max-width:100px}footer{padding:10px}}
+/* The same colors and fonts as the chart and the website (site/assets/site.css). */
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:400 700;font-display:swap;src:url("../assets/fonts/plus-jakarta-sans-latin.woff2") format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400 700;font-display:swap;src:url("../assets/fonts/jetbrains-mono-latin.woff2") format("woff2")}
+:root{color-scheme:dark;--ground:#0b0a14;--panel:#100e1c;--raised:#191830;--edge:#272446;--edge-strong:#3a3566;--ink:#f2f0ff;--soft:#a9a5c8;--accent:#7b6cf6;--accent-deep:#6f5ff5;--accent-text:#9b90fb;--up:#32d28d;
+  --sans:"Plus Jakarta Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;display:flex;flex-direction:column;height:100dvh;background:var(--ground);color:var(--ink);font:500 13px/1.4 var(--sans);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+header{display:flex;align-items:center;gap:8px 14px;padding:8px 12px;background:var(--panel);border-bottom:1px solid var(--edge)}
+h1{margin:0;font:700 13px/1 var(--mono);letter-spacing:.02em;white-space:nowrap}
+h1 a{display:flex;align-items:center;gap:9px;color:inherit;text-decoration:none;border-radius:10px}
+h1 img{display:block}
+.feed{display:inline-flex;align-items:center;gap:7px;color:var(--soft);white-space:nowrap}
+.feed i{width:8px;height:8px;border-radius:50%;background:var(--soft)}
+.feed[data-live=true] i{background:var(--up);box-shadow:0 0 0 3px rgba(50,210,141,.18)}
+nav{display:flex;align-items:center;gap:2px}
+header nav{margin-left:auto}
+nav a{padding:8px 10px;border-radius:8px;color:var(--soft);text-decoration:none;white-space:nowrap}
+nav a:hover{color:var(--ink);background:var(--raised)}
+.actions{display:flex;gap:6px}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:36px;padding:0 14px;border:1px solid var(--edge);border-radius:10px;background:transparent;color:inherit;font:inherit;cursor:pointer;white-space:nowrap}
+button:hover{border-color:var(--edge-strong)}
+#stream{min-width:88px;border-color:var(--accent-deep);background:var(--accent-deep);color:#fff;font-weight:600}
+#stream:hover{border-color:var(--accent);background:var(--accent)}
+#stream svg{width:12px;height:12px;fill:currentColor}
+#stream[aria-pressed=true] .play,#stream[aria-pressed=false] .pause{display:none}
+:where(a,button):focus-visible{outline:2px solid var(--accent-text);outline-offset:2px}
+main{flex:1;min-height:180px}
+footer{display:flex;align-items:center;justify-content:space-between;gap:4px 16px;min-height:34px;padding:4px 14px;border-top:1px solid var(--edge);background:var(--panel);color:var(--soft);font-size:12px}
+footer span{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+footer nav{display:none}
+noscript{padding:16px;color:var(--soft)}
+@media(max-width:700px){
+  header{padding:8px}.feed,header nav,.hint{display:none}.actions{margin-left:auto}
+  footer{padding:2px 6px}footer nav{display:flex;margin-left:auto}nav a{padding:8px 7px}
+}
 </style>
 <header>
-  <h1><a href="../" title="Lemma Charts home"><img src="../assets/logo-mark.svg" alt="" width="22" height="22"> Lemma Charts</a></h1>
-  <small>SIMULATED</small>
-  <nav>
-    <button id="reset">Reset view</button>
-    <button id="stream">Play</button>
+  <h1><a href="../" title="Lemma Charts home"><img src="../assets/logo-mark.svg" alt="" width="26" height="26">Lemma Charts</a></h1>
+  <span class="feed" id="feed" data-live="false"><i></i><span>Sample data</span></span>
+  <nav aria-label="Site">
+    <a href="../docs/">Docs</a>
+    <a href="../examples/">Examples</a>
+    <a href="../rhai/">Scripts</a>
+    <a href="https://github.com/0xfdx/lemma-charts">GitHub</a>
   </nav>
+  <div class="actions">
+    <button type="button" id="reset">Reset view</button>
+    <button type="button" id="stream" aria-pressed="false"><svg class="play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.2v9.6a.6.6 0 0 0 .9.5l7.8-4.8a.6.6 0 0 0 0-1L3.4.7a.6.6 0 0 0-.9.5Z"/></svg><svg class="pause" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1" width="3" height="10" rx=".8"/><rect x="7" y="1" width="3" height="10" rx=".8"/></svg><span>Play</span></button>
+  </div>
 </header>
 <main aria-label="Candlestick chart playground"></main>
 <noscript>Enable JavaScript to explore the candlestick chart. The documentation and source code are available on GitHub.</noscript>
-<footer><span id="status" role="status">Starting renderer…</span><span>Drag to pan · Scroll or pinch to zoom · Esc for pointer</span>
-  <a href="../docs/">Docs</a>
-  <a href="../examples/">Examples</a>
-  <a href="../rhai/">Scripts</a>
-  <a href="https://github.com/0xfdx/lemma-charts">GitHub ↗</a>
+<footer><span id="status" role="status">Starting renderer…</span><span class="hint">Drag to pan · Scroll or pinch to zoom · Esc for pointer</span>
+  <nav aria-label="Site, short">
+    <a href="../docs/">Docs</a>
+    <a href="../rhai/">Scripts</a>
+    <a href="https://github.com/0xfdx/lemma-charts">GitHub</a>
+  </nav>
 </footer>
 <script type="module">
 import {createChart} from '../index.js';
@@ -64,8 +99,7 @@ seed=587;
 price=140;
 const rows = history.concat(Array.from({length:1000},next));
 const chart = await createChart($('main'), {
-  forceWebGL:location.search.includes('webgl'),
-  theme:{background:0x0c1017,grid:0x202935,up:0x51dec3,down:0xff7981,crosshair:0x99aabb,text:0x99acc4}
+  forceWebGL:location.search.includes('webgl')
 }).catch(e => { $('#status').textContent = String(e); throw e; });
 let playing = false;
 await chart.setSource({
@@ -77,7 +111,7 @@ await chart.setSource({
 });
 chart.use(c => c.addOverlay(ctx => {
   const y = c.priceToY(price);
-  ctx.strokeStyle = '#51dec390';
+  ctx.strokeStyle = 'rgba(123,108,246,.6)';
   ctx.setLineDash([3,5]);
   ctx.beginPath();
   ctx.moveTo(0,y);
@@ -85,8 +119,14 @@ chart.use(c => c.addOverlay(ctx => {
   ctx.stroke();
 }));
 $('#reset').onclick = chart.reset;
-$('#stream').onclick = e => { playing = !playing; e.target.textContent = playing ? 'Pause' : 'Play'; };
-$('#status').textContent = 'Simulated OHLCV · Rust + WebAssembly';
+$('#stream').onclick = e => {
+  playing = !playing;
+  e.currentTarget.setAttribute('aria-pressed', String(playing));
+  e.currentTarget.lastElementChild.textContent = playing ? 'Pause' : 'Play';
+  $('#feed').dataset.live = String(playing);
+  $('#feed').lastElementChild.textContent = playing ? 'Live · Sample data' : 'Sample data';
+};
+$('#status').textContent = 'Made-up prices';
 window.demo = chart;
 </script>
 </html>

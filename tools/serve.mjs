@@ -16,7 +16,7 @@ import {buildSite, COPIES} from '../site/build.mjs';
 const TYPES = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript',
   '.css': 'text/css', '.json': 'application/json', '.wasm': 'application/wasm', '.svg': 'image/svg+xml',
   '.png': 'image/png', '.webp': 'image/webp', '.mp4': 'video/mp4', '.webm': 'video/webm',
-  '.xml': 'application/xml', '.ico': 'image/x-icon'};
+  '.xml': 'application/xml', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8'};
 // Files that sit at another place in the repository than on the site.
 const FILES = new Map([
   ['/index.js', 'index.js'],
