@@ -133,8 +133,9 @@ try {
 } finally { server.close(); await browser.close(); }
 
 // ---- WebGPU and WebGL2 must draw the same picture ----
-// Each of the two has its own shader file in crates/chart-render/src. A plain
-// candle chart has no see-through shapes, so both must give the very same pixels.
+// Each of the two has its own shader file in crates/chart-render/src. Both must
+// give the very same pixels: first for a plain candle chart, then with a drawing
+// on it that has see-through fills, because both mix colors the same way.
 // This needs a browser with WebGPU. The run above draws on the CPU, where Chrome
 // has none, so this part starts Chrome again without that setting.
 {
@@ -157,9 +158,10 @@ try {
         return {time:1700000000000+i*60000, open, close, high:Math.max(open,close)+1+Math.sin(i)*0.7, low:Math.min(open,close)-1-Math.cos(i)*0.7, volume:500+Math.sin(i/5)*300};
       });
       const used=[];
+      window.pair=[];
       for (const [id,forceWebGL] of [['first',false],['second',true]]) {
         const root=document.getElementById(id);
-        await createChart(root,{forceWebGL,controls:false,reducedMotion:true,autoScroll:false,data});
+        pair.push(await createChart(root,{forceWebGL,controls:false,reducedMotion:true,autoScroll:false,data}));
         const [shapes,text,overlay]=root.querySelectorAll('canvas');
         // Compare only the shapes. The text is drawn by the browser the same way for both.
         text.style.visibility=overlay.style.visibility='hidden';
@@ -176,6 +178,21 @@ try {
       const [first,second] = [await page.locator('#first').screenshot(), await page.locator('#second').screenshot()];
       assert.ok(first.length>2000,'the chart drew something');
       assert.ok(first.equals(second),'WebGPU and WebGL2 drew different pictures of the same plain chart');
+      // Draw a Fibonacci retracement on the first chart and give the second one a copy of it.
+      const box = await page.locator('#first').boundingBox();
+      await page.evaluate(()=>pair[0].setTool(10));
+      for (const [x,y] of [[.2,.75],[.8,.2]]) await page.mouse.click(box.x+box.width*x, box.y+box.height*y);
+      await page.keyboard.press('Escape');
+      // Take the mouse off both charts. A chart under the mouse shows a crosshair.
+      await page.mouse.move(690,890);
+      await page.evaluate(async()=>{
+        pair[1].restoreDrawings(pair[0].saveDrawings());
+        document.activeElement?.blur();
+        await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(done,200))));
+      });
+      const [filled,same] = [await page.locator('#first').screenshot(), await page.locator('#second').screenshot()];
+      assert.ok(!filled.equals(first),'the drawing is on the chart');
+      assert.ok(filled.equals(same),'WebGPU and WebGL2 drew different pictures of a drawing with see-through fills');
       console.log('Same picture on WebGPU and WebGL2: passed');
     }
   } finally { server.close(); await browser.close(); }

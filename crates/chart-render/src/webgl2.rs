@@ -12,19 +12,16 @@
 //! `rects.wgsl`. Change them together.
 //!
 //! A frame is not drawn straight into the canvas. It is drawn into a hidden
-//! picture first and then copied to the canvas. The WebGL2 part of `wgpu`
-//! worked this way, and a chart must look the same as it did with `wgpu`.
-//! The hidden picture differs from the canvas in two ways:
+//! picture first and then copied to the canvas. The hidden picture is
+//! upside down. WebGL2 counts pixel rows from the bottom, WebGPU from the
+//! top. When the edge of a rectangle lies exactly on the middle of a pixel,
+//! the graphics card must pick one of two rows. Drawn upside down, it picks
+//! the same row as WebGPU does.
 //!
-//! - It is upside down. WebGL2 counts pixel rows from the bottom, WebGPU from
-//!   the top. When the edge of a rectangle lies exactly on the middle of a
-//!   pixel, the graphics card must pick one of two rows. Drawn upside down,
-//!   it picks the same row as WebGPU does.
-//! - It keeps colors in straight form, and the canvas keeps them in the
-//!   curved web form. So a see-through rectangle is mixed with what is under
-//!   it in straight form. The WebGPU path mixes in the curved form, so
-//!   see-through fills look a little weaker there. That difference between
-//!   the two paths is older than this file.
+//! Colors go to the graphics card as they are, in the curved form the web
+//! uses. So a see-through rectangle is mixed with what is under it in that
+//! form, the same way the WebGPU path in a browser mixes it. Both paths
+//! give the same picture, see-through fills included.
 
 use chart_core::{Rect, Scene};
 use wasm_bindgen::{JsCast, JsValue};
@@ -169,14 +166,8 @@ impl CanvasRenderer {
         let (width, height) = (self.width as i32, self.height as i32);
         gl.bind_framebuffer(Gl::FRAMEBUFFER, Some(&picture.target));
         gl.viewport(0, 0, width, height);
-        // The hidden picture keeps colors in straight form.
         let [red, green, blue, opacity] = scene.background;
-        gl.clear_color(
-            crate::web_to_linear(red) as f32,
-            crate::web_to_linear(green) as f32,
-            crate::web_to_linear(blue) as f32,
-            opacity,
-        );
+        gl.clear_color(red, green, blue, opacity);
         gl.clear(Gl::COLOR_BUFFER_BIT);
 
         let count = scene.rects.len();
@@ -226,14 +217,8 @@ fn make_picture(gl: &Gl, width: u32, height: u32) -> Option<Picture> {
     gl.bind_texture(Gl::TEXTURE_2D, Some(&pixels));
     gl.tex_parameteri(Gl::TEXTURE_2D, Gl::TEXTURE_MIN_FILTER, Gl::NEAREST as i32);
     gl.tex_parameteri(Gl::TEXTURE_2D, Gl::TEXTURE_MAG_FILTER, Gl::NEAREST as i32);
-    // "SRGB8" means: the picture hands out and takes colors in straight form.
-    gl.tex_storage_2d(
-        Gl::TEXTURE_2D,
-        1,
-        Gl::SRGB8_ALPHA8,
-        width as i32,
-        height as i32,
-    );
+    // A plain picture: it keeps the colors as they are given.
+    gl.tex_storage_2d(Gl::TEXTURE_2D, 1, Gl::RGBA8, width as i32, height as i32);
     let target = gl.create_framebuffer()?;
     gl.bind_framebuffer(Gl::FRAMEBUFFER, Some(&target));
     gl.framebuffer_texture_2d(
