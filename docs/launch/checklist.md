@@ -18,7 +18,7 @@ Do these on the deployed site, not on a local machine.
 - [ ] The issue forms work: open one of each kind in a test and close it again.
 - [ ] Turn on **Private vulnerability reporting** (Settings → Code security), so the link in SECURITY.md works.
 - [ ] Decide on Discussions. See [`../community/discussions.md`](../community/discussions.md).
-- [ ] Open the draft issues that fit from [`../community/issue-drafts.md`](../community/issue-drafts.md), so new visitors find tasks.
+- [x] Open the draft issues that fit from [`../community/issue-drafts.md`](../community/issue-drafts.md), so new visitors find tasks. Done on 2026-12-21: seven first issues are open, #8 to #14. Four drafts still wait.
 - [ ] Write down the numbers in [`measurement.md`](measurement.md) as the baseline.
 - [ ] Ask two or three developers who do not know the project to follow the quick start while you watch. Write down each place where they stop or guess. Fix those first.
 
