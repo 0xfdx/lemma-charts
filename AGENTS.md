@@ -52,7 +52,7 @@ The rustup command installs the browser WebAssembly target once per toolchain. R
 - Saved results in `docs/benchmarks/results/` are evidence. Never edit them by hand. Add a new folder with `node benchmarks/run.mjs`, then run `node benchmarks/report.mjs <folder>` to update the tables and `docs/benchmarks/latest.json`.
 - Every public performance statement must point at a saved result and name the machine, the browser and the date. Report the jobs where another library is ahead too. Write `unsupported` for a missing feature, never zero.
 - Website pages are in `site/pages/` and are built by `site/build.mjs`. Text must be readable before WebAssembly loads. Load the chart only on pages that show one.
-- Files in `docs/launch/` and `docs/community/` are drafts. Do not post them, open issues from them or change repository settings without the maintainer's approval.
+- Files in `docs/launch/` and `docs/community/discussions.md` are drafts. Do not post them or change repository settings without the maintainer's approval. `docs/community/issue-drafts.md` lists the issues for new contributors that are open. Open more of them only when the maintainer asks, and check every fact in the text against the code first.
 - Write documentation, comments and commit messages in short sentences with plain words.
 
 ## Git and deployment

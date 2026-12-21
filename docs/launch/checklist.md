@@ -12,13 +12,13 @@ Do these on the deployed site, not on a local machine.
 - [ ] `node tools/check-links.mjs dist --external` passes on a fresh build.
 - [ ] In an empty folder: `npm init -y`, then the install line from the README, then the quick start code. A chart shows up.
 - [ ] Paste the home page address into a chat app and into the preview tools of the places you post in. The card shows the logo and the chart, also in the square crop on a phone.
-- [ ] Upload `docs/brand/social-preview.png` under **Settings → Social preview** of the repository.
+- [x] Upload `docs/brand/social-preview.png` under **Settings → Social preview** of the repository. Done on 2026-12-21.
 - [ ] The About text, the website link and the topics of the repository match the README.
 - [ ] The benchmark page shows the run you want to quote. Each number in a post is on that page.
 - [ ] The issue forms work: open one of each kind in a test and close it again.
 - [ ] Turn on **Private vulnerability reporting** (Settings → Code security), so the link in SECURITY.md works.
 - [ ] Decide on Discussions. See [`../community/discussions.md`](../community/discussions.md).
-- [x] Open the draft issues that fit from [`../community/issue-drafts.md`](../community/issue-drafts.md), so new visitors find tasks. Done on 2026-12-21: seven first issues are open, #8 to #14. Four drafts still wait.
+- [x] Open the draft issues that fit from [`../community/issue-drafts.md`](../community/issue-drafts.md), so new visitors find tasks. Done on 2026-12-21: all drafts are open as issues, #8 to #19.
 - [ ] Write down the numbers in [`measurement.md`](measurement.md) as the baseline.
 - [ ] Ask two or three developers who do not know the project to follow the quick start while you watch. Write down each place where they stop or guess. Fix those first.
 
