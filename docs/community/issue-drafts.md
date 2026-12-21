@@ -1,82 +1,34 @@
 # Draft issues for new contributors
 
-**Status: draft. Nothing here is posted.** The maintainer reads these first, changes what is wrong and then opens the ones that fit. Each draft names real files and has steps to check the work.
+Some drafts on this page are open as issues now. The others are still drafts. The maintainer reads a draft first, changes what is wrong and then opens it. Each draft names real files and has steps to check the work.
 
-Labels to create first: `good first issue`, `help wanted`, `accessibility`, `types`, `performance`, `api`.
+## Open as issues
 
----
+These were opened on 2026-12-21 with the label `good first issue`. The text now lives in the issue. Change it there.
 
-## 1. Pan and zoom the chart with the keyboard
+| Issue | What it asks for |
+| --- | --- |
+| [#8](https://github.com/0xfdx/lemma-charts/issues/8) | Add an indicator script |
+| [#9](https://github.com/0xfdx/lemma-charts/issues/9) | Give `indicators()` its full type |
+| [#10](https://github.com/0xfdx/lemma-charts/issues/10) | Give the `chartalert` event a type |
+| [#11](https://github.com/0xfdx/lemma-charts/issues/11) | Pan and zoom the chart with the keyboard |
+| [#12](https://github.com/0xfdx/lemma-charts/issues/12) | Give the line style list in the drawing settings a name |
+| [#13](https://github.com/0xfdx/lemma-charts/issues/13) | Write a comment for every member of `index.d.ts` |
+| [#14](https://github.com/0xfdx/lemma-charts/issues/14) | Let the Cmd key turn the magnet around on a Mac |
 
-Labels: `good first issue`, `accessibility`
+Issue #12 was written on that day and never was a draft here.
 
-**Today.** The arrow keys move a selected drawing. When no drawing is selected they do nothing. A person who does not use a mouse can not move the chart.
+## Still drafts
 
-**Wanted.** When the chart has focus and no drawing is selected:
-
-- Left and Right move the view by a few bars.
-- `+` and `-` zoom in and out around the middle of the chart.
-- Home goes back to the newest bars, like the Reset button.
-
-**Where.** `index.js`, the `keydown` handler in `interactions()` (near line 316). It already has the arrow keys. The engine calls to use are `engine.pan`, `engine.zoom` and `engine.reset`. Add the keys to the README part about controls.
-
-**Check.** Add a case to `tests/chart.mjs`: focus the chart, press ArrowLeft and see that `demo.viewport().right` got smaller. Press `+` and see that `barWidth` got bigger. Run `npm run build` and `node tests/chart.mjs`.
-
-**Out of scope.** New Rust code. Changes to how drawings react to keys.
+**Nothing below is posted.** These four need a word from the maintainer first, because each one changes the public API or needs measuring. The labels `performance` and `api` do not exist yet. Use `help wanted` and `enhancement` until they do.
 
 ---
 
-## 2. Give `indicators()` its full type
-
-Labels: `good first issue`, `types`
-
-**Today.** `index.d.ts` says a row of `chart.indicators()` has `id`, `name`, `script` and `inputs`. The chart really returns more: `pane`, `movable`, `place`, `places`, `x`, `y`, `settings` and `plots` (each with `name`, `line`, `color`, `css`, `width`, `value`). Next to `rows` there are also `trying`, `full` and `panes`. TypeScript users can not reach these without a cast.
-
-**Wanted.** The `Indicator` type and the return type of `indicators()` list every field, each with a one-line comment that says what it is.
-
-**Where.** `index.d.ts` (near line 59). The fields are written in `indicators_json` in `crates/chart-core/src/indicators/mod.rs`. Copy the meaning from the comments there.
-
-**Check.** In `examples/typescript`, read `chart.indicators().rows[0].plots[0].value` with no cast and run `npm run build` in that folder. It must compile in strict mode.
-
-**Out of scope.** Changing what the chart returns.
-
----
-
-## 3. Give the `chartalert` event a type
-
-Labels: `good first issue`, `types`
-
-**Today.** A price alert fires `chartalert` on `chart.element` with the message in `event.detail` (`index.js` line 64). TypeScript sees a plain `Event`, so `event.detail` is an error.
-
-**Wanted.** `chart.element.addEventListener('chartalert', event => event.detail)` compiles, and `detail` is a `string`.
-
-**Where.** `index.d.ts`. One way is a small interface for the element with typed `addEventListener` overloads. Another is a `declare global` block that adds `chartalert` to `HTMLElementEventMap`. Pick the one that does not change types for people who do not use the event, and say why in the pull request.
-
-**Check.** Add the listener to `examples/typescript/src/main.ts` and build it. Add one line about the event type to the API page of the website.
-
----
-
-## 4. Write a comment for every member of `index.d.ts`
-
-Labels: `good first issue`, `types`
-
-**Today.** Only `Candle.time` has a comment. An editor shows no help text for the options and methods.
-
-**Wanted.** Each option and each method has a short comment in plain words. Say the unit where there is one: CSS pixels, UTC milliseconds, bar index.
-
-**Where.** `index.d.ts`. The README and the API page of the website already describe each member. Use the same meaning.
-
-**Check.** Open `examples/typescript/src/main.ts` in an editor and hover over `chart.prepend`. The help text shows up. `npm run build` in that folder still passes.
-
-**Out of scope.** Changing any type.
-
----
-
-## 5. Let the host set the color of signal marks
+### 5. Let the host set the color of signal marks
 
 Labels: `help wanted`, `api`
 
-**Today.** Signal marks are drawn in `index.js` (near line 81) with a fixed color `#ffca64` and a fixed font. A host with a light theme can not change them.
+**Today.** Signal marks are drawn in `index.js` (near line 81) with a fixed color `#e6a34a` and a fixed font. A host with a light theme can not change them.
 
 **Wanted.** A way to set the color. First write in the issue which way you suggest: a new optional `signal` color in `Theme`, or an option of `createChart`. Wait for a yes from the maintainer, then build it.
 
@@ -86,7 +38,7 @@ Labels: `help wanted`, `api`
 
 ---
 
-## 6. Read candles and indicator values from code
+### 6. Read candles and indicator values from code
 
 Labels: `help wanted`, `api`
 
@@ -105,11 +57,11 @@ chart.indicatorValues(id: number, start?: number, end?: number): {name: string; 
 
 ---
 
-## 7. Make the WebAssembly file smaller still
+### 7. Make the WebAssembly file smaller still
 
 Labels: `help wanted`, `performance`
 
-**Today.** `pkg/lemma_charts_bg.wasm` is 1,551,271 bytes. With gzip it is about 545 kB, with brotli about 410 kB. It was 4,628,415 bytes before two changes: the WebGL2 path is now written by hand and no longer comes from `wgpu`, and the other crates are built for size.
+**Today.** `pkg/lemma_charts_bg.wasm` is 1,550,295 bytes. With gzip it is about 545 kB, with brotli about 410 kB. It was 4,628,415 bytes before two changes: the WebGL2 path is now written by hand and no longer comes from `wgpu`, and the other crates are built for size.
 
 **What takes the space now.** Counted for each crate, before the last tidy-up step of the build: the script engine `rhai` about 36%, `chart-core` about 18%, Rust's own `core` about 14%, `alloc` about 6%.
 
@@ -129,35 +81,7 @@ Labels: `help wanted`, `performance`
 
 ---
 
-## 8. Add an indicator script
-
-Labels: `good first issue`
-
-**Today.** There are eight built-in indicators. Each is a short Rhai script.
-
-**Wanted.** One more well-known indicator, for example a weighted moving average, Donchian channels or the Williams %R. One indicator in one pull request.
-
-**Where.** A new file in `crates/chart-core/src/indicators/scripts`, one new entry in `BUILT_IN` in `crates/chart-core/src/indicators/script.rs` (the list has a fixed length, so raise the number), the list in the README and the indicators page of the website.
-
-**Check.** A Rust test that compares a few values with numbers worked out by hand. `cargo test --locked --workspace`, then `npm run build` and add it in the playground.
-
----
-
-## 9. Let the Cmd key turn the magnet around on a Mac
-
-Labels: `good first issue`
-
-**Today.** While drawing, holding Ctrl turns the magnet around for one point. The toolbar hint says "Hold Ctrl or Cmd", and the engine comment says the same. But `index.js` only passes `e.ctrlKey` to `engine.drawing_keys`, so Cmd does nothing.
-
-**Wanted.** Cmd works like Ctrl for the magnet.
-
-**Where.** `index.js`, the two calls to `engine.drawing_keys` in `interactions()` (in the `pointerdown` and `pointermove` handlers). Pass `e.ctrlKey || e.metaKey`.
-
-**Check.** In `tests/chart.mjs`, place a trend line point with the Meta key held and the magnet off. The saved price of that point must be a high, low, open or close of the candle under it. Run `npm run build` and `node tests/chart.mjs`.
-
----
-
-## 10. Use less memory while a big history loads
+### 10. Use less memory while a big history loads
 
 Labels: `help wanted`, `performance`
 
