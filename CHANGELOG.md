@@ -6,7 +6,9 @@ The package is on the npm registry since version 0.1.0. The package file on GitH
 
 ## Unreleased
 
-Nothing yet.
+### Fixed
+
+- The WebAssembly file no longer holds folder names of the machine that built it.
 
 ## 0.2.0 - 2026-12-21
 

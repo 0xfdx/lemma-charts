@@ -49,6 +49,8 @@ Do these in order. Stop at the first step that fails.
    ```
 
    Keep the copy. It is the file that gets published. Do not build again after this step.
+
+   Always build with `npm run build`. It keeps the folder names of your machine out of the WebAssembly file. Those names hold your user name, and a published file can not be changed later. The check after the build stops with an error when a folder of your machine is still inside.
 6. Open the playground from that build on a phone and on a desktop browser.
 7. Log in and publish the file. npm asks for your second sign-in step. Keep the `./` in front of the file name. Without it npm can take the name for an address on GitHub.
 

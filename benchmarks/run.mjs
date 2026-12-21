@@ -15,6 +15,7 @@ import {cpus, totalmem, platform, release, arch, homedir} from 'node:os';
 import {fileURLToPath} from 'node:url';
 import {join, resolve} from 'node:path';
 import {serve} from './server.mjs';
+import {WASM_PACK_ARGS} from '../tools/build.mjs';
 import {chromePath, launchArgs, withBrowser, timeout, openPage, picture, pageJob} from './lib/chrome.mjs';
 import {summarize, toCsv} from './lib/summarize.mjs';
 
@@ -280,7 +281,7 @@ async function environment(opt, base, jobs, trials) {
       rustc: quiet('rustc', ['--version']) ?? quiet(join(homedir(), '.cargo', 'bin', 'rustc'), ['--version'])
     },
     lemmaBuild: {
-      command: rootPackage.scripts.build,
+      command: 'wasm-pack ' + WASM_PACK_ARGS.join(' '),
       cargoProfile: await cargoProfile(),
       wasmBytes: wasm.size,
       forcedWebGL2: opt.webgl
