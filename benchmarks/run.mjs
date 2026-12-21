@@ -207,6 +207,21 @@ async function startupJob(opt, base, job) {
 
 // ---- Facts about this computer and this run ----
 
+/** The release settings of Cargo.toml in one line. They are read from the file, so this text is never out of date. */
+async function cargoProfile() {
+  const parts = [];
+  let section = '';
+  for (const line of (await readFile(join(root, 'Cargo.toml'), 'utf8')).split('\n')) {
+    const head = line.match(/^\[(.+)\]$/);
+    if (head) { section = head[1]; continue; }
+    const pair = line.match(/^([a-z-]+)\s*=\s*"?([^"#]+?)"?\s*(#.*)?$/);
+    if (!pair || !section.startsWith('profile.release')) continue;
+    const crate = section.replace(/^profile\.release(\.package\.)?/, '');
+    parts.push(`${crate ? crate + ' ' : ''}${pair[1]} ${pair[2]}`);
+  }
+  return 'release: ' + parts.join(', ');
+}
+
 function quiet(command, args) {
   try { return execFileSync(command, args, {encoding: 'utf8', cwd: root, stdio: ['ignore', 'pipe', 'ignore']}).trim(); }
   catch { return null; }
@@ -266,7 +281,7 @@ async function environment(opt, base, jobs, trials) {
     },
     lemmaBuild: {
       command: rootPackage.scripts.build,
-      cargoProfile: 'release: opt-level 3, lto on, codegen-units 1',
+      cargoProfile: await cargoProfile(),
       wasmBytes: wasm.size,
       forcedWebGL2: opt.webgl
     },
