@@ -1,87 +1,103 @@
 // Per-instance shadow root keeps the drawing rail and its SVG templates isolated.
+// The colors are the same ones the engine draws the chart with
+// (crates/chart-core/src/scene.rs): violet for what you press and what is
+// picked, red for delete, amber for a warning. The two fonts are used when
+// the page has them. The library does not load a font by itself.
 const markup = `<style>
-:host{--edge:#323b4c;--panel:#161e2a;--soft:#bdc9d8;--ink:#f3f6fc;--raised:#2a3649;--accent:#51dec3;--accent-text:#51dec3;--time-axis:25px;position:absolute;inset:0;pointer-events:none;font:13px system-ui;color:var(--ink)}
+:host{--ground:#0b0a14;--panel:#100e1c;--card:#141324;--raised:#191830;--edge:#272446;--edge-strong:#3a3566;--ink:#f2f0ff;--soft:#a9a5c8;--accent:#7b6cf6;--accent-deep:#6f5ff5;--accent-soft:rgba(123,108,246,.16);--accent-text:#9b90fb;--down:#f0485f;--warn:#e6a34a;--sans:"Plus Jakarta Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;--bar:48px;--time-axis:25px;position:absolute;inset:0;pointer-events:none;font:500 13px/1.4 var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-button,input,select,textarea{font:inherit;color:inherit;background:var(--raised);border:1px solid var(--edge);border-radius:5px;padding:6px;min-height:29px}
-button{cursor:pointer;border:none;background:transparent;white-space:nowrap}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:8px;background:transparent;padding:0 10px;min-height:32px;white-space:nowrap}
 button:hover,button[aria-expanded=true]{background:var(--raised)}
-button[aria-pressed=true]{color:var(--accent);background:#203d41}
+button[aria-pressed=true]{color:var(--accent-text);background:var(--accent-soft)}
 button:disabled{opacity:.35;cursor:default}
+input,select,textarea{min-height:34px;padding:0 10px;border:1px solid var(--edge);border-radius:8px;background:var(--ground)}
+input:hover,select:hover,textarea:hover{border-color:var(--edge-strong)}
+input[type=checkbox]{min-height:0;width:16px;height:16px;padding:0;accent-color:var(--accent-deep)}
+input[type=color]{flex:none;width:40px;padding:3px;cursor:pointer}
+:where(button,input,select,textarea,summary):focus-visible{outline:2px solid var(--accent-text);outline-offset:2px}
+svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+svg .dot{fill:currentColor;stroke:none}
 header,#draw-tools,#panel,#hint{pointer-events:auto}
-header{height:40px;display:flex;align-items:center;gap:3px;background:#101620;border-bottom:1px solid var(--edge);padding:0 7px;overflow-x:auto;scrollbar-width:thin}
-header span{display:flex}
-header>button{border-left:1px solid var(--edge)}
-#panel{position:absolute;z-index:6;left:66px;top:46px;max-height:calc(100% - 54px);width:min(340px,100% - 74px);background:var(--panel);border:1px solid var(--edge);border-radius:9px;box-shadow:0 8px 22px #0007;padding:7px;overflow:auto;overscroll-behavior:contain}
-#panel.wide{left:7px;width:min(430px,100% - 14px)}
-#panel button{display:flex;align-items:center;gap:9px;min-height:34px;text-align:left}
+/* The bar over the chart. A group holds choices of one kind: the picked one is violet. */
+header{height:var(--bar);display:flex;align-items:center;gap:8px;padding:0 8px;background:var(--panel);border-bottom:1px solid var(--edge);overflow-x:auto;scrollbar-width:none}
+header::-webkit-scrollbar{display:none}
+.group{flex:none;display:flex;gap:2px;padding:2px;border:1px solid var(--edge);border-radius:10px;background:var(--ground)}
+.group button{display:grid;place-items:center;min-width:36px;min-height:0;height:28px;padding:0 9px;border-radius:7px;color:var(--soft)}
+.group button:hover{color:var(--ink)}
+.group button[aria-pressed=true]{color:#fff;background:var(--accent-deep)}
+.plain{flex:none;display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px;border:1px solid var(--edge);border-radius:10px}
+.plain svg{width:16px;height:16px;color:var(--soft)}
+.plain:hover,.plain[aria-expanded=true]{border-color:var(--edge-strong)}
+select{appearance:none;-webkit-appearance:none;padding-right:30px;cursor:pointer;background:var(--ground) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23a9a5c8' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 4.5 3 3 3-3'/%3E%3C/svg%3E") no-repeat right 10px center/12px}
+#compact{display:none;flex:none;height:34px;padding-left:12px;border-radius:10px}
+/* The window for lists and settings. */
+#panel{position:absolute;z-index:6;left:62px;top:calc(var(--bar) + 8px);max-height:calc(100% - var(--bar) - 16px);width:min(340px,100% - 70px);padding:8px;border:1px solid var(--edge);border-radius:14px;background:var(--card);box-shadow:0 18px 48px rgba(0,0,0,.5);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--edge) transparent}
+#panel.wide{left:8px;width:min(430px,100% - 16px)}
+#panel button{display:flex;align-items:center;gap:10px;min-height:36px;text-align:left}
 #panel>button{width:100%}
-#panel svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.3}
-#panel svg .dot{fill:currentColor;stroke:none}
-#panel section{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+#panel section{display:flex;align-items:center;gap:2px;flex-wrap:wrap}
 #panel section>:first-child{flex:1;min-width:0;white-space:normal;overflow-wrap:anywhere}
-#panel strong{display:block;padding:6px;color:var(--accent)}
-#panel label{display:flex;align-items:center;gap:6px;margin:5px}
-#panel input:not([type=checkbox]),textarea{flex:1;min-width:0}
-textarea{width:100%;font:12px/1.5 monospace;resize:vertical}
-summary{cursor:pointer;padding:6px}details section label{min-width:0;max-width:32%}details section input[type=color]{width:36px}#panel small{color:var(--soft);padding:0 6px}
-#hint{position:absolute;top:76px;left:76px;max-width:calc(100% - 100px);background:var(--panel);padding:6px;border-radius:6px;pointer-events:none}
-  #draw-tools {
-    position: absolute; z-index: 4; left: 8px; top: 52px;
-    display: flex; flex-direction: column; align-items: stretch; gap: 3px;
-    max-height: calc(100% - var(--time-axis) - 68px);
-    padding: 3px; border: 1px solid var(--edge); border-radius: 9px;
-    background: var(--panel);
-    background: color-mix(in srgb, var(--panel) 94%, transparent);
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
-    backdrop-filter: blur(8px);
-  }
-  #draw-tools button, #draw-settings .row button {
-    flex: none; display: grid; place-items: center; width: 34px; height: 34px; padding: 0;
-    border: 0; border-radius: 6px; background: transparent; color: var(--soft);
-  }
-  #draw-tools #draw-tools-toggle { width: 38px; height: 38px; color: var(--ink); }
-  #draw-tools #draw-tools-toggle[aria-expanded="true"] { background: var(--raised); color: var(--accent-text); }
-  #draw-tools #draw-tools-toggle[aria-pressed="true"] { box-shadow: inset 3px 0 0 var(--accent); }
-  #draw-tools-body {
-    min-height: 0; overflow-y: auto; overflow-x: hidden;
-    display: flex; flex-direction: column; align-items: center; gap: 1px;
-    padding-top: 3px; border-top: 1px solid var(--edge);
-    scrollbar-width: thin;
-  }
-  #draw-tools-body[hidden] { display: none; }
-  #draw-tools svg, #draw-settings svg, #draw-list svg, #draw-all svg {
-    flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.3;
-    stroke-linecap: round; stroke-linejoin: round;
-  }
-  #draw-tools svg .dot, #draw-settings svg .dot, #draw-list svg .dot, #draw-all svg .dot { fill: currentColor; stroke: none; }
-  /* A group of tools: the button shows the tool used last. The narrow
-     arrow next to it opens the list of all tools of the group. */
-  #draw-groups { display: flex; flex-direction: column; align-items: center; gap: 1px; }
-  #draw-tools .tool-group { flex: none; display: flex; }
-  #draw-tools .tool-group > [data-draw] { border-radius: 6px 0 0 6px; }
-  #draw-tools .tool-group > .more { width: 14px; border-radius: 0 6px 6px 0; }
-  #draw-tools .tool-group > .more svg { width: 8px; height: 8px; stroke-width: 1.2; }
-  #draw-tools .tool-group > .more[aria-expanded="true"] { background: var(--raised); color: var(--ink); }
-#draw-tools{top:84px;max-height:calc(100% - 116px)}
-#draw-tools button[aria-pressed=true]{color:var(--accent);background:#203d41}
-#draw-tools button:hover{background:var(--raised)}
-#draw-tools .gap{flex:none;width:24px;height:1px;background:var(--edge);margin:4px 0}
-#draw-tools-body{overscroll-behavior:contain}
-#compact{display:none}
-#notice{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);background:var(--panel);border:1px solid var(--accent);padding:8px 14px;border-radius:8px}
-#draw-tools .tool-group>.more svg{transform:rotate(90deg)}
+#panel section>button~button{color:var(--soft);font-size:12px}
+#panel section>button~button:hover{color:var(--ink)}
+#panel .head{position:sticky;top:-8px;z-index:1;margin:-8px -8px 4px;padding:8px 8px 8px 16px;background:var(--card);border-bottom:1px solid var(--edge)}
+#panel strong{display:block;font-size:14px;font-weight:600}
+#panel .head button{width:32px;min-height:32px;padding:0;justify-content:center;color:var(--soft)}
+#panel label{display:flex;align-items:center;gap:10px;min-height:36px;margin:4px 8px;color:var(--soft)}
+#panel label>input:not([type=checkbox],[type=color]){flex:1;min-width:0;color:var(--ink)}
+#panel label>input[type=number]{flex:none;width:96px;margin-left:auto;font-family:var(--mono);font-size:12px}
+#panel label>input[type=checkbox],#panel label>input[type=color]{margin-left:auto}
+#panel>select{width:calc(100% - 16px);margin:4px 8px}
+#panel small{display:block;padding:6px 8px 4px;color:var(--soft);font-size:12px}
+#panel small:empty{display:none}
+#panel .primary{justify-content:center;width:calc(100% - 16px);margin:8px 8px 4px;border-radius:999px;color:#fff;background:var(--accent-deep);font-weight:600}
+#panel .primary:hover{background:var(--accent)}
+#panel .danger{justify-content:center;color:var(--down)}
+#panel .danger:hover{background:rgba(240,72,95,.12);color:var(--down)}
+textarea{display:block;width:calc(100% - 16px);margin:4px 8px;padding:10px;font:12px/1.6 var(--mono);resize:vertical;tab-size:2}
+details{margin:4px 0}
+summary{cursor:pointer;margin:0 8px;padding:8px 0;color:var(--soft)}
+details section{margin:0 8px}
+details section label{min-width:0;max-width:32%;margin:2px 0!important}
+details section input[type=number]{width:72px!important}
+#hint{position:absolute;top:calc(var(--bar) + 44px);left:64px;max-width:calc(100% - 88px);padding:7px 12px;border:1px solid var(--edge);border-radius:10px;background:var(--card);color:var(--soft);font-size:12px;pointer-events:none}
+#notice{position:absolute;bottom:38px;left:50%;transform:translateX(-50%);max-width:calc(100% - 32px);padding:10px 16px;border:1px solid var(--edge);border-left:3px solid var(--warn);border-radius:12px;background:var(--card);box-shadow:0 12px 32px rgba(0,0,0,.45)}
+/* The drawing tools: a narrow rail at the left edge. It starts closed. */
+#draw-tools{position:absolute;z-index:4;left:8px;top:calc(var(--bar) + 44px);display:flex;flex-direction:column;align-items:stretch;gap:3px;max-height:calc(100% - var(--bar) - 76px);padding:3px;border:1px solid var(--edge);border-radius:12px;background:var(--panel);background:color-mix(in srgb,var(--panel) 94%,transparent);box-shadow:0 8px 22px rgba(0,0,0,.32);backdrop-filter:blur(8px)}
+#draw-tools button{flex:none;display:grid;place-items:center;width:34px;height:34px;min-height:0;padding:0;border-radius:8px;color:var(--soft)}
+#draw-tools button:hover{color:var(--ink);background:var(--raised)}
+#draw-tools button[aria-pressed=true]{color:var(--accent-text);background:var(--accent-soft)}
+#draw-tools #draw-tools-toggle{width:38px;height:38px;border-radius:9px;color:var(--ink)}
+#draw-tools #draw-tools-toggle[aria-expanded=true]{color:var(--accent-text);background:var(--raised)}
+#draw-tools #draw-tools-toggle[aria-pressed=true]{color:#fff;background:var(--accent-deep)}
+#draw-tools-body{display:flex;flex-direction:column;align-items:center;gap:1px;min-height:0;padding-top:3px;border-top:1px solid var(--edge);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+/* A group of tools: the button shows the tool used last. The narrow
+   arrow next to it opens the list of all tools of the group. */
+#draw-groups{display:flex;flex-direction:column;align-items:center;gap:1px}
+#draw-tools .tool-group{flex:none;display:flex}
+#draw-tools .tool-group>[data-draw]{border-radius:8px 0 0 8px}
+#draw-tools .tool-group>.more{width:14px;border-radius:0 8px 8px 0}
+#draw-tools .tool-group>.more svg{width:8px;height:8px;stroke-width:1.2;transform:rotate(90deg)}
+#draw-tools .tool-group>.more[aria-expanded=true]{color:var(--ink);background:var(--raised)}
+#draw-tools .gap{flex:none;width:24px;height:1px;margin:4px 0;background:var(--edge)}
 @container (max-width:630px){
- #periods{display:none}#compact{display:block;min-width:58px}
- header{font-size:12px;gap:1px;padding:0 2px}header button{padding:6px 4px}
+ #periods{display:none}#compact{display:block}
+ header{gap:5px;padding:0 6px}
+ .group button{height:32px;min-width:40px}
+ .plain{gap:6px;padding:0 9px}
  #draw-tools button{height:40px;width:38px}
  #draw-tools .tool-group>.more{width:22px}
- #panel{left:78px;width:calc(100% - 84px)}
+ #panel{left:60px;width:calc(100% - 68px)}
+ #hint{left:60px}
+}
+@container (max-width:370px){
+ .plain span{display:none}
 }
 </style>
-<header><span id="periods"></span><select id="compact" aria-label="Timeframe"></select>
-<button id="auto" aria-label="Auto scroll">Auto scroll</button><button id="shift" aria-label="Chart shift">Chart shift</button>
-<button id="studies">Indicators</button><button id="scripts">Rhai</button></header>
+<header><span id="periods" class="group" role="group" aria-label="Timeframe"></span><select id="compact" aria-label="Timeframe"></select>
+<span class="group" role="group" aria-label="Scrolling"><button type="button" id="auto" aria-label="Auto scroll" title="Auto scroll: keep the newest candle in view"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2.5 9h9M8.3 5.5 11.8 9l-3.5 3.500M15 3.500v11"/></svg></button><button type="button" id="shift" aria-label="Chart shift" title="Chart shift: leave room to the right of the newest candle"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 10.500v4M6.3 8v6.500M9.6 5.500v9"/><path d="M14.8 3.500v11" stroke-dasharray="1.6 2.2"/></svg></button></span>
+<button type="button" id="studies" class="plain" aria-label="Indicators"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2.5 13 6.2 8.500l3.3 3 6-7.2"/></svg><span>Indicators</span></button><button type="button" id="scripts" class="plain" aria-label="Scripts" title="Write an indicator in the Rhai script language"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M6.3 5.5 2.8 9l3.5 3.500M11.7 5.5 15.2 9l-3.5 3.5"/></svg><span>Scripts</span></button></header>
 <span id="notice" role="status" hidden></span><section id="panel" hidden></section><span id="hint" role="status" hidden></span>
   <div id="draw-tools" role="toolbar" aria-label="Drawing tools" data-expanded="false">
     <button type="button" id="draw-tools-toggle" aria-expanded="false" aria-controls="draw-tools-body" aria-pressed="false" aria-label="Show drawing tools" title="Show drawing tools"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m3.2 14.8.9-3.5 7.5-7.5 2.6 2.6-7.5 7.5-3.5.9Z"/><path d="m10.7 4.7 2.6 2.6M3.9 11.7l2.4 2.4"/></svg></button>
@@ -181,6 +197,7 @@ summary{cursor:pointer;padding:6px}details section label{min-width:0;max-width:3
   <template id="draw-icon-71"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2.5 15.5 6 12M6 12V5h9.5v7Z"/><path d="M8.5 8.5h4.5"/></svg></template>
   <template id="draw-icon-72"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 16V2.5M4.5 3l9 3.5-9 3.5"/></svg></template>
   <template id="draw-icon-73"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2.5 12.5C4.5 2 8 2 9 9s4.5 7 6.5-3.5"/><circle class="dot" cx="2.5" cy="12.5" r="1.2"/><circle class="dot" cx="15.5" cy="5.5" r="1.2"/></svg></template>
+  <template id="draw-icon-close"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m5 5 8 8M13 5l-8 8"/></svg></template>
   <template id="draw-icon-more"><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M1.5 5.2 4 2.8l2.5 2.4"/></svg></template>
 `;
 
@@ -190,11 +207,12 @@ export function mountControls(host, chart, engine, signal) {
   const get = id => ui.getElementById(id);
   const rail = id => get('draw-'+id);
   const panel = get('panel');
-  const button = (label, action) => {
+  const button = (label, action, kind) => {
     const el = document.createElement('button');
     el.type = 'button';
     el.textContent = label;
     el.onclick = action;
+    if (kind) el.className = kind;
     return el;
   };
   const icon = id => rail('icon-'+id).content.firstElementChild.cloneNode(true);
@@ -215,9 +233,12 @@ export function mountControls(host, chart, engine, signal) {
     panel.classList.toggle('wide',wide);
     panel.scrollTop = 0;
     const row = document.createElement('section');
+    row.className = 'head';
     const heading = document.createElement('strong');
     heading.textContent = title;
-    const dismiss = button('×',close);
+    const dismiss = button('',close);
+    dismiss.append(icon('close'));
+    dismiss.title = 'Close';
     dismiss.setAttribute('aria-label','Close');
     row.append(heading,dismiss);
     panel.append(row);
@@ -372,7 +393,7 @@ export function mountControls(host, chart, engine, signal) {
         return;
       }
       close(); chart.invalidate();
-    }),button('Delete',()=>{chart.removeSelected();close();}));
+    },'primary'),button('Delete',()=>{chart.removeSelected();close();},'danger'));
   }
   function studies() {
     open(get('studies'),'Indicators and signals',true);
@@ -390,7 +411,7 @@ export function mountControls(host, chart, engine, signal) {
         panel.append(button('Apply',()=>{
           if (chart.setInputs(item.id,inputs.map(el=>el.valueAsNumber))) close();
           else msg.textContent='Check the input ranges.';
-        }));
+        },'primary'));
       }),button('Remove',()=>{chart.removeIndicator(item.id);studies();}));
       panel.append(row);
     }
@@ -424,7 +445,7 @@ export function mountControls(host, chart, engine, signal) {
         if (!chart.indicators().rows.some(i=>i.script===key) && chart.addIndicator(key)==null) throw Error('Remove a study first.');
         close();
       } catch(e) {msg.textContent=String(e);}
-    }));
+    },'primary'));
   }
   get('studies').onclick=()=>owner===get('studies')?close():studies();
   get('scripts').onclick=()=>owner===get('scripts')?close():editor();

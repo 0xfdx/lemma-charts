@@ -42,7 +42,7 @@ const OVERLAY_SHARE: f64 = 0.25;
 /// Empty room over and under the lines of a pane, in layout pixels.
 const PANE_PAD: f64 = 8.0;
 /// How strong the color of a bar of an indicator is next to the ground.
-const BAR_STRENGTH: f32 = 0.55;
+const BAR_STRENGTH: f32 = 0.38;
 
 /// Where the names start, and how far apart two names are, in layout pixels.
 const NAME_LEFT: f64 = 12.0;

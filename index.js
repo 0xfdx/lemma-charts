@@ -33,8 +33,8 @@ export async function createChart(container, options = {}) {
   wrapper.style.cssText='position:relative;width:100%;height:100%;container-type:inline-size';
   wrapper.append(root);
   if(controls) {
-    root.style.height='calc(100% - 40px)';
-    root.style.top='40px';
+    root.style.height='calc(100% - 48px)';
+    root.style.top='48px';
   }
   root.tabIndex = 0;
   root.setAttribute('aria-label', options.label ?? 'Candlestick chart');
@@ -73,12 +73,12 @@ export async function createChart(container, options = {}) {
       ctx.rect(0,0,v.width,v.height);
       ctx.clip();
       const marks=chart.signals(Math.max(0,Math.floor(v.right-v.width/v.barWidth)),Math.max(0,Math.ceil(v.right)));
-      ctx.font='11px system-ui';
+      ctx.font='500 11px "Plus Jakarta Sans",ui-sans-serif,system-ui,sans-serif';
       let edge=-Infinity;
       for(const mark of marks){
         const x=chart.timeToX(mark.time), y=chart.priceToY(mark.price);
         if(x==null)continue;
-        ctx.fillStyle='#ffca64';
+        ctx.fillStyle='#e6a34a';
         ctx.beginPath();ctx.arc(x,y,3.5,0,Math.PI*2);ctx.fill();
         if(x>edge){
           ctx.fillText(mark.label,x+4,y-8);
@@ -233,6 +233,8 @@ export async function createChart(container, options = {}) {
     resize();
     observer.observe(root);
     window.addEventListener('resize', resize, {signal:lifetime.signal});
+    // The text on the chart uses fonts of the page. When the page gets a font, draw again with it.
+    document.fonts?.addEventListener('loadingdone', resize, {signal:lifetime.signal});
     interactions(root, engine, () => scale, lifetime.signal, invalidate);
     if (options.theme) chart.setTheme(options.theme);
     if (options.data) chart.setData(options.data);
