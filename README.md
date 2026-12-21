@@ -96,21 +96,21 @@ The pictures are real screenshots. `node tools/screenshots.mjs` makes them again
 
 ## Measured performance
 
-Lemma Charts was measured next to [Lightweight Charts](https://github.com/tradingview/lightweight-charts) 5.4.0 and [Apache ECharts](https://github.com/apache/echarts) 6.1.0 on the same made-up candles. These are middle values of five trials on one laptop (Apple M1 Pro, Chrome 159, 20 December 2026).
+Lemma Charts was measured next to [Lightweight Charts](https://github.com/tradingview/lightweight-charts) 5.4.0 and [Apache ECharts](https://github.com/apache/echarts) 6.1.0 on the same made-up candles. These are middle values of five trials on one laptop (Apple M1 Pro, Chrome 159, 21 December 2026).
 
 | Job | Lemma Charts | Lightweight Charts | Apache ECharts |
 | --- | ---: | ---: | ---: |
-| First picture of 1,000,000 candles, newest 200 on screen | **150 ms** | 1,043 ms | 1,016 ms |
-| First picture with all 1,000,000 candles on screen | **133 ms** | 894 ms ¹ | 6,533 ms |
-| Pan and zoom 1,000,000 candles: dropped frames in 12 seconds | **0** | 56 ¹ | **0** ² |
-| Pan and zoom: main-thread time of the slowest 1 in 100 steps | **3.4 ms** | 51 ms ¹ | 14 ms |
-| Memory for 1,000,000 candles (growth of the page processes) | **218 MB** | 575 MB | 454 MB |
-| Download on a first visit, with gzip | 1,607 kB | **62 kB** | 362 kB |
+| First picture of 1,000,000 candles, newest 200 on screen | **150 ms** | 1,095 ms | 1,017 ms |
+| First picture with all 1,000,000 candles on screen | **145 ms** | 1,026 ms ¹ | 6,500 ms |
+| Pan and zoom 1,000,000 candles: dropped frames in 12 seconds | **0** | 60 ¹ | **0** ² |
+| Pan and zoom: main-thread time of the slowest 1 in 100 steps | **2.8 ms** | 51 ms ¹ | 15 ms |
+| Memory for 1,000,000 candles (growth of the page processes) | **200 MB** | 561 MB | 400 MB |
+| Download on a first visit, with gzip | 568 kB | **62 kB** | 362 kB |
 
 ¹ With its "dense" setup. With default settings Lightweight Charts stops zooming out at two bars for each pixel, so it can not show a million bars at once.
 ² ECharts draws big data in pieces. About half of its frames on this path were shown before all pieces were drawn.
 
-**Where Lemma Charts is behind:** the download is about 26 times larger than Lightweight Charts, because it ships a WebAssembly engine. Its WebAssembly memory also does not shrink after a chart is destroyed. For a small chart on a page that must load fast, a smaller library is the better choice today.
+**Where Lemma Charts is behind:** the download is about 9 times larger than Lightweight Charts, because it ships a WebAssembly engine. Its WebAssembly memory also does not shrink after a chart is destroyed. For a small chart on a page that must load fast, a smaller library is the better choice today.
 
 Every number above is in the [benchmark report](docs/benchmarks/README.md), with the method, the raw results of all 355 trials, screenshots of what each library drew, and a list of what the numbers can not tell you. One command runs it again on your machine. The [benchmark page](https://0xfdx.github.io/lemma-charts/benchmarks/) shows the same results as charts.
 

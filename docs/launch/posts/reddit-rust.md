@@ -12,8 +12,8 @@
 
 Each one can be checked in the code.
 
-- **Three crates.** `chart-core` holds all chart logic and has two dependencies, `bytemuck` and `rhai`. It has no browser code, so its tests are plain `cargo test`. `chart-render` draws with `wgpu`. `chart-web` is a thin `wasm-bindgen` layer.
-- **A scene is only rectangles.** For each frame the core builds a `Vec` of colored rectangles and a `Vec` of text labels. Candles, grid dots, indicator lines and drawings all become rectangles. The renderer draws them with one instanced draw call. The shader is 55 lines of WGSL.
+- **Three crates.** `chart-core` holds all chart logic and has two dependencies, `bytemuck` and `rhai`. It has no browser code, so its tests are plain `cargo test`. `chart-render` draws WebGPU with `wgpu` and WebGL2 with a small path written by hand. `chart-web` is a thin `wasm-bindgen` layer.
+- **A scene is only rectangles.** For each frame the core builds a `Vec` of colored rectangles and a `Vec` of text labels. Candles, grid dots, indicator lines and drawings all become rectangles. The renderer draws them with one instanced draw call. The shader is 55 lines of WGSL, with a GLSL twin for WebGL2.
 - **Text is not drawn on the graphics card.** The browser writes it on a second canvas on top.
 - **The engine runs natively.** `cargo run -p lemma-chart-core --example svg_chart` writes a chart as an SVG file.
 - **Levels of joined bars.** Above the raw bars, each level joins two bars of the level below. Zoomed out, the chart draws from the lowest level whose bars are wide enough to see.
@@ -26,11 +26,11 @@ Each one can be checked in the code.
 From the saved run named in [`pitch.md`](../pitch.md). Always say the machine and link to the benchmark page.
 
 - First picture of 1,000,000 candles: 150 ms. Lightweight Charts and ECharts: about 1 second.
-- Pan and zoom over 1,000,000 candles: no dropped frames, 3.4 ms main-thread time for the slowest 1 in 100 steps.
+- Pan and zoom over 1,000,000 candles: no dropped frames, 2.8 ms main-thread time for the slowest 1 in 100 steps.
 
 ## Weak spots to name yourself
 
-- The `.wasm` file is 4.6 MB, or 1.6 MB with gzip. What takes the space has not been measured yet.
+- The `.wasm` file is 1.5 MB, or 0.55 MB with gzip. The script engine is the biggest part of it, about a third.
 - WebAssembly memory does not shrink after a chart is destroyed. A million bars leave about 158 MB in use.
 - Candlesticks only. Version 0.1.0. Not on crates.io or npm.
 
@@ -41,7 +41,7 @@ From the saved run named in [`pitch.md`](../pitch.md). Always say the machine an
 
 ## Help you can ask for
 
-- Advice on making a wgpu web build smaller.
+- Advice on making Rhai smaller in a web build.
 - A read-only API for candles and indicator values.
 - More indicator scripts.
 

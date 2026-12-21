@@ -30,9 +30,9 @@ It depends on the job, so here is what was measured, on one laptop:
 
 The numbers, the method and the limits are on the [benchmark page](https://0xfdx.github.io/lemma-charts/benchmarks/). Please run it on your machine and tell me if you get something else.
 
-## The download is big. Why?
+## The download is bigger than other chart libraries. Why?
 
-Yes. The WebAssembly file is about 4.6 MB, and about 1.6 MB when the server sends it with gzip. It holds the chart engine, a script engine for indicators and the graphics layer for both WebGPU and WebGL2. Making it smaller is the first item on the [roadmap](../../ROADMAP.md). If your page must load fast on a slow phone and needs only a simple chart, a smaller library is the better choice today.
+Yes. A first visit downloads about 570 kB with gzip. Most of that is the WebAssembly file: about 1.5 MB, and about 0.55 MB when the server sends it with gzip. It holds the chart engine and a script engine for indicators. It was three times this size at first. Making it smaller still is on the [roadmap](../../ROADMAP.md). If your page must load fast on a slow phone and needs only a simple chart, a smaller library is the better choice today.
 
 ## Why Rust and WebAssembly?
 

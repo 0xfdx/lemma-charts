@@ -9,19 +9,19 @@ This page says how Lemma Charts was measured next to two other chart libraries, 
 <!-- results:start -->
 ## Results of the newest saved run
 
-**Run:** [`2026-12-20-apple-m1-pro`](results/2026-12-20-apple-m1-pro/) · 2026-12-20 · commit `8f45a35cbe58`
+**Run:** [`2026-12-21-apple-m1-pro`](results/2026-12-21-apple-m1-pro/) · 2026-12-21 · commit `2f1beb05751a`
 
 | | |
 | --- | --- |
-| Computer | Apple M1 Pro, 10 cores, 16 GB, macOS 27.2.1, on AC Power |
+| Computer | Apple M1 Pro, 10 cores, 16 GB, macOS 27.2.1, on Battery Power |
 | Browser | Chrome 159.0.8154.110, headless |
 | Graphics | ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version), WebGPU available |
 | Screen | 1200 by 600 CSS pixels, 1 real pixel for each CSS pixel, a frame every 16.67 ms |
 | Versions | lightweight-charts 5.4.0, echarts 6.1.0, Node v20.19.3, rustc 1.100.0 |
-| Lemma Charts build | `release: opt-level 3, lto on, codegen-units 1`, WebAssembly file 4,628,415 bytes |
-| Trials | 5 for each setup, seed 1, a new browser for every trial, 29.9 minutes in all |
+| Lemma Charts build | `release: opt-level z, lto true, codegen-units 1, lemma-chart-core opt-level 3, lemma-chart-render opt-level 3, lemma-chart-web opt-level 3`, WebAssembly file 1,551,271 bytes |
+| Trials | 5 for each setup, seed 1, a new browser for every trial, 30.6 minutes in all |
 
-Each cell is the middle value of the trials. Lower is better unless the column says otherwise. "–" means there is no number. All raw numbers are in [`raw.json`](results/2026-12-20-apple-m1-pro/raw.json) and [`summary.csv`](results/2026-12-20-apple-m1-pro/summary.csv).
+Each cell is the middle value of the trials. Lower is better unless the column says otherwise. "–" means there is no number. All raw numbers are in [`raw.json`](results/2026-12-21-apple-m1-pro/raw.json) and [`summary.csv`](results/2026-12-21-apple-m1-pro/summary.csv).
 
 ### First picture
 
@@ -29,13 +29,13 @@ Milliseconds from handing over the data to the picture on screen.
 
 | Setup | 10,000 candles, newest 200 | 10,000, all bars | 100,000 candles, newest 200 | 100,000, all bars | 1,000,000 candles, newest 200 | 1,000,000, all bars |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Lemma Charts | 34 | 33 | 33 | 33 | 150 | 133 |
-| Lemma Charts (WebGL2) | – | – | – | – | 150 | 150 |
-| Lemma Charts (packed input) | 34 | 33 | 33 | 33 | 84 | 83 |
-| Lightweight Charts | 38 | 42[^1] | 106 | 119[^2] | 1,043 | 979[^2] |
-| Lightweight Charts (dense) | – | 41 | – | 101 | – | 894 |
-| Lightweight Charts (dense, precomputed) | – | – | – | – | – | 924 |
-| Apache ECharts | 51 | 100 | 133 | 683 | 1,016 | 6,533 |
+| Lemma Charts | 34 | 34 | 33 | 33 | 150 | 145 |
+| Lemma Charts (WebGL2) | – | – | – | – | 149 | 150 |
+| Lemma Charts (packed input) | 33 | 33 | 33 | 33 | 84 | 84 |
+| Lightweight Charts | 40 | 41[^1] | 117 | 115[^2] | 1,095 | 1,061[^2] |
+| Lightweight Charts (dense) | – | 41 | – | 110 | – | 1,026 |
+| Lightweight Charts (dense, precomputed) | – | – | – | – | – | 979 |
+| Apache ECharts | 51 | 101 | 133 | 683 | 1,017 | 6,500 |
 
 ### Pan and zoom
 
@@ -43,20 +43,20 @@ Milliseconds from handing over the data to the picture on screen.
 
 | Setup | Frames a second (higher is better) | Dropped frames | Main-thread ms for a step, middle | 95 of 100 under | 99 of 100 under | Slowest | Unfinished frames | Showed all bars |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Lemma Charts | 60.0 | 0 | 1.6 | 2.6 | 3.4 | 5.3 | 0 | yes |
-| Lemma Charts (WebGL2) | 60.0 | 0 | 1.7 | 2.1 | 3.2 | 4.0 | 0 | yes |
-| Lightweight Charts | 60.0 | 0 | 2.4 | 6.0 | 6.5 | 13 | 0 | no[^3] |
-| Lightweight Charts (dense) | 55.3 | 56 | 2.8 | 8.6 | 51 | 354 | 0 | yes |
-| Lightweight Charts (dense, precomputed) | 56.6 | 41 | 2.9 | 8.7 | 39 | 261 | 0 | yes |
-| Apache ECharts | 60.0 | 0 | 6.6 | 9.3 | 14 | 16 | 365 | yes |
+| Lemma Charts | 60.0 | 0 | 1.6 | 1.9 | 2.8 | 4.7 | 0 | yes |
+| Lemma Charts (WebGL2) | 60.0 | 0 | 1.4 | 1.9 | 2.8 | 3.9 | 0 | yes |
+| Lightweight Charts | 60.0 | 0 | 2.4 | 6.0 | 6.3 | 17 | 0 | no[^3] |
+| Lightweight Charts (dense) | 55.0 | 60 | 2.9 | 8.9 | 51 | 394 | 0 | yes |
+| Lightweight Charts (dense, precomputed) | 56.7 | 40 | 2.9 | 8.6 | 40 | 268 | 0 | yes |
+| Apache ECharts | 60.0 | 0 | 6.7 | 9.4 | 15 | 16 | 365 | yes |
 
 The same path with two real pixels for each CSS pixel, as on most laptops and phones:
 
 | Setup | Frames a second (higher is better) | Dropped frames | Main-thread ms for a step, middle | 95 of 100 under | 99 of 100 under | Slowest | Unfinished frames | Showed all bars |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Lemma Charts | 60.0 | 0 | 1.6 | 2.0 | 3.4 | 4.5 | 0 | yes |
-| Lightweight Charts (dense) | 55.1 | 59 | 3.3 | 9.1 | 51 | 361 | 0 | yes |
-| Apache ECharts | 60.0 | 0 | 6.7 | 9.3 | 14 | 16 | 365 | yes |
+| Lemma Charts | 60.0 | 0 | 1.6 | 1.9 | 3.3 | 5.4 | 0 | yes |
+| Lightweight Charts (dense) | 55.3 | 57 | 3.4 | 9.0 | 49 | 355 | 0 | yes |
+| Apache ECharts | 60.0 | 0 | 6.7 | 9.5 | 14 | 17 | 365 | yes |
 
 ### Live updates
 
@@ -64,12 +64,12 @@ The same path with two real pixels for each CSS pixel, as on most laptops and ph
 
 | Setup | Prices a second sent | Prices a second that went in (higher is better) | Missed | Age of the newest price when a frame is shown, ms | 95 of 100 under | Frames a second (higher is better) | Long tasks (over 50 ms) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Lemma Charts | 100 | 100.1 | 0 | 6.7 | 13 | 60.0 | 0 |
-| Lightweight Charts | 100 | 100.0 | 0 | 26 | 36 | 48.3 | 9 |
-| Apache ECharts | 100 | 99.4 | 3 | 63 | 86 | 22.8 | 136 |
-| Lemma Charts | 1,000 | 999.7 | 2 | 2.7 | 4.9 | 60.0 | 0 |
-| Lightweight Charts | 1,000 | 383.9 | 6,157 | 3,125 | 5,881 | 31.7 | 0 |
-| Apache ECharts | 1,000 | 992.7 | 34 | 61 | 78 | 23.0 | 141 |
+| Lemma Charts | 100 | 100.1 | 0 | 6.6 | 13 | 60.0 | 0 |
+| Lightweight Charts | 100 | 99.9 | 1 | 25 | 36 | 50.1 | 14 |
+| Apache ECharts | 100 | 99.4 | 5 | 63 | 82 | 23.2 | 136 |
+| Lemma Charts | 1,000 | 999.6 | 2 | 2.6 | 4.8 | 60.0 | 0 |
+| Lightweight Charts | 1,000 | 388.0 | 6,112 | 3,137 | 5,850 | 31.6 | 0 |
+| Apache ECharts | 1,000 | 993.9 | 18 | 61 | 77 | 23.4 | 140 |
 
 Lemma Charts builds candles from single prices itself. For the other two, host code written for this benchmark builds the candle.
 
@@ -79,15 +79,15 @@ Lemma Charts builds candles from single prices itself. For the other two, host c
 
 | Setup | Indicator | Who does the math | Add it | One new candle, middle | One new candle, 95 of 100 under |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Lemma Charts | EMA | the library | 28 | 1.8 | 2.3 |
-| Lightweight Charts | EMA | host code of this benchmark | 71 | 41 | 69 |
-| Apache ECharts | EMA | host code of this benchmark | 119 | 126 | 148 |
-| Lemma Charts | RSI | the library | 40 | 1.7 | 2.3 |
-| Lightweight Charts | RSI | host code of this benchmark | 71 | 42 | 66 |
-| Apache ECharts | RSI | host code of this benchmark | 123 | 123 | 141 |
-| Lemma Charts | SMA | the library | 28 | 1.8 | 2.1 |
-| Lightweight Charts | SMA | host code of this benchmark | 76 | 41 | 77 |
-| Apache ECharts | SMA | host code of this benchmark | 114 | 123 | 141 |
+| Lemma Charts | EMA | the library | 21 | 1.8 | 2.1 |
+| Lightweight Charts | EMA | host code of this benchmark | 76 | 42 | 76 |
+| Apache ECharts | EMA | host code of this benchmark | 121 | 128 | 141 |
+| Lemma Charts | RSI | the library | 33 | 1.8 | 2.2 |
+| Lightweight Charts | RSI | host code of this benchmark | 76 | 42 | 77 |
+| Apache ECharts | RSI | host code of this benchmark | 122 | 122 | 146 |
+| Lemma Charts | SMA | the library | 21 | 1.8 | 2.1 |
+| Lightweight Charts | SMA | host code of this benchmark | 83 | 42 | 76 |
+| Apache ECharts | SMA | host code of this benchmark | 125 | 129 | 145 |
 
 ### Drawings
 
@@ -95,9 +95,9 @@ Lemma Charts builds candles from single prices itself. For the other two, host c
 
 | Setup | What is drawn | Add all | Draw again | Pan: frames a second (higher is better) | Pan: ms for a step | Select one with a click |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Lemma Charts | drawings the user can select and move | 19 | 9.4 | 60.0 | 8.7 | 9.7 |
+| Lemma Charts | drawings the user can select and move | 19 | 9.3 | 60.0 | 8.8 | 9.0 |
 | Lightweight Charts | no built-in drawing objects | not supported | – | – | – | – |
-| Apache ECharts | fixed mark lines | 99 | 13 | 60.0 | 13 | not supported |
+| Apache ECharts | fixed mark lines | 88 | 14 | 60.0 | 14 | not supported |
 
 ### Memory
 
@@ -105,14 +105,14 @@ Megabytes. "Growth" is the size with the chart filled minus the size before. The
 
 | Setup | Candles | JavaScript heap growth | WebAssembly memory | Page processes growth | Highest page processes growth while loading | Graphics process growth | JavaScript heap after destroy, growth | Page processes after destroy, growth |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Lemma Charts | 100,000 | 1.0 | 17.3 | 62.4 | 62.4 | 7.6 | 1.6 | 65.0 |
-| Lemma Charts (packed input) | 100,000 | 1.0 | 17.3 | 59.8 | 59.8 | 7.6 | 1.6 | 62.4 |
-| Lightweight Charts | 100,000 | 53.7 | – | 91.7 | 115.6 | 2.8 | 1.6 | 40.8 |
-| Apache ECharts | 100,000 | 41.5 | – | 71.3 | 98.4 | 0.2 | 1.8 | 33.4 |
-| Lemma Charts | 1,000,000 | 1.0 | 158.0 | 218.1 | 315.5 | 7.3 | 1.6 | 220.7 |
-| Lemma Charts (packed input) | 1,000,000 | 1.0 | 158.0 | 200.0 | 212.8 | 7.5 | 1.6 | 202.7 |
-| Lightweight Charts | 1,000,000 | 525.2 | – | 574.6 | 685.2 | -13.0 | 1.6 | 48.5 |
-| Apache ECharts | 1,000,000 | 393.8 | – | 454.2 | 624.3 | -6.6 | 1.8 | 10.8 |
+| Lemma Charts | 100,000 | 0.8 | 16.9 | 52.3 | 52.3 | 7.4 | 1.5 | 54.9 |
+| Lemma Charts (packed input) | 100,000 | 0.8 | 16.9 | 48.6 | 48.6 | 7.6 | 1.5 | 44.9 |
+| Lightweight Charts | 100,000 | 53.7 | – | 90.8 | 143.1 | 1.5 | 1.6 | 23.5 |
+| Apache ECharts | 100,000 | 41.5 | – | 70.6 | 88.7 | 0.5 | 1.8 | 32.8 |
+| Lemma Charts | 1,000,000 | 0.8 | 157.7 | 200.1 | 397.9 | 0.7 | 1.5 | 151.9 |
+| Lemma Charts (packed input) | 1,000,000 | 0.8 | 157.7 | 188.1 | 188.5 | 7.6 | 1.5 | 190.7 |
+| Lightweight Charts | 1,000,000 | 525.2 | – | 561.2 | 687.5 | -15.5 | 1.6 | 23.0 |
+| Apache ECharts | 1,000,000 | 393.8 | – | 400.2 | 588.2 | -14.3 | 1.8 | 6.8 |
 
 A small minus number is noise: the browser gave some memory back while the test ran.
 
@@ -122,12 +122,12 @@ One page that loads the library and draws 1,000 candles. The server is on the sa
 
 | Setup | Cache | Bytes over the network (gzip) | Size unpacked | Files | Library loaded, ms | Chart made, ms | First picture, ms | Compile the WebAssembly file, ms |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Lemma Charts | empty | 1,607 kB | 4,703 kB | 4 | 23 | 56 | 79 | 4.1 |
-| Lightweight Charts | empty | 62 kB | 195 kB | 1 | 25 | 29 | 66 | – |
-| Apache ECharts | empty | 362 kB | 1,095 kB | 1 | 48 | 50 | 90 | – |
-| Lemma Charts | filled | 0 kB | 4,703 kB | 4 | 25 | 54 | 77 | 4.1 |
-| Lightweight Charts | filled | 0 kB | 195 kB | 1 | 22 | 26 | 64 | – |
-| Apache ECharts | filled | 0 kB | 1,095 kB | 1 | 56 | 57 | 98 | – |
+| Lemma Charts | empty | 568 kB | 1,656 kB | 4 | 37 | 55 | 74 | 1.9 |
+| Lightweight Charts | empty | 62 kB | 195 kB | 1 | 24 | 28 | 68 | – |
+| Apache ECharts | empty | 362 kB | 1,095 kB | 1 | 56 | 58 | 104 | – |
+| Lemma Charts | filled | 0 kB | 1,656 kB | 4 | 21 | 45 | 66 | 2.0 |
+| Lightweight Charts | filled | 0 kB | 195 kB | 1 | 25 | 29 | 68 | – |
+| Apache ECharts | filled | 0 kB | 1,095 kB | 1 | 63 | 64 | 105 | – |
 
 The times count from the start of the page load.
 

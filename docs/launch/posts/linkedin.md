@@ -21,7 +21,7 @@ All chart logic is one Rust library. In the browser it runs as WebAssembly. The 
 Each indicator is a short script. A user can open one, change it and see the result at once, with no build step. Scripts are shut in tightly: they get the price data and nothing else.
 
 **3. Measure, then say what you found, also where you lose.**
-I wrote a benchmark that compares the library with two well-known ones on the same data. It saves all raw numbers so anyone can check them. On my laptop, a million candles show up in about 150 ms, several times faster than the other two. But the download is about 26 times bigger than the smallest of them. Both facts are on the same page.
+I wrote a benchmark that compares the library with two well-known ones on the same data. It saves all raw numbers so anyone can check them. On my laptop, a million candles show up in about 150 ms, several times faster than the other two. But the download is about 9 times bigger than the smallest of them. Both facts are on the same page.
 
 The trade-off is clear: this library is for apps that need drawing tools, custom indicators and long price histories. For a small simple chart, a smaller library is the better choice, and I say so in the README.
 

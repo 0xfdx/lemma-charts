@@ -22,7 +22,7 @@ These are the next things to work on. Each one comes from a gap that was measure
 
 | What | Why | Size |
 | --- | --- | --- |
-| A smaller WebAssembly file | The file is 4.6 MB (1.6 MB when sent with gzip). The other libraries in the benchmark send far less. See the start-up numbers in the benchmark. | Large |
+| A still smaller WebAssembly file | The file is 1.5 MB (0.55 MB when sent with gzip). That is a third of what it was, but the other libraries in the benchmark still send less. The script engine is now the biggest part. See the start-up numbers in the benchmark. | Medium |
 | Less memory while a big history loads | Loading 1,000,000 candles leaves about 158 MB of WebAssembly memory in use, about three times what the candles need. The memory is not given back after the chart is destroyed. | Medium |
 | Read candles and indicator values from code | A host can not ask the chart for the candle at an index or for the values of an indicator line. The benchmark had to use a work-around. | Medium |
 | A release on the npm registry | Today the package is a file on GitHub Pages that follows `main`. A real release gives fixed version numbers. The maintainer must approve it first. | Medium |

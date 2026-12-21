@@ -105,26 +105,27 @@ chart.indicatorValues(id: number, start?: number, end?: number): {name: string; 
 
 ---
 
-## 7. Make the WebAssembly file smaller
+## 7. Make the WebAssembly file smaller still
 
 Labels: `help wanted`, `performance`
 
-**Today.** `pkg/lemma_charts_bg.wasm` is 4,627,746 bytes. With gzip it is about 1.6 MB, with brotli about 1.1 MB. In the benchmark the first load of Lemma Charts sends about 26 times more bytes than Lightweight Charts.
+**Today.** `pkg/lemma_charts_bg.wasm` is 1,551,271 bytes. With gzip it is about 545 kB, with brotli about 410 kB. It was 4,628,415 bytes before two changes: the WebGL2 path is now written by hand and no longer comes from `wgpu`, and the other crates are built for size.
+
+**What takes the space now.** Counted for each crate, before the last tidy-up step of the build: the script engine `rhai` about 36%, `chart-core` about 18%, Rust's own `core` about 14%, `alloc` about 6%.
 
 **Wanted.** A smaller file with the same features and no clear loss of speed. Share numbers for each step you try.
 
 **Ideas to measure.**
 
-- Find what takes the space with `twiggy top pkg/lemma_charts_bg.wasm`.
-- Try `opt-level = "s"` or `"z"` for the web build only, and compare speed with `node benchmarks/run.mjs --quick`.
-- Check the `wasm-opt` flags that `wasm-pack` uses.
-- Check which features of `wgpu`, `rhai` and `serde_json` are compiled in. The WGSL shader is fixed, so maybe it can be checked at build time.
+- The script engine starts with every built-in function of Rhai (`Engine::new()`). Indicator scripts use few of them. Try `Engine::new_raw()` with only the packages that are needed. Say which script functions go away.
+- Check which features of `serde_json` are compiled in.
+- Look at the biggest functions of `chart-core` and see if they can share code.
 
-**Where.** `Cargo.toml` (`[profile.release]`), `crates/chart-web/Cargo.toml`, `crates/chart-render/Cargo.toml`, the `build` script in `package.json`.
+**Where.** `crates/chart-core/src/indicators/script.rs` (`engine_for`), `crates/chart-core/Cargo.toml`, `Cargo.toml` (`[profile.release]`).
 
-**Check.** `npm run build`, `npm test`, then the quick benchmark before and after. Put the file sizes (raw, gzip, brotli) and the benchmark summary in the pull request.
+**Check.** `npm run build`, `npm test`, `node tools/size-report.mjs`, then the quick benchmark before and after. `npm run site` fails when the file is over its size limit. When you win space, lower that limit in `tools/site.mjs`. Put the file sizes (raw, gzip, brotli) and the benchmark summary in the pull request.
 
-**Out of scope.** Dropping WebGL2 or the script engine.
+**Out of scope.** Dropping WebGL2 or the script engine. Turning the `webgl` feature of `wgpu` back on.
 
 ---
 

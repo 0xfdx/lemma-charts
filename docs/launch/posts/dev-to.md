@@ -46,7 +46,7 @@ What it cost: every feature needs a thin bridge function for JavaScript. I keep 
 
 ### 2. Everything is a rectangle
 
-A candle is two rectangles. A grid line is a row of small ones. An indicator line and a trend line are many thin ones. So the graphics side has one job: draw a list of rectangles. It does that with one draw call, using wgpu. The shader is 55 lines.
+A candle is two rectangles. A grid line is a row of small ones. An indicator line and a trend line are many thin ones. So the graphics side has one job: draw a list of rectangles. It does that with one draw call. WebGPU goes through wgpu. WebGL2 is a small path written by hand. The shader is 55 lines.
 
 Text is the exception. The browser is good at text, so the engine only says where each label goes and the browser writes it on a second canvas on top.
 
@@ -76,7 +76,7 @@ The script language is [Rhai](https://rhai.rs/). A script can not reach the netw
 
 ### What it cost overall
 
-The WebAssembly file is 4.6 MB, or 1.6 MB when the server sends it with gzip. That is about 26 times the size of Lightweight Charts. For a small chart on a page that must load fast, that is the wrong trade. Making it smaller is the first thing on the [roadmap](https://github.com/0xfdx/lemma-charts/blob/main/ROADMAP.md).
+The WebAssembly file is 1.5 MB, or 0.55 MB when the server sends it with gzip. With the JavaScript around it, a first visit downloads about 570 kB. That is about 9 times the size of Lightweight Charts. For a small chart on a page that must load fast, that is the wrong trade. Making it smaller still is on the [roadmap](https://github.com/0xfdx/lemma-charts/blob/main/ROADMAP.md).
 
 *[One thing that surprised you, or one thing you would do in another way next time.]*
 

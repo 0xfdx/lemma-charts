@@ -21,6 +21,7 @@ There is no tagged release yet. The package on GitHub Pages is built from the `m
 
 ### Changed
 
+- The WebAssembly file is a third of its old size: 1.5 MB, down from 4.6 MB. With gzip it is 0.55 MB, down from 1.6 MB. The chart draws the same picture as before, on WebGPU and on WebGL2.
 - The README starts with a short example and moves the build steps for contributors lower down.
 - The local playground now opens at `/playground/`. The home page of the website is at `/`.
 

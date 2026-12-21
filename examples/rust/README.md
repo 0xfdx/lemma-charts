@@ -38,7 +38,7 @@ scene.rects;            // colored rectangles, in pixels
 scene.labels;           // texts with a position and a kind
 ```
 
-Whoever holds the scene decides how to put it on screen. The example writes SVG. In the browser, `chart-render` sends the rectangles to the graphics card with `wgpu`, and `chart-web` writes the labels on a canvas.
+Whoever holds the scene decides how to put it on screen. The example writes SVG. In the browser, `chart-render` sends the rectangles to the graphics card, and `chart-web` writes the labels on a canvas.
 
 Because the engine has no browser code, its tests are normal Rust tests:
 
@@ -51,7 +51,7 @@ cargo test -p lemma-chart-core
 | Crate | Job |
 | --- | --- |
 | `crates/chart-core` | The engine. Plain Rust. |
-| `crates/chart-render` | Draws a scene on the graphics card with `wgpu`: WebGPU, or WebGL2. |
+| `crates/chart-render` | Draws a scene on the graphics card: WebGPU with `wgpu`, or WebGL2 with a small path written by hand. |
 | `crates/chart-web` | Makes the engine callable from JavaScript with `wasm-bindgen`. |
 
 Build the WebAssembly file and its JavaScript glue:

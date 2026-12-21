@@ -42,11 +42,11 @@ All from the saved run [`2026-12-20-apple-m1-pro`](../benchmarks/results/2026-12
 
 | Job | Lemma Charts | Lightweight Charts 5.4.0 | Apache ECharts 6.1.0 |
 | --- | ---: | ---: | ---: |
-| First picture of 1,000,000 candles, newest 200 on screen | 150 ms | 1,043 ms | 1,016 ms |
-| First picture with all 1,000,000 candles on screen | 133 ms | 894 ms (dense setup) | 6,533 ms |
-| Pan and zoom 1,000,000 candles, dropped frames in 12 s | 0 | 56 (dense setup) | 0, but about half the frames not fully drawn |
-| Memory for 1,000,000 candles | 218 MB | 575 MB | 454 MB |
-| Download on a first visit, gzip | 1,607 kB | 62 kB | 362 kB |
+| First picture of 1,000,000 candles, newest 200 on screen | 150 ms | 1,095 ms | 1,017 ms |
+| First picture with all 1,000,000 candles on screen | 145 ms | 1,026 ms (dense setup) | 6,500 ms |
+| Pan and zoom 1,000,000 candles, dropped frames in 12 s | 0 | 60 (dense setup) | 0, but about half the frames not fully drawn |
+| Memory for 1,000,000 candles | 200 MB | 561 MB | 400 MB |
+| Download on a first visit, gzip | 568 kB | 62 kB | 362 kB |
 
 If you run the benchmark again, change the numbers here and in every post before you use them.
 
@@ -54,7 +54,7 @@ If you run the benchmark again, change the numbers here and in every post before
 
 People trust a project more when it names its own limits. Say these before someone else does.
 
-- **The download is big:** about 1.6 MB with gzip, about 26 times Lightweight Charts.
+- **The download is bigger than the others:** about 570 kB with gzip, about 9 times Lightweight Charts.
 - **It is new:** version 0.1.0, one maintainer, not on the npm registry yet.
 - **Candlesticks only.** No line or area view, no log scale, times in UTC only.
 - **Measured on one laptop.** No real phones, no Firefox or Safari numbers yet.

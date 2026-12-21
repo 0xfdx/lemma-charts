@@ -44,7 +44,7 @@ Attach: a clip of the script editor.
 
 ## Post 5: the honest one
 
-> What Lemma Charts is bad at today: download size. About 1.6 MB with gzip, because it ships a WebAssembly engine.
+> What Lemma Charts is bad at today: download size. About 570 kB with gzip, because it ships a WebAssembly engine.
 >
 > If you need a small simple chart, use Lightweight Charts.
 > If you need drawing tools, scripts and a long history, try this.
