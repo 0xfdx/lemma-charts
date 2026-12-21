@@ -131,3 +131,52 @@ try {
     await page.close();
   }
 } finally { server.close(); await browser.close(); }
+
+// ---- WebGPU and WebGL2 must draw the same picture ----
+// Each of the two has its own shader file in crates/chart-render/src. A plain
+// candle chart has no see-through shapes, so both must give the very same pixels.
+// This needs a browser with WebGPU. The run above draws on the CPU, where Chrome
+// has none, so this part starts Chrome again without that setting.
+{
+  const browser = await chromium.launch({executablePath});
+  const server = serve();
+  try {
+    await once(server,'listening');
+    const page = await browser.newPage({viewport:{width:700,height:900}, deviceScaleFactor:2});
+    const errors = [];
+    page.on('pageerror',e=>{console.error(e); errors.push(e.message);});
+    await page.goto('http://127.0.0.1:'+server.address().port+'/playground/?webgl');
+    await page.waitForFunction(()=>window.demo?.viewport().count===91000,null,{timeout:12000});
+    const paths = await page.evaluate(async()=>{
+      const {createChart}=await import('/index.js');
+      demo.destroy();
+      document.body.innerHTML='<div id="first" style="width:600px;height:400px"></div><div id="second" style="width:600px;height:400px"></div>';
+      // Made-up candles from a fixed rule, so both charts get the same numbers on every run.
+      const data=Array.from({length:400},(_,i)=>{
+        const open=100+Math.sin(i/9)*8+Math.sin(i/2.3)*2, close=100+Math.sin((i+1)/9)*8+Math.sin((i+1)/2.3)*2;
+        return {time:1700000000000+i*60000, open, close, high:Math.max(open,close)+1+Math.sin(i)*0.7, low:Math.min(open,close)-1-Math.cos(i)*0.7, volume:500+Math.sin(i/5)*300};
+      });
+      const used=[];
+      for (const [id,forceWebGL] of [['first',false],['second',true]]) {
+        const root=document.getElementById(id);
+        await createChart(root,{forceWebGL,controls:false,reducedMotion:true,autoScroll:false,data});
+        const [shapes,text,overlay]=root.querySelectorAll('canvas');
+        // Compare only the shapes. The text is drawn by the browser the same way for both.
+        text.style.visibility=overlay.style.visibility='hidden';
+        // A canvas that draws with WebGL2 hands back that same drawing. A WebGPU canvas hands back nothing.
+        used.push(shapes.getContext('webgl2')?'WebGL2':'WebGPU');
+      }
+      await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(done,200))));
+      return used;
+    });
+    assert.deepEqual(errors,[]);
+    assert.equal(paths[1],'WebGL2');
+    if (paths[0]!=='WebGPU') console.log('Same picture on WebGPU and WebGL2: skipped, this browser has no WebGPU');
+    else {
+      const [first,second] = [await page.locator('#first').screenshot(), await page.locator('#second').screenshot()];
+      assert.ok(first.length>2000,'the chart drew something');
+      assert.ok(first.equals(second),'WebGPU and WebGL2 drew different pictures of the same plain chart');
+      console.log('Same picture on WebGPU and WebGL2: passed');
+    }
+  } finally { server.close(); await browser.close(); }
+}

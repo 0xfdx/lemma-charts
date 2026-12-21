@@ -1,8 +1,11 @@
 //! Draws a scene on the graphics card.
 //!
 //! This crate uses `wgpu`, a library that talks to the graphics card. In a
-//! browser it uses WebGPU, or WebGL2 on older browsers. On a desktop it uses
-//! the graphics system of that computer.
+//! browser `wgpu` draws with WebGPU. On a desktop it uses the graphics system
+//! of that computer.
+//!
+//! Browsers with no WebGPU draw with WebGL2. That path is in [`webgl2`]. It
+//! is written by hand and does not use `wgpu`, to keep the browser file small.
 //!
 //! Everything in a scene is a filled rectangle. All rectangles of one frame
 //! are sent to the card in one go and drawn with one draw call.
@@ -11,6 +14,9 @@ use bytemuck::{Pod, Zeroable};
 use chart_core::{Color, Rect, Scene};
 
 pub use wgpu;
+
+#[cfg(target_arch = "wasm32")]
+pub mod webgl2;
 
 const SHADER: &str = include_str!("rects.wgsl");
 
@@ -24,7 +30,7 @@ struct Globals {
 }
 
 /// Web colors are stored in a curved form. Some targets want the straight form.
-fn web_to_linear(c: f32) -> f64 {
+pub(crate) fn web_to_linear(c: f32) -> f64 {
     let c = c as f64;
     if c <= 0.04045 {
         c / 12.92
@@ -252,7 +258,7 @@ impl<'window> SurfaceRenderer<'window> {
             .await
             .map_err(|e| format!("no usable graphics adapter: {e}"))?;
 
-        // Ask only for what the oldest target (WebGL2) can do, so the same code runs everywhere.
+        // Ask only for what a small graphics card can do, so the same code runs everywhere.
         let (device, queue) = adapter
             .request_device(&wgpu::DeviceDescriptor {
                 label: Some("lemma-charts"),

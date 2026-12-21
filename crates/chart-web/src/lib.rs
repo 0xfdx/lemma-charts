@@ -6,6 +6,7 @@ use chart_core::{
     drawings::{DrawingKind, TOOL_GROUPS},
 };
 use chart_render::SurfaceRenderer;
+use chart_render::webgl2::CanvasRenderer;
 use wasm_bindgen::{JsCast, prelude::*};
 mod drawings_file;
 use web_sys::{CanvasRenderingContext2d, HtmlCanvasElement};
@@ -77,13 +78,38 @@ fn error(text: impl AsRef<str>) -> JsValue {
     JsValue::from_str(text.as_ref())
 }
 
+/// What draws the rectangles of a chart into its canvas.
+enum Screen {
+    /// The browser has WebGPU.
+    WebGpu(SurfaceRenderer<'static>),
+    /// The browser has no WebGPU, or the page asked for WebGL2.
+    WebGl2(CanvasRenderer),
+}
+
+impl Screen {
+    fn resize(&mut self, width: u32, height: u32) {
+        match self {
+            Screen::WebGpu(renderer) => renderer.resize(width, height),
+            Screen::WebGl2(renderer) => renderer.resize(width, height),
+        }
+    }
+
+    /// Draw `scene` and show it. Returns false if the frame must be tried again.
+    fn render(&mut self, scene: &Scene) -> bool {
+        match self {
+            Screen::WebGpu(renderer) => renderer.render(scene),
+            Screen::WebGl2(renderer) => renderer.render(scene),
+        }
+    }
+}
+
 /// One chart on a web page.
 #[wasm_bindgen]
 pub struct CandleChart {
     chart: Chart,
     frames: Timeframes,
     scene: Scene,
-    renderer: SurfaceRenderer<'static>,
+    renderer: Screen,
     text: CanvasRenderingContext2d,
     frames_drawn: u32,
 }
@@ -105,18 +131,21 @@ impl CandleChart {
         console_error_panic_hook::set_once();
 
         let (width, height) = (shapes_canvas.width().max(1), shapes_canvas.height().max(1));
-        let mut options = wgpu::InstanceDescriptor::new_without_display_handle();
-        if force_webgl {
-            options.backends = wgpu::Backends::GL;
-        }
-        // This picks WebGPU when the browser has it, and WebGL2 when it does not.
-        let instance = wgpu::util::new_instance_with_webgpu_detection(options).await;
-        let surface = instance
-            .create_surface(wgpu::SurfaceTarget::Canvas(shapes_canvas))
-            .map_err(|e| error(format!("could not draw into the canvas: {e}")))?;
-        let renderer = SurfaceRenderer::new(&instance, surface, width, height)
-            .await
-            .map_err(error)?;
+        // WebGPU when the browser has it, and WebGL2 when it does not.
+        let renderer = if !force_webgl && wgpu::util::is_browser_webgpu_supported().await {
+            let instance =
+                wgpu::Instance::new(wgpu::InstanceDescriptor::new_without_display_handle());
+            let surface = instance
+                .create_surface(wgpu::SurfaceTarget::Canvas(shapes_canvas))
+                .map_err(|e| error(format!("could not draw into the canvas: {e}")))?;
+            Screen::WebGpu(
+                SurfaceRenderer::new(&instance, surface, width, height)
+                    .await
+                    .map_err(error)?,
+            )
+        } else {
+            Screen::WebGl2(CanvasRenderer::new(&shapes_canvas, width, height).map_err(error)?)
+        };
 
         let text = text_canvas
             .get_context("2d")?
