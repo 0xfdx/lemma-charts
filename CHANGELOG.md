@@ -2,9 +2,13 @@
 
 Changes that a user of the library can notice are listed here, newest first. The layout follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The version numbers follow the rules in [docs/VERSIONING.md](docs/VERSIONING.md).
 
-Version 0.1.0 is the first release on the npm registry. The package file on GitHub Pages is built from the `main` branch, so it can be newer than the newest release.
+The package is on the npm registry since version 0.1.0. The package file on GitHub Pages is built from the `main` branch, so it can be newer than the newest release.
 
 ## Unreleased
+
+Nothing yet.
+
+## 0.2.0 - 2026-12-21
 
 A new look. Your code does not need a change.
 

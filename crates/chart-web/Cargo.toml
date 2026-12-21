@@ -13,8 +13,8 @@ crate-type = ["cdylib", "rlib"]
 [target.'cfg(target_arch = "wasm32")'.dependencies]
 js-sys = "0.3.107"
 serde_json = { version = "1", features = ["float_roundtrip"] }
-chart-core = { package = "lemma-chart-core", version = "0.1.0", path = "../chart-core" }
-chart-render = { package = "lemma-chart-render", version = "0.1.0", path = "../chart-render" }
+chart-core = { package = "lemma-chart-core", path = "../chart-core" }
+chart-render = { package = "lemma-chart-render", path = "../chart-render" }
 console_error_panic_hook = "0.1.7"
 wasm-bindgen = "0.2.130"
 wasm-bindgen-futures = "0.4.80"
