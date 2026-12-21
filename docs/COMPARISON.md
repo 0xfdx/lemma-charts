@@ -8,7 +8,7 @@ This page puts Lemma Charts next to three other open-source chart libraries that
 | --- | --- | --- | --- | --- |
 | Version looked at | this repository, 0.1.0 | 5.4.0 (9 Dec 2026) | 6.1.0 (19 May 2026) | 10.1.1 (16 Nov 2026) |
 | What it is | A financial chart library | A financial chart library | A general chart library with a candlestick type | A financial chart library |
-| License | MIT | Apache-2.0, and you must show a notice and a link to TradingView [¹](#notes) | Apache-2.0 | Apache-2.0 |
+| License | Apache-2.0 | Apache-2.0, and you must show a notice and a link to TradingView [¹](#notes) | Apache-2.0 | Apache-2.0 |
 | How it draws | WebGPU, or WebGL2 | Canvas 2D [²](#notes) | Canvas 2D or SVG [³](#notes) | Canvas 2D [⁴](#notes) |
 | Candlesticks | Built in | [Built in](https://tradingview.github.io/lightweight-charts/docs/series-types#candlestick) | [Built in](https://echarts.apache.org/en/option.html#series-candlestick) | [Built in](https://klinecharts.com/en-US/guide/styles) |
 | Update the newest candle | Built in: `update` | [Built in](https://tradingview.github.io/lightweight-charts/docs/api/interfaces/ISeriesApi#update): `series.update` | Call [`setOption`](https://echarts.apache.org/handbook/en/how-to/data/dynamic-data/) again with the data | [Built in](https://klinecharts.com/en-US/guide/data-integration): data loader |

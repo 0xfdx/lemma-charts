@@ -118,7 +118,7 @@ ${page.head ?? ''}</head>
 ${body}
 </div></main>
 <footer class="foot"><div class="foot-in">
-  <span>Lemma Charts is open source under the <a href="${REPO}/blob/main/LICENSE">MIT license</a>.</span>
+  <span>Lemma Charts is open source under the <a href="${REPO}/blob/main/LICENSE">Apache 2.0 license</a>.</span>
   <a href="${REPO}">Source on GitHub</a>
   <a href="${REPO}/issues">Report a problem</a>
   <a href="${REPO}/blob/main/CONTRIBUTING.md">Contribute</a>

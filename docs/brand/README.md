@@ -28,6 +28,6 @@ The script draws the pictures with Chrome. The preview card uses `docs/playgroun
 
 ## License
 
-The logo and these pictures were made for this project and are under the same [MIT license](../../LICENSE) as the code.
+The logo and these pictures were made for this project and are under the same [Apache 2.0 license](../../LICENSE) as the code.
 
 No font file is part of the repository. The SVG logos hold the name as plain text in a common font stack (Helvetica Neue, Helvetica, Arial). The PNG pictures are drawn with the same stack on the machine that runs the script.

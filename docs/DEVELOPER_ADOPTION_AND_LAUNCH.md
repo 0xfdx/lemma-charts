@@ -20,7 +20,7 @@ Lead with a working example. A developer can stream OHLCV candles, annotate the 
 
 | Area | Baseline to preserve |
 | --- | --- |
-| Engine | MIT license, Rust, WASM, wgpu, WebGPU and WebGL2 fallback. |
+| Engine | Apache 2.0 license, Rust, WASM, wgpu, WebGPU and WebGL2 fallback. |
 | Browser API | JavaScript ES module, TypeScript definitions, historical candles, ticks, source adapters, plugins and overlays. |
 | Interaction | Desktop and touch navigation, six default intervals for one-minute data, draggable scroll markers, expandable toolbar with 73 tools, drawing JSON import and export. |
 | Studies | Eight built-in indicators, two signal examples, Rhai editor and signal markers. Scripts do not execute trades. |

@@ -16,7 +16,7 @@ Link to https://0xfdx.github.io/lemma-charts/ so people can try it at once. Show
 
 Write them in your own words and in your own order. Leave out what you do not care about.
 
-- You are the author. It is MIT licensed and free. No company is behind it.
+- You are the author. It is under the Apache 2.0 license and free. No company is behind it.
 - What it is: a candlestick chart library for the browser. The host app brings the data.
 - Why you built it. Only you know this. People will ask.
 - What is in it: 73 drawing tools with save and load, eight indicators, user scripts in Rhai, timeframes built from loaded bars.

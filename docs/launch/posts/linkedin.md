@@ -25,7 +25,7 @@ I wrote a benchmark that compares the library with two well-known ones on the sa
 
 The trade-off is clear: this library is for apps that need drawing tools, custom indicators and long price histories. For a small simple chart, a smaller library is the better choice, and I say so in the README.
 
-It is free, MIT licensed and has no company behind it. It does not connect to any broker or exchange. Your app brings the data.
+It is free, under the Apache 2.0 license, and has no company behind it. It does not connect to any broker or exchange. Your app brings the data.
 
 Try it: https://0xfdx.github.io/lemma-charts/
 Source: https://github.com/0xfdx/lemma-charts

@@ -15,6 +15,7 @@
     "index.js",
     "controls.js",
     "index.d.ts",
+    "NOTICE",
     "pkg/*.js",
     "pkg/*.wasm",
     "pkg/*.d.ts"
@@ -36,7 +37,7 @@
     "playwright-core": "^1.58.2",
     "wasm-pack": "^0.15.1"
   },
-  "license": "MIT",
+  "license": "Apache-2.0",
   "homepage": "https://0xfdx.github.io/lemma-charts/",
   "repository": {
     "type": "git",

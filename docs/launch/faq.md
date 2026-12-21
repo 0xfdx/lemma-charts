@@ -74,7 +74,7 @@ It is version 0.1.0. The JavaScript API can still change before 1.0, and the [ve
 
 ## What is the license? Do I have to show a logo?
 
-MIT. No logo and no link is required.
+Apache 2.0. No logo and no link is required. If you pass the library on to others, keep its `LICENSE` and `NOTICE` files with it.
 
 ## Does it work on phones?
 

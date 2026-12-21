@@ -17,7 +17,7 @@ import {checkLinks} from './check-links.mjs';
 // ---- 1. The package ----
 const [pkg] = JSON.parse(execFileSync('npm', ['pack', '--json', '--silent'], {encoding: 'utf8'}));
 const library = ['index.js', 'controls.js', 'pkg/lemma_charts.js', 'pkg/lemma_charts_bg.wasm'];
-for (const path of [...library, 'index.d.ts', 'LICENSE', 'README.md']) {
+for (const path of [...library, 'index.d.ts', 'LICENSE', 'NOTICE', 'README.md']) {
   assert.ok(pkg.files.some(file => file.path === path), 'Missing package file ' + path);
 }
 // Nothing from the website, the examples or the benchmark may ride along.

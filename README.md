@@ -10,7 +10,7 @@
 **An open-source financial charting library built with Rust and WebAssembly. Bring your own data, build your own indicators and run everything in the browser.**
 
 [![Build and browser tests](https://github.com/0xfdx/lemma-charts/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/0xfdx/lemma-charts/actions/workflows/ci.yml)
-[MIT license](LICENSE) · [Live demo](https://0xfdx.github.io/lemma-charts/) · [Docs](https://0xfdx.github.io/lemma-charts/docs/) · [Examples](examples/README.md) · [Benchmarks](docs/benchmarks/README.md) · [Roadmap](ROADMAP.md) · [Contribute](CONTRIBUTING.md)
+[Apache 2.0 license](LICENSE) · [Live demo](https://0xfdx.github.io/lemma-charts/) · [Docs](https://0xfdx.github.io/lemma-charts/docs/) · [Examples](examples/README.md) · [Benchmarks](docs/benchmarks/README.md) · [Roadmap](ROADMAP.md) · [Contribute](CONTRIBUTING.md)
 
 <a href="https://0xfdx.github.io/lemma-charts/playground/">
   <picture>
@@ -127,7 +127,7 @@ Every number above is in the [benchmark report](docs/benchmarks/README.md), with
 | Save and load drawings | Built in | No | No drawings | No ready call |
 | Other chart types | No | Yes | Many | A few |
 | On the npm registry | Not yet | Yes | Yes | Yes |
-| License | MIT | Apache-2.0, with a notice and a link to show | Apache-2.0 | Apache-2.0 |
+| License | Apache-2.0 | Apache-2.0, with a notice and a link to show | Apache-2.0 | Apache-2.0 |
 
 Checked on 20 December 2026. The [full table](docs/COMPARISON.md) has a link to the documentation of each library for every cell, more rows, the things Lemma Charts does not do well yet and a short guide on when to pick which.
 
@@ -310,4 +310,4 @@ Set `CHROME` to the browser path if the tests do not find it.
 
 ## License
 
-[MIT](LICENSE)
+[Apache License 2.0](LICENSE). If you pass the library on to others, keep the [NOTICE](NOTICE) file with it.

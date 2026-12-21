@@ -10,7 +10,7 @@
 
 ## Facts you can use
 
-- It is free and MIT licensed. There is nothing to sell.
+- It is free and under the Apache 2.0 license. There is nothing to sell.
 - What it is: a chart for your own web app. You feed it candles from wherever you have them.
 - What it is not: it does not connect to a broker or an exchange, it has no account, it places no orders and it does not backtest.
 - A data source is an object with two functions, `load` and `subscribe`. Times are UTC milliseconds. Single prices go in with `chart.tick(time, price, volume)`.

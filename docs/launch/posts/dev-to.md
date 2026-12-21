@@ -92,7 +92,7 @@ const chart = await createChart(document.querySelector('#chart'));
 chart.setData(candles);
 ```
 
-The code is MIT licensed: https://github.com/0xfdx/lemma-charts
+The code is under the Apache 2.0 license: https://github.com/0xfdx/lemma-charts
 
 If you try the quick start, tell me where you got stuck. That helps more than anything else.
 
