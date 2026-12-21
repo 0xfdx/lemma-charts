@@ -25,6 +25,7 @@ import assert from 'node:assert/strict';
 
 const args = process.argv.slice(2);
 const tarball = resolve(args.find(arg => !arg.startsWith('--')) ?? 'dist/lemma-charts.tgz');
+const software = args.includes('--software');
 assert.ok(existsSync(tarball), `No package at ${tarball}. Run "npm run build && npm run site" first.`);
 const BASE = '/some/sub/path/';
 const TYPES = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css',
@@ -59,7 +60,17 @@ async function checkPage(browser, url, name) {
   page.on('pageerror', error => errors.push(error.message));
   page.on('console', message => {
     const kind = message.type();
-    if ((kind === 'error' || kind === 'warning') && !message.location().url.endsWith('favicon.ico')) errors.push(`${kind}: ${message.text()}`);
+    if (kind !== 'error' && kind !== 'warning') return;
+    if (message.location().url.endsWith('favicon.ico')) return;
+    if (kind === 'warning') {
+      // When Chrome draws on the CPU, its graphics driver prints its own warnings.
+      // They say nothing about the library, so only errors count in that mode.
+      if (software) return;
+      // Chrome prints this line by itself when the machine has no WebGPU.
+      // The chart then draws with WebGL2. That is fine.
+      if (message.text() === 'No available adapters.') return;
+    }
+    errors.push(`${kind}: ${message.text()}`);
   });
   page.on('response', response => { if (response.status() >= 400 && !response.url().endsWith('favicon.ico')) errors.push(`${response.status()} ${response.url()}`); });
   const session = await context.newCDPSession(page);
@@ -187,7 +198,7 @@ export const bad: Candle = { time: 0, open: 1, high: 2, low: 1 };
   browser = await chromium.launch({
     executablePath: [process.env.CHROME, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
       '/usr/bin/google-chrome', '/usr/bin/chromium'].find(path => path && existsSync(path)),
-    args: args.includes('--software') ? ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'] : []
+    args: software ? ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'] : []
   });
 
   // ---- Plain HTML, no bundler ----
