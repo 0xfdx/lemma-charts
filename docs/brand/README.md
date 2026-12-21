@@ -4,8 +4,8 @@ The logo, the banners and the preview card of Lemma Charts.
 
 | File | What it is for |
 | --- | --- |
-| `logo-mark.svg` | The mark alone, on a dark square. Also the favicon of the website. |
-| `logo-mark-light.svg` | The mark on a white square, for light pages. |
+| `logo-mark.svg` | The mark alone, on its tile. Also the favicon of the website. |
+| `logo-mark-light.svg` | The same picture. It is kept so old links to it still work. |
 | `logo-dark.svg` | The mark with the name in light letters, for dark pages. |
 | `logo-light.svg` | The mark with the name in dark letters, for light pages. |
 | `banner-dark.png`, `banner-light.png` | The banner at the top of the README, 1280 by 320. |
@@ -14,7 +14,9 @@ The logo, the banners and the preview card of Lemma Charts.
 
 ## The idea
 
-The mark is a letter **L** that is also the two axes of a chart, with three candles inside it. The colors are the colors of the chart: `#51dec3` for rising, `#ff7981` for falling, `#0c1017` for the background.
+The mark is a white letter **L** that is also the two axes of a chart, with three candles inside it. It sits on a tile that goes from pink (`#dc3086`) over purple (`#9136d1`) to violet (`#604bfa`). The same tile is used on light and on dark pages.
+
+The colors of the pictures are the colors of the chart and the website: `#0b0a14` for the ground, `#f2f0ff` for text, `#7b6cf6` for violet, `#32d28d` for rising and `#f0485f` for falling.
 
 ## Change it
 
@@ -30,4 +32,4 @@ The script draws the pictures with Chrome. The preview card uses `docs/playgroun
 
 The logo and these pictures were made for this project and are under the same [Apache 2.0 license](../../LICENSE) as the code.
 
-No font file is part of the repository. The SVG logos hold the name as plain text in a common font stack (Helvetica Neue, Helvetica, Arial). The PNG pictures are drawn with the same stack on the machine that runs the script.
+The name is set in Plus Jakarta Sans. The script reads that font from [`site/assets/fonts/`](../../site/assets/fonts/README.md), so the PNG pictures look the same on every machine. The font has its own license, the SIL Open Font License 1.1. The SVG logos hold the name as plain text. A viewer without the font shows Helvetica Neue, Helvetica or Arial.

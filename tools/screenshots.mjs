@@ -44,6 +44,8 @@ try {
     await page.keyboard.press("Escape");
     await page.mouse.move(0,0);
     await page.evaluate(()=>document.activeElement.blur());
+    // The page brings its own fonts. Wait for them, so the text is in its final form.
+    await page.evaluate(()=>document.fonts.ready);
     await page.waitForTimeout(400);
     await page.screenshot({path:'docs/'+name+'.png'});
     await page.close();

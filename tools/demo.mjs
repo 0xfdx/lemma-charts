@@ -36,7 +36,7 @@ try {
     addEventListener('DOMContentLoaded', () => {
       const dot = document.createElement('div');
       dot.style.cssText = 'position:fixed;z-index:99999;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;'
-        + 'background:#ffffffcc;border:2px solid #0c1017;pointer-events:none;left:-40px;top:-40px;transition:transform .12s';
+        + 'background:#ffffffcc;border:2px solid #0b0a14;pointer-events:none;left:-40px;top:-40px;transition:transform .12s';
       document.body.append(dot);
       addEventListener('mousemove', event => { dot.style.left = event.clientX + 'px'; dot.style.top = event.clientY + 'px'; }, true);
       addEventListener('mousedown', () => { dot.style.transform = 'scale(.6)'; }, true);
@@ -112,7 +112,8 @@ try {
 
 // A list for ffmpeg: each picture and how long it stays on screen.
 const list = join(work, 'frames.txt');
-const lines = frames.map((frame, i) => `file '${frame.file}'\nduration ${((frames[i + 1]?.time ?? frame.time + 0.5) - frame.time).toFixed(4)}`);
+// Chrome sometimes stamps two pictures in the wrong order. A picture stays for one screen refresh at least.
+const lines = frames.map((frame, i) => `file '${frame.file}'\nduration ${Math.max(1 / 60, (frames[i + 1]?.time ?? frame.time + 0.5) - frame.time).toFixed(4)}`);
 await writeFile(list, lines.join('\n') + `\nfile '${frames.at(-1).file}'\n`);
 const ffmpeg = (...args) => execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...args], {stdio: ['ignore', 'inherit', 'inherit']});
 const input = ['-f', 'concat', '-safe', '0', '-i', list];
