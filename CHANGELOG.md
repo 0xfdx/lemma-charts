@@ -6,7 +6,18 @@ Version 0.1.0 is the first release on the npm registry. The package file on GitH
 
 ## Unreleased
 
-Nothing yet.
+A new look. Your code does not need a change.
+
+### Changed
+
+- The built-in toolbar has a new look in the colors of the chart: violet for what you press and for what is picked. The timeframes sit in one group. Auto scroll and chart shift are two picture buttons with a tip. The lists and the settings open in a rounded window.
+- The toolbar button for your own scripts is now named **Scripts**. Before, it was named **Rhai**.
+- The toolbar is 48 pixels high. Before, it was 40.
+- On WebGL2, see-through fills are now mixed the same way as on WebGPU. Fills of drawings like Fibonacci bands and channels are lighter on WebGL2 than before. Both ways of drawing now give the same picture.
+- Volume bars and histogram bars are lighter, so the candles stand out more.
+- The toolbar asks for the font Plus Jakarta Sans by name, and the chart asks for JetBrains Mono, as before. The library does not load a font. A page that has these fonts shows them. Any other page gets the fonts of the system.
+- The chart draws its text again when the page has finished loading a font.
+- The playground, the website and the examples have the same new look. There is a new logo.
 
 ## 0.1.0 - 2026-12-21
 
