@@ -10,4 +10,8 @@ bytemuck = { version = "1.25.2", features = ["derive"] }
 # The script language that indicators are written in. See src/indicators/script.rs.
 # It is built without a clock and without loading other files, so a script can
 # only work with what the chart hands it.
-rhai = { version = "1.27", default-features = false, features = ["std", "no_time", "no_module", "no_custom_syntax"] }
+# Two more parts are left out to keep the browser file small. A script can not
+# notice either one. "only_i64": whole numbers have one size, the one scripts
+# always had. "no_optimize": a script is not rewritten into a faster form
+# before it runs. A script runs once to make a plan, so that speed is not needed.
+rhai = { version = "1.27", default-features = false, features = ["std", "no_time", "no_module", "no_custom_syntax", "only_i64", "no_optimize"] }

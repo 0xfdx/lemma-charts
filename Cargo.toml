@@ -9,6 +9,19 @@ license = "MIT"
 publish = false
 
 [profile.release]
-opt-level = 3
+# Code from other crates is built to be small, because a browser must download
+# it. That code sets things up, reads scripts and talks to the browser. It
+# does not run for every candle.
+opt-level = "z"
 lto = true
 codegen-units = 1
+
+# Our own crates do the work for every candle and every frame. They are built to be fast.
+[profile.release.package.lemma-chart-core]
+opt-level = 3
+
+[profile.release.package.lemma-chart-render]
+opt-level = 3
+
+[profile.release.package.lemma-chart-web]
+opt-level = 3

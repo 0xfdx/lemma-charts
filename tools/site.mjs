@@ -10,6 +10,7 @@ import {copyFile, cp, mkdir, readFile, rename, rm, writeFile} from 'node:fs/prom
 import {homedir} from 'node:os';
 import {dirname, join} from 'node:path';
 import assert from 'node:assert/strict';
+import {gzipSync} from 'node:zlib';
 import {buildSite, COPIES} from '../site/build.mjs';
 import {checkLinks} from './check-links.mjs';
 
@@ -23,7 +24,16 @@ for (const path of [...library, 'index.d.ts', 'LICENSE', 'README.md']) {
 for (const file of pkg.files) {
   assert.ok(!/^(site|examples|benchmarks|docs|tests|tools|crates)\//.test(file.path), 'Not for the package: ' + file.path);
 }
-assert.ok(WebAssembly.validate(await readFile('pkg/lemma_charts_bg.wasm')));
+const wasm = await readFile('pkg/lemma_charts_bg.wasm');
+assert.ok(WebAssembly.validate(wasm));
+// The WebAssembly file is what a browser waits for. It was 1,570 kB with gzip
+// once, mostly from code the chart did not need. This stops it from growing
+// back without anyone seeing it. If the growth is wanted, raise the limit
+// here and say why in the commit.
+const WASM_LIMIT_KB = 650;
+const wasmKb = Math.round(gzipSync(wasm).length / 1024);
+assert.ok(wasmKb <= WASM_LIMIT_KB,
+  `pkg/lemma_charts_bg.wasm is ${wasmKb} kB with gzip. The limit is ${WASM_LIMIT_KB} kB. Run "node tools/size-report.mjs" and look at what grew.`);
 
 // ---- 2. Nothing has fallen behind ----
 // The lists of tools and indicators come from the engine. When Rust is

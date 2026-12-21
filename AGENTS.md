@@ -12,7 +12,9 @@ This repository contains a standalone, browser-based candlestick chart library. 
 ## Choose the right layer
 
 - Prefer Rust for chart behavior. Use `crates/chart-core` for series, aggregation, viewport math, gestures, drawing geometry, indicators and scene generation. Keep it usable in native tests without browser APIs.
-- Put GPU work and WGSL shaders in `crates/chart-render`. Preserve WebGPU and WebGL2 support. Keep GPU coordinates in physical pixels.
+- Put GPU work and shaders in `crates/chart-render`. Preserve WebGPU and WebGL2 support. Keep GPU coordinates in physical pixels.
+- WebGPU is drawn with `wgpu` and `rects.wgsl`. WebGL2 is drawn by hand in `webgl2.rs` with `rects.vert` and `rects.frag`. Change the shaders together. Do not turn on the `webgl` feature of `wgpu` for the browser build. It makes the WebAssembly file more than twice as big.
+- The release profile in `Cargo.toml` builds other crates to be small and our three crates to be fast. `npm run site` fails when the WebAssembly file is over its size limit. After a change to dependencies, features or the profile, run `node tools/size-report.mjs`.
 - Use `crates/chart-web` for wasm-bindgen exports, the canvas bridge and browser text rendering. Expose narrow operations instead of duplicating chart calculations in JavaScript.
 - Use `index.js` for DOM input, sizing, scheduling, data adapters and plugins. The public coordinate API uses CSS pixels. Apply device pixel ratio once at the boundary.
 - For an indicator expressible in Rhai, follow the scripts in `crates/chart-core/src/indicators/scripts`. Keep custom scripts independent of host credentials and network access.
@@ -36,7 +38,7 @@ node tests/site.mjs
 The rustup command installs the browser WebAssembly target once per toolchain. Rebuild after Rust edits before running browser tests. After a build, `npm test` runs both native and browser tests. For documentation-only changes, check links, commands and the relevant rendered content.
 
 - Add focused Rust tests for changes to chart math and state. Cover empty inputs, updates at the last timestamp and out-of-order data where relevant.
-- For browser behavior, test desktop and touch interaction, resizing and high pixel density. Use `npm run dev` for the local site. The playground is at `/playground/`. Open `/playground/?webgl` to force WebGL2.
+- For browser behavior, test desktop and touch interaction, resizing and high pixel density. `node tests/chart.mjs` also checks that WebGPU and WebGL2 draw the same picture. That part needs a browser with WebGPU and prints `skipped` when there is none. Use `npm run dev` for the local site. The playground is at `/playground/`. Open `/playground/?webgl` to force WebGL2.
 - For visible changes, run `node tools/screenshots.mjs` after building, review the five images in `docs/` and commit only intentional changes. Keep the gallery based on actual renders. Run `node tools/brand.mjs` when the logo or the playground picture changed.
 - Keep playground and site links relative so they work under a GitHub Pages subpath. `npm run site` validates the npm archive, assembles `dist/` and checks every link. `node tests/site.mjs` loads every page under `/lemma-charts/`. Do not edit or commit generated `pkg/`, `dist/`, `target/`, `node_modules/` or tarballs.
 - After changing a drawing tool, an indicator script or a script limit, run `npm run catalog`. The site build fails when `site/data/catalog.json` is stale. It also fails when `site/pages/api.md` misses a member of `index.d.ts`.
