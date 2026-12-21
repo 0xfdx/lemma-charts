@@ -104,7 +104,9 @@ try {
     // The script editor.
     {
       const {page, problems} = await open(context, 'rhai/?webgl');
-      await page.waitForFunction(() => globalThis.lab?.row(), null, {timeout: 30_000});
+      // The page has an element with the id "lab", and a browser makes that a global
+      // name too. So wait until the page script has put its own object there.
+      await page.waitForFunction(() => typeof globalThis.lab?.row === 'function' && globalThis.lab.row(), null, {timeout: 30_000});
       const state = () => page.evaluate(() => ({
         name: lab.row()?.name ?? null,
         rows: lab.chart.indicators().rows.length,
@@ -172,7 +174,7 @@ try {
       // A link can only name a ready-made script. Anything else gives the first one.
       for (const [query, wanted] of [['?example=breakout', 'breakout'], ['?example=%3Cscript%3E', 'average'], ['?example=constructor', 'average']]) {
         const linked = await open(context, 'rhai/' + query + '&webgl');
-        await linked.page.waitForFunction(() => globalThis.lab?.row(), null, {timeout: 30_000});
+        await linked.page.waitForFunction(() => typeof globalThis.lab?.row === 'function' && globalThis.lab.row(), null, {timeout: 30_000});
         assert.equal(await linked.page.inputValue('#lab-template'), wanted, query);
         await linked.page.close();
       }
