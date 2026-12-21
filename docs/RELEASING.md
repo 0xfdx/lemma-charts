@@ -113,6 +113,36 @@ A published version number can never be used again. So the fix is always a new v
 
 Users who need the same file every time should keep a copy of the tarball and their lockfile. The lockfile holds a checksum, so a changed file is noticed.
 
+### When a file must come off npm
+
+This is for a file that must not stay public, for example one that holds something private. A version that is only broken stays, with a warning, as said above.
+
+Do these in order. Versions 0.1.0 and 0.2.0 were removed this way on 2026-12-21, and two of the steps were learned then.
+
+1. Publish the fixed version first.
+2. **Wait until npm shows it.** npm works on a new version for some minutes. Go on only when this prints the version:
+
+   ```sh
+   npm view lemma-charts@<new> version
+   ```
+
+3. Remove the old version. npm always allows this in the first 72 hours after a publish.
+
+   ```sh
+   npm unpublish lemma-charts@<bad>
+   ```
+
+4. **Check which version a plain install gives.** When the removed version was the newest one, npm moves the name `latest` to the highest version that is left. That can be the placeholder `0.0.0-stage`, which holds no code.
+
+   ```sh
+   npm dist-tag ls lemma-charts
+   npm dist-tag add lemma-charts@<new> latest
+   ```
+
+5. Take the file off GitHub too. This repository has immutable releases turned on, so a file can not be removed from a published release. Only the whole release can be deleted, with `gh release delete v<bad>`. The tag stays.
+
+Other sites can keep a copy of a file that was public, even for a short time. So treat what was in it as known.
+
 ## Release notes
 
 `node tools/release-notes.mjs` prints this text with the changelog part filled in.
