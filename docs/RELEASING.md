@@ -25,6 +25,8 @@ A dry run does everything a release does except publishing.
 
 The name is `lemma-charts`. The first publish gives the name to the npm account that runs it. So log in with the account that should own the project before the first publish. More owners can be added later with `npm owner add`.
 
+The list of versions on npm also has `0.0.0-stage`. npm made that version by itself while it processed the first publish. It holds a short note and no code. A plain `npm install lemma-charts` does not pick it.
+
 ## A release by hand
 
 Version 0.1.0 was made this way. npm does not let a workflow publish a package that does not exist yet, so the first release must come from the maintainer's machine. Use these steps for a later release too, as long as there is no release workflow.
@@ -57,18 +59,29 @@ Do these in order. Stop at the first step that fails.
 
    To see what would be sent without sending it, add `--dry-run`.
 
+   npm answers that the package is being processed. The new version is not there at once. For 0.1.0 it took about two minutes. Wait until this command prints the version and not an error:
+
+   ```sh
+   npm view lemma-charts@<version> version
+   ```
+
 8. Check the copy on the registry. Get it into an empty folder and run the same test on it:
 
    ```sh
    npm pack lemma-charts@<version> --pack-destination /tmp
+   shasum -a 256 /tmp/lemma-charts-<version>.tgz
    node tools/consumer-test.mjs /tmp/lemma-charts-<version>.tgz
    ```
 
+   The sum must be the one from step 5.
+
+   A plain `npm install lemma-charts` can still give the older version for a few minutes on a machine that asked npm shortly before. npm remembers an answer for five minutes.
+
 9. Merge the pull request to `main`.
-10. Tag that commit and make a GitHub release with the same file:
+10. Tag the commit the package was built from and make a GitHub release with the same file:
 
     ```sh
-    git tag v<version>
+    git tag v<version> <commit>
     git push origin v<version>
     node tools/release-notes.mjs <version> > notes.md
     gh release create v<version> ./lemma-charts-<version>.tgz --title "Lemma Charts <version>" --notes-file notes.md
