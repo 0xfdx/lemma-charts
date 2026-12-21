@@ -6,15 +6,21 @@ This page takes you from install to clean-up. For every option and method, see t
 
 ## Install
 
-The package is a file on GitHub Pages. It is built from the newest code on the `main` branch. It is not on the npm registry yet.
+The package is on the npm registry.
+
+```sh
+npm install lemma-charts
+```
+
+You do not need Rust to use the package. The WebAssembly file is already built.
+
+The newest build of the `main` branch is also a file on GitHub Pages. Use it to try something that is not released yet:
 
 ```sh
 npm install https://0xfdx.github.io/lemma-charts/lemma-charts.tgz
 ```
 
-You do not need Rust to use the package. The WebAssembly file is already built.
-
-The address always points at the newest build. If you need the same file every time, download the tarball once, keep it with your project and install it from there. Your lockfile then also holds a checksum of the file.
+That address always points at the newest build. If you need the same file every time, download the tarball once, keep it with your project and install it from there. Your lockfile then also holds a checksum of the file.
 
 ### With a bundler
 

@@ -2,7 +2,6 @@
   "name": "lemma-charts",
   "version": "0.1.0",
   "description": "Open-source JavaScript candlestick chart library with TypeScript types, Rust and WebAssembly. Stream OHLCV data, draw on charts and build custom indicators with WebGPU or WebGL2.",
-  "private": true,
   "type": "module",
   "exports": {
     ".": {

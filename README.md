@@ -26,7 +26,7 @@
 Install the package. It is already built, so you do not need Rust.
 
 ```sh
-npm install https://0xfdx.github.io/lemma-charts/lemma-charts.tgz
+npm install lemma-charts
 ```
 
 Give a container a height and make the chart.
@@ -54,7 +54,7 @@ chart.addIndicator('rsi');
 
 That is all. A few things to know:
 
-- The package is a file on GitHub Pages that follows the `main` branch. It is not on the npm registry yet. For the same file every time, keep a copy of the tarball with your lockfile.
+- The newest build of the `main` branch is also a file on GitHub Pages. Use it to try something that is not released yet: `npm install https://0xfdx.github.io/lemma-charts/lemma-charts.tgz`. That file changes with every deploy.
 - Vite 8 and Next.js find the WebAssembly file by themselves. Vite 7 and older need one setting for the dev server. Angular needs the file copied and its address passed in. The [documentation](https://0xfdx.github.io/lemma-charts/docs/#with-a-bundler) has the steps, and each [example](examples/README.md) shows them.
 - No bundler? Copy `index.js`, `controls.js` and the `pkg/` folder from the package next to your page and import `./index.js`. See [`examples/vanilla`](examples/vanilla).
 
@@ -126,7 +126,7 @@ Every number above is in the [benchmark report](docs/benchmarks/README.md), with
 | Drawing tools for the user | 73, with a toolbar | Not built in, 2 plugins | None | 16, no toolbar in the core |
 | Save and load drawings | Built in | No | No drawings | No ready call |
 | Other chart types | No | Yes | Many | A few |
-| On the npm registry | Not yet | Yes | Yes | Yes |
+| On the npm registry | Yes | Yes | Yes | Yes |
 | License | Apache-2.0 | Apache-2.0, with a notice and a link to show | Apache-2.0 | Apache-2.0 |
 
 Checked on 20 December 2026. The [full table](docs/COMPARISON.md) has a link to the documentation of each library for every cell, more rows, the things Lemma Charts does not do well yet and a short guide on when to pick which.

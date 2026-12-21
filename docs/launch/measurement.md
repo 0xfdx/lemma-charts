@@ -48,8 +48,9 @@ Compare windows of seven days with each other.
 | … of these, merged | 0 | | |
 | People with a second merged pull request | 0 | | |
 | Top three referring sites | none | | |
+| npm downloads (7 days) | 0 | | |
 
-**Not in the table on purpose:** installs and downloads. The package is a file on GitHub Pages, and Pages gives no download counts. Add a row only when the package is on a registry that reports downloads.
+**Read npm downloads with care.** The number counts every fetch, also by mirrors and build machines. Use it as a trend, not as a count of people. The file on GitHub Pages gives no download counts.
 
 ## The quick start test
 

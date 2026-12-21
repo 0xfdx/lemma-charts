@@ -36,6 +36,15 @@ assert.ok(wasmKb <= WASM_LIMIT_KB,
   `pkg/lemma_charts_bg.wasm is ${wasmKb} kB with gzip. The limit is ${WASM_LIMIT_KB} kB. Run "node tools/size-report.mjs" and look at what grew.`);
 
 // ---- 2. Nothing has fallen behind ----
+// The same version number must be in package.json and in Cargo.toml, and the
+// changelog must have a part for it.
+{
+  const version = JSON.parse(await readFile('package.json', 'utf8')).version;
+  const crates = (await readFile('Cargo.toml', 'utf8')).match(/^version = "(.+)"$/m)?.[1];
+  assert.equal(crates, version, `package.json says version ${version} and Cargo.toml says ${crates}`);
+  assert.ok((await readFile('CHANGELOG.md', 'utf8')).split('\n').some(line => line === '## ' + version || line.startsWith(`## ${version} `)),
+    `CHANGELOG.md has no part "## ${version}"`);
+}
 // The lists of tools and indicators come from the engine. When Rust is
 // installed, make them again and compare with the saved file.
 const cargo = [process.env.CARGO, 'cargo', join(homedir(), '.cargo', 'bin', 'cargo')].find(path => {

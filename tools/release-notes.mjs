@@ -1,5 +1,5 @@
 // Print release notes for the next version, from CHANGELOG.md and the
-// size report. Nothing is published. The text is for a person to read
+// size report. This tool publishes nothing. The text is for a person to read
 // and to paste into a GitHub release.
 //
 //   node tools/release-notes.mjs              notes for the "Unreleased" part
@@ -17,6 +17,10 @@ const rest = changelog.split('\n').slice(start + 1);
 const end = rest.findIndex(line => line.startsWith('## '));
 const part = rest.slice(0, end < 0 ? undefined : end).join('\n').trim();
 const version = wanted === 'Unreleased' ? manifest.version + ' (not released)' : wanted;
+// A released version is installed from the npm registry. What is not released yet is only in the file on GitHub Pages.
+const released = wanted !== 'Unreleased';
+const install = released ? `npm install lemma-charts@${wanted.split(' ')[0]}` : 'npm install https://0xfdx.github.io/lemma-charts/lemma-charts.tgz';
+const installNote = released ? 'You do not need Rust. The WebAssembly file is already built.' : 'These changes are not in a release yet. The address above follows the `main` branch.';
 const breaking = part.match(/### Breaking\n([\s\S]*?)(?=\n### |$)/)?.[1].trim();
 
 console.log(`## Lemma Charts ${version}
@@ -24,10 +28,10 @@ console.log(`## Lemma Charts ${version}
 ### Install
 
 \`\`\`sh
-npm install https://0xfdx.github.io/lemma-charts/lemma-charts.tgz
+${install}
 \`\`\`
 
-The package is not on the npm registry. The address above follows the \`main\` branch.
+${installNote}
 
 ### Changes
 

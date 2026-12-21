@@ -24,7 +24,7 @@ Lemma Charts is an open-source candlestick chart library for JavaScript and Type
 ## The code sample
 
 ```sh
-npm install https://0xfdx.github.io/lemma-charts/lemma-charts.tgz
+npm install lemma-charts
 ```
 
 ```js
@@ -55,7 +55,7 @@ If you run the benchmark again, change the numbers here and in every post before
 People trust a project more when it names its own limits. Say these before someone else does.
 
 - **The download is bigger than the others:** about 570 kB with gzip, about 9 times Lightweight Charts.
-- **It is new:** version 0.1.0, one maintainer, not on the npm registry yet.
+- **It is new:** version 0.1.0 is the first release, and there is one maintainer.
 - **Candlesticks only.** No line or area view, no log scale, times in UTC only.
 - **Measured on one laptop.** No real phones, no Firefox or Safari numbers yet.
 - **Memory is not given back** to the browser after a chart is destroyed. The next chart uses it again.

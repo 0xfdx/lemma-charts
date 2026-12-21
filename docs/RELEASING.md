@@ -1,8 +1,10 @@
 # How to make a release
 
-**Publishing is switched off.** `package.json` has `"private": true`, so `npm publish` refuses to run. Only the maintainer may switch it on. Until then the package is the file `lemma-charts.tgz` on GitHub Pages. It is built again on every push to `main`.
+Only the maintainer makes a release. No workflow in this repository can publish, because there is no registry token here.
 
-This page has five parts: the dry run that anyone can do, the package name, the checklist for a real release, what to do when a release is broken, and the text for release notes.
+The package is on the npm registry as [`lemma-charts`](https://www.npmjs.com/package/lemma-charts). The newest build of `main` is also a file on GitHub Pages, `lemma-charts.tgz`. That file is built again on every push to `main` and has no fixed version.
+
+This page has six parts: the dry run that anyone can do, the package name, a release by hand, a release from a workflow, what to do when a release is broken, and the text for release notes.
 
 ## Dry run
 
@@ -21,27 +23,65 @@ A dry run does everything a release does except publishing.
 
 ## The package name
 
-On 20 December 2026 the name `lemma-charts` was free on the npm registry (`npm view lemma-charts` answered "not found"). Nobody has claimed it for this project yet. Check again right before the first release. If the name is taken by then, pick a scoped name such as `@0xfdx/lemma-charts`, and get the maintainer's yes before anything in the docs changes.
+The name is `lemma-charts`. The first publish gives the name to the npm account that runs it. So log in with the account that should own the project before the first publish. More owners can be added later with `npm owner add`.
 
-## Checklist for a real release
+## A release by hand
+
+Version 0.1.0 was made this way. npm does not let a workflow publish a package that does not exist yet, so the first release must come from the maintainer's machine. Use these steps for a later release too, as long as there is no release workflow.
 
 Do these in order. Stop at the first step that fails.
 
-1. The maintainer has said yes to this release, to the package name and to the version number.
-2. `main` is green on GitHub Actions.
-3. `CHANGELOG.md`: move the lines under **Unreleased** to a new heading with the version and the date. Check the version rules in [VERSIONING.md](VERSIONING.md).
-4. Set the same version in `package.json` and in `Cargo.toml` (`[workspace.package]`). Run `cargo check` so `Cargo.lock` follows.
-5. Run the dry run. Read the size report and the release notes.
-6. Open the playground from the dry-run build on a phone and on a desktop browser.
-7. Merge the version change to `main` through a pull request.
-8. Tag that commit `v<version>` from a protected tag rule. Only the maintainer can push such a tag.
-9. The release job (not written yet, see below) builds once, tests that file and publishes that same file.
-10. Install from the registry in an empty folder and render a chart. Only then change the install line in the README.
+1. The maintainer has said yes to this release and to the version number.
+2. Make a branch for the release. In `CHANGELOG.md`, move the lines under **Unreleased** to a new heading with the version and the date. Check the version rules in [VERSIONING.md](VERSIONING.md).
+3. Set the same version in `package.json` and in `Cargo.toml` (`[workspace.package]`). Run `cargo check` so `Cargo.lock` follows.
+4. Open a pull request and wait until its checks are green.
+5. Build the package once from that commit and test that exact file:
 
-### What the release job must do when it is added
+   ```sh
+   npm ci
+   npm run build
+   npm run site
+   node tools/consumer-test.mjs dist/lemma-charts.tgz
+   cp dist/lemma-charts.tgz lemma-charts-<version>.tgz
+   shasum -a 256 lemma-charts-<version>.tgz
+   ```
+
+   Keep the copy. It is the file that gets published. Do not build again after this step.
+6. Open the playground from that build on a phone and on a desktop browser.
+7. Log in and publish the file. npm asks for your second sign-in step. Keep the `./` in front of the file name. Without it npm can take the name for an address on GitHub.
+
+   ```sh
+   npm login
+   npm publish ./lemma-charts-<version>.tgz
+   ```
+
+   To see what would be sent without sending it, add `--dry-run`.
+
+8. Check the copy on the registry. Get it into an empty folder and run the same test on it:
+
+   ```sh
+   npm pack lemma-charts@<version> --pack-destination /tmp
+   node tools/consumer-test.mjs /tmp/lemma-charts-<version>.tgz
+   ```
+
+9. Merge the pull request to `main`.
+10. Tag that commit and make a GitHub release with the same file:
+
+    ```sh
+    git tag v<version>
+    git push origin v<version>
+    node tools/release-notes.mjs <version> > notes.md
+    gh release create v<version> ./lemma-charts-<version>.tgz --title "Lemma Charts <version>" --notes-file notes.md
+    ```
+
+A published version number can never be used again. If step 8 fails, do not try to publish the same number once more. Follow [When a release is broken](#when-a-release-is-broken).
+
+## A release from a workflow
+
+This is not set up yet. It can be added now that the package exists on the registry. What the job must do:
 
 - Run only for tags that match `v*`, in a GitHub environment that needs a review by the maintainer.
-- Use npm trusted publishing (OpenID Connect), so no long-lived token is stored in the repository. The job gets `id-token: write` and nothing more.
+- Use npm trusted publishing (OpenID Connect), so no long-lived token is stored in the repository. The job gets `id-token: write` and nothing more. The maintainer adds the repository and the workflow file as a trusted publisher in the settings of the package on npmjs.com. Read [npm's page about trusted publishers](https://docs.npmjs.com/trusted-publishers) first. It says a new trusted publisher must be used for a publish soon after it is added, so add it shortly before the first release from the workflow.
 - Publish the file that the tests ran against. Do not build a second time.
 - Attach the same file and its SHA-256 sum to a GitHub release.
 - Never run for pull requests.
@@ -51,7 +91,7 @@ Do these in order. Stop at the first step that fails.
 A published version number can never be used again. So the fix is always a new version.
 
 1. **Tell users.** Mark the bad version: `npm deprecate lemma-charts@<bad> "Broken: use <good> instead"`. Do not unpublish it. Unpublishing breaks the builds of people who already use it.
-2. **Fix forward.** Make the fix, raise the patch number, run the checklist again and release.
+2. **Fix forward.** Make the fix, raise the patch number, run the steps again and release.
 3. **If the fix takes long,** release the last good code again under a new patch number.
 4. **The file on GitHub Pages** follows `main`. To bring back the last good file, revert the bad commit on `main`. The next deploy replaces the file.
 5. Write what happened in `CHANGELOG.md` under the new version.
@@ -85,5 +125,5 @@ npm install lemma-charts@<version>
 
 ### Checks
 
-Built once on GitHub Actions and tested as the packed file: native tests, browser tests on desktop and touch, install in an empty project.
+Built once and tested as the packed file: native tests, browser tests on desktop and touch, install in an empty project.
 ```

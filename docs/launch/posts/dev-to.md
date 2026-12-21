@@ -83,7 +83,7 @@ The WebAssembly file is 1.5 MB, or 0.55 MB when the server sends it with gzip. W
 ### Try it
 
 ```sh
-npm install https://0xfdx.github.io/lemma-charts/lemma-charts.tgz
+npm install lemma-charts
 ```
 
 ```js

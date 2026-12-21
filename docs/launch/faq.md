@@ -48,13 +48,13 @@ Yes. There is a small, tested example for each, and one for a custom element and
 
 ## Is it on npm?
 
-Not yet. Today you install a file from GitHub Pages:
+Yes.
 
 ```sh
-npm install https://0xfdx.github.io/lemma-charts/lemma-charts.tgz
+npm install lemma-charts
 ```
 
-That file follows the main branch. A registry release with fixed versions is planned.
+The newest build of the main branch is also a file on GitHub Pages, for trying something that is not released yet.
 
 ## Does it connect to exchanges or brokers?
 

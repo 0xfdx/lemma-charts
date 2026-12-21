@@ -22,7 +22,7 @@ Write them in your own words and in your own order. Leave out what you do not ca
 - What is in it: 73 drawing tools with save and load, eight indicators, user scripts in Rhai, timeframes built from loaded bars.
 - How it is built: one plain Rust crate with no browser code makes a list of rectangles and labels for each frame. A second crate draws all rectangles in one draw call (WebGPU with wgpu, or WebGL2 with a small path written by hand). The browser writes the text on a canvas on top.
 - Measured on your laptop (M1 Pro, Chrome 159): first picture of one million candles in about 150 ms, against about 1 second for Lightweight Charts and ECharts. No dropped frames while zooming a million candles.
-- Where it is worse: the download is about 570 kB with gzip, about 9 times Lightweight Charts. It is version 0.1.0, candlesticks only, and not on npm yet.
+- Where it is worse: the download is about 570 kB with gzip, about 9 times Lightweight Charts. It is version 0.1.0, the first release, and candlesticks only.
 - The benchmark saves every trial and lists its own limits: https://0xfdx.github.io/lemma-charts/benchmarks/
 - It does not connect to exchanges and places no orders.
 - A real question for readers, for example what would stop them from using it.

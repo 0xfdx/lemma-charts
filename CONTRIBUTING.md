@@ -95,4 +95,4 @@ GitHub Actions then checks formatting, runs the native and browser tests, builds
 
 ## Versions and releases
 
-Version numbers follow [docs/VERSIONING.md](docs/VERSIONING.md). Publishing to the npm registry is switched off. Only the maintainer starts a release. The steps are in [docs/RELEASING.md](docs/RELEASING.md).
+Version numbers follow [docs/VERSIONING.md](docs/VERSIONING.md). The package is on the npm registry. Only the maintainer makes a release, by hand. The steps are in [docs/RELEASING.md](docs/RELEASING.md).

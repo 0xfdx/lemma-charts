@@ -2,7 +2,8 @@
 # writes the sizes and the release notes to the run summary.
 #
 # It never publishes. There is no registry token in this repository, and
-# package.json has "private": true, so "npm publish" refuses to run.
+# no step here calls "npm publish". Only the maintainer publishes, by hand.
+# The steps are in docs/RELEASING.md.
 name: Release dry run
 on:
   workflow_dispatch:
@@ -34,9 +35,6 @@ jobs:
           rustup target add wasm32-unknown-unknown
           npm ci
           echo "CHROME=$(command -v google-chrome)" >> "$GITHUB_ENV"
-      - name: Check that publishing is switched off
-        run: |
-          node -e "if (require('./package.json').private !== true) { console.error('package.json must keep its private flag until the maintainer approves a release'); process.exit(1); }"
       - name: Check formatting and run native tests
         run: |
           cargo fmt --all --check

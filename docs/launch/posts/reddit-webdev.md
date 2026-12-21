@@ -32,7 +32,7 @@ chart.addIndicator('rsi');
 
 The engine is Rust compiled to WebAssembly. The download is about 570 kB with gzip. Lightweight Charts is about 62 kB. In return a million candles load in about 150 ms on an M1 Pro laptop. For a small chart on a page that must load fast, a smaller library is the better pick. Numbers and method: https://0xfdx.github.io/lemma-charts/benchmarks/
 
-It is version 0.1.0 and not on npm yet.
+It is version 0.1.0, the first release on npm.
 
 ## Questions you could ask readers
 

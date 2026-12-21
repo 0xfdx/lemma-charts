@@ -23,7 +23,7 @@ This page puts Lemma Charts next to three other open-source chart libraries that
 | TypeScript types | In the package | In the package | In the package | In the package |
 | Framework help | Tested examples: React, Next.js, Vue, Svelte, Angular, Web Components | [Guides](https://tradingview.github.io/lightweight-charts/tutorials): React, Vue, Web Components | None from the project itself | [Snippets](https://klinecharts.com/en-US/guide/quick-start): React, Vue, Angular, Preact, Solid, Svelte |
 | Other chart types | No. Candlesticks only | Line, area, bar, baseline, histogram | Many: line, bar, pie, map and more | An OHLC bar view and an area view of the prices |
-| On the npm registry | Not yet. A file on GitHub Pages | Yes | Yes | Yes |
+| On the npm registry | Yes | Yes | Yes | Yes |
 | Size of the main file, with gzip [⁵](#notes) | 568 kB in 4 files | 62 kB | 362 kB (full build) | 60 kB |
 
 "Not found in the docs" means the documentation and the type file show no such feature. No page says that it is missing.
@@ -31,7 +31,7 @@ This page puts Lemma Charts next to three other open-source chart libraries that
 ## What Lemma Charts does not do well yet
 
 - **It is big.** The download is many times larger than Lightweight Charts or KLineChart. See the start-up numbers in the [benchmark](benchmarks/README.md).
-- **It is young.** Version 0.1.0, one maintainer, no release on the npm registry. The other three have years of use behind them.
+- **It is young.** Version 0.1.0 is its first release, and it has one maintainer. The other three have years of use behind them.
 - **Candlesticks only.** No line, area or Heikin-Ashi view of the price, and no price scale in log steps or percent.
 - **Times are shown in UTC.** There is no setting for a time zone.
 - **The toolbar text is English only.**
