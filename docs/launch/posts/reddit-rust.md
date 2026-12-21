@@ -32,7 +32,7 @@ From the saved run named in [`pitch.md`](../pitch.md). Always say the machine an
 
 - The `.wasm` file is 1.5 MB, or 0.55 MB with gzip. The script engine is the biggest part of it, about a third.
 - WebAssembly memory does not shrink after a chart is destroyed. A million bars leave about 158 MB in use.
-- Candlesticks only. Version 0.1.0. Not on crates.io or npm.
+- Candlesticks only. A 0.x version. It is on npm, but the crates are not on crates.io.
 
 ## Only you can add
 

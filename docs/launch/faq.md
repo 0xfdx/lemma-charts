@@ -70,7 +70,7 @@ No. A signal script can put a mark on a candle, for example where two averages c
 
 ## Is it ready for production?
 
-It is version 0.1.0. The JavaScript API can still change before 1.0, and the [version rules](../VERSIONING.md) say how changes are announced. Saved drawings will keep loading in newer versions. Try it on something real and tell me what breaks.
+It is a 0.x version. The JavaScript API can still change before 1.0, and the [version rules](../VERSIONING.md) say how changes are announced. Saved drawings will keep loading in newer versions. Try it on something real and tell me what breaks.
 
 ## What is the license? Do I have to show a logo?
 

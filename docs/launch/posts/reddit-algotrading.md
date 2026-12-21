@@ -48,4 +48,4 @@ plot(slow, "Slow");
 
 - The marks are only marks. Acting on them is the reader's own code and own risk.
 - This is not trading advice. All examples use made-up data.
-- Limits: version 0.1.0, candlesticks only, times in UTC only, no log price scale, a download of about 570 kB with gzip.
+- Limits: a 0.x version, candlesticks only, times in UTC only, no log price scale, a download of about 570 kB with gzip.

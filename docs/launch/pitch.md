@@ -38,7 +38,7 @@ chart.tick(Date.now(), 101.25);  // a live price
 
 ## Numbers you may quote
 
-All from the saved run [`2026-12-20-apple-m1-pro`](../benchmarks/results/2026-12-20-apple-m1-pro/): Apple M1 Pro laptop, Chrome 159, middle value of five trials. Always say the machine and link to the [benchmark page](https://0xfdx.github.io/lemma-charts/benchmarks/).
+All from the saved run [`2026-12-21-apple-m1-pro`](../benchmarks/results/2026-12-21-apple-m1-pro/): Apple M1 Pro laptop, Chrome 159, middle value of five trials. Always say the machine and link to the [benchmark page](https://0xfdx.github.io/lemma-charts/benchmarks/).
 
 | Job | Lemma Charts | Lightweight Charts 5.4.0 | Apache ECharts 6.1.0 |
 | --- | ---: | ---: | ---: |
@@ -55,7 +55,7 @@ If you run the benchmark again, change the numbers here and in every post before
 People trust a project more when it names its own limits. Say these before someone else does.
 
 - **The download is bigger than the others:** about 570 kB with gzip, about 9 times Lightweight Charts.
-- **It is new:** version 0.1.0 is the first release, and there is one maintainer.
+- **It is new:** the first release was in December 2026, and there is one maintainer.
 - **Candlesticks only.** No line or area view, no log scale, times in UTC only.
 - **Measured on one laptop.** No real phones, no Firefox or Safari numbers yet.
 - **Memory is not given back** to the browser after a chart is destroyed. The next chart uses it again.
