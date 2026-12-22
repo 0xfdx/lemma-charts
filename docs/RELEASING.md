@@ -79,7 +79,14 @@ Do these in order. Stop at the first step that fails.
 
    A plain `npm install lemma-charts` can still give the older version for a few minutes on a machine that asked npm shortly before. npm remembers an answer for five minutes.
 
-9. Merge the pull request to `main`.
+9. Merge the pull request to `main`. Move `main` forward to the commit of the pull request, so the commit keeps its hash and the tag in the next step points at a commit on `main`:
+
+   ```sh
+   git push origin <branch>:main
+   ```
+
+   The rules of `main` allow this push when the check **All checks passed** is green on that commit. The squash and rebase buttons on GitHub make a new commit with another hash.
+
 10. Tag the commit the package was built from and make a GitHub release with the same file:
 
     ```sh

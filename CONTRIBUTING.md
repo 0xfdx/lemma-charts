@@ -87,6 +87,17 @@ Do not commit the folders `pkg/`, `dist/`, `target/` and `node_modules/`. They a
 
 GitHub Actions then checks formatting, runs the native and browser tests, builds the website, installs the package in an empty project and builds every example. Pull requests never deploy. A green `main` deploys the website and the package file to GitHub Pages.
 
+### The rules of the main branch
+
+A GitHub ruleset protects `main`. It holds for everyone, the maintainer too:
+
+- `main` can not be deleted.
+- History on `main` can not be rewritten. A forced push is refused.
+- History stays a straight line. There are no merge commits.
+- A commit can only go to `main` after the check **All checks passed** is green on that same commit. So every change is first pushed to another branch, where a pull request runs the checks.
+
+The rules are also kept as a file, [.github/rulesets/main.json](.github/rulesets/main.json). Change the file and the ruleset on GitHub together.
+
 ## The website, examples and benchmark
 
 - **Website.** Pages are Markdown or HTML files in `site/pages/`. `site/build.mjs` wraps them in the layout. Write short sentences and plain words.

@@ -96,6 +96,24 @@ jobs:
           export CHROME="$(command -v google-chrome)"
           node examples/verify.mjs "$EXAMPLE" --software
 
+  # One check for the rules of the main branch to ask for. It is green only
+  # when the tests and every example are green. It always runs: a check that
+  # was skipped would count as passed.
+  gate:
+    name: All checks passed
+    needs: [verify, examples]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fail unless the tests and every example passed
+        env:
+          VERIFY: ${{ needs.verify.result }}
+          EXAMPLES: ${{ needs.examples.result }}
+        run: |
+          echo "verify: $VERIFY, examples: $EXAMPLES"
+          [ "$VERIFY" = "success" ] && [ "$EXAMPLES" = "success" ]
+
   deploy:
     needs: [verify, examples]
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository == '0xfdx/lemma-charts'
