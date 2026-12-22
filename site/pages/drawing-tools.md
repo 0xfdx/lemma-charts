@@ -30,6 +30,8 @@ Drag a drawing to move it. Drag one of its end points to reshape it. Hold Alt wh
 
 The list button shows all drawings. There you can hide, lock or delete each one. Two more buttons lock or hide all of them at once.
 
+The folder button of a drawing puts it in a folder. Type a name, or `London/Breakouts` for a folder in a folder. Leave the name empty to take the drawing out of its folder. A folder has its own buttons to hide or lock all of its drawings. Press the name of a folder to rename it. A folder goes away when no drawing is in it.
+
 ## Save and load
 
 Your app decides where drawings are kept. The chart gives you one JSON string and takes it back later.
@@ -56,6 +58,8 @@ The saved text is easy to read. Each drawing is one row:
 ```
 
 The first number is the tool number from the lists below. Then come the time and price of the first point and of the second point, the color, the width and the label.
+
+A drawing in a folder has one more item at the end of its row: `{"v":1,"path":[["London",false,false],["Breakouts",false,false]]}`. Each folder is its name, whether it is hidden and whether it is locked. Version 0.2.1 and older can not read a file with folders.
 
 ## Price alerts
 

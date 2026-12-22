@@ -1,5 +1,6 @@
 pub mod plan;
 pub mod script;
+mod templates;
 
 use crate::chart::Chart;
 use crate::json::{Fields, list_of, text};
@@ -1809,6 +1810,9 @@ impl Chart {
             // One with a pane is in its pane, or in the lower part of the price pane.
             if indicator.has_pane() {
                 continue;
+            }
+            if let Some(spec) = indicator.described.profile {
+                self.draw_profiles(scene, spec);
             }
             for (place, look) in indicator.spec.looks.iter().enumerate() {
                 let thickness = (look.width as f64 * self.view.scale).round().max(1.0);

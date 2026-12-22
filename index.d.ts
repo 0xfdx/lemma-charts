@@ -23,6 +23,11 @@ export interface Theme {
   text: number;
   hollow?: boolean;
 }
+export interface IndicatorTemplate {
+  name: string;
+  /** Text from `saveIndicators()`. */
+  indicators: string;
+}
 export interface Options {
   intervalMs?: number;
   decimals?: number;
@@ -31,6 +36,7 @@ export interface Options {
   controls?: boolean;
   chartShift?: boolean;
   timeframes?: readonly number[];
+  indicatorTemplates?: readonly IndicatorTemplate[];
   reducedMotion?: boolean;
   label?: string;
   forceWebGL?: boolean;
@@ -68,6 +74,8 @@ export interface Chart {
   readonly timeframes: readonly number[];
   timeframe(): number;
   setTimeframe(ms:number): void;
+  addTimeframe(ms:number): boolean;
+  removeTimeframe(ms:number): boolean;
   scroll(): {autoScroll:boolean; chartShift:boolean; fixedX:number; shiftX:number};
   setAutoScroll(on:boolean):void;
   setChartShift(on:boolean):void;
@@ -103,6 +111,8 @@ export interface Chart {
   removeIndicator(id: number): boolean;
   registerIndicator(name: string, script: string): void;
   indicators(): {rows: Indicator[]};
+  saveIndicators(): string;
+  restoreIndicators(json: string, options?: {add?: boolean}): void;
   addOverlay(draw: Overlay): Dispose;
   use(plugin: Plugin): Dispose;
   invalidate(): void;

@@ -30,6 +30,19 @@ try {
     assert.ok((await view()).count>=63);
     await choose(60000);
     assert.equal((await view()).count,91000);
+    // A timeframe of your own: the + button, or the last choice of the narrow list.
+    const listed = page.evaluate(()=>new Promise(r=>demo.element.addEventListener('timeframeschange',e=>r(e.detail),{once:true})));
+    if (mobile) await page.selectOption('#compact','custom');
+    else await page.click('#periods [data-custom]');
+    await page.fill('#panel input[aria-label="Length"]','7');
+    await page.keyboard.press('Enter');
+    assert.ok((await listed).includes(420000));
+    assert.equal(await page.evaluate(()=>demo.timeframe()),420000);
+    assert.equal(await page.evaluate(()=>demo.removeTimeframe(420000)),false,'the shown timeframe stays');
+    await choose(420000);
+    await choose(60000);
+    assert.equal(await page.evaluate(()=>demo.removeTimeframe(420000)),true);
+    assert.ok(!(await page.evaluate(()=>demo.timeframes)).includes(420000));
     await page.click('#shift');
     await page.click('#auto');
     const scroll=()=>page.evaluate(()=>demo.scroll());
@@ -56,6 +69,15 @@ try {
     await page.getByText('+ MA cross',{exact:false}).click();
     assert.ok(await page.evaluate(()=>demo.signals(90000,91000).length>0));
     await page.click('#studies');
+    // Save the indicators as a template, take them off, and put them on again.
+    const kept = page.evaluate(()=>new Promise(r=>demo.element.addEventListener('indicatortemplateschange',e=>r(e.detail),{once:true})));
+    await page.fill('#panel input[aria-label="Template name"]','Signals');
+    await page.keyboard.press('Enter');
+    assert.equal((await kept)[0].name,'Signals');
+    await page.getByText('Remove',{exact:true}).click();
+    await page.getByRole('button',{name:'Replace'}).click();
+    assert.equal(await page.evaluate(()=>demo.indicators().rows.length),1);
+    await page.click('#studies');
     await page.getByText('Remove',{exact:true}).click();
     await page.click('#panel [aria-label="Close"]');
     await page.click('#scripts');
@@ -76,8 +98,19 @@ try {
     await page.fill('#panel input[type=number]','3');
     await page.getByText('Apply',{exact:true}).click();
     await page.click('#draw-all-toggle');
-    await page.getByText('Hide',{exact:true}).click();
-    await page.getByText('Show',{exact:true}).click();
+    await page.click('#panel [aria-label="Hide"]');
+    assert.equal(await page.getAttribute('#panel [aria-label="Hide"]','aria-pressed'),'true');
+    await page.click('#panel [aria-label="Hide"]');
+    // Put the drawing in a folder in a folder. The folder goes into the saved drawings.
+    await page.click('#panel [aria-label="Folder"]');
+    await page.fill('#panel input[aria-label="Folder"]','London/Breakouts');
+    await page.keyboard.press('Enter');
+    const folder = ()=>page.evaluate(()=>JSON.parse(demo.saveDrawings()).drawings[0][20]);
+    assert.deepEqual(await folder(),{v:1,path:[['London',false,false],['Breakouts',false,false]]});
+    assert.equal(await page.locator('#panel .folder').count(),2);
+    await page.locator('#panel .folder [aria-label="Hide"]').first().click();
+    assert.equal((await folder()).path[0][1],true,'the folder is hidden');
+    await page.locator('#panel .folder [aria-label="Hide"]').first().click();
     await page.click('#panel [aria-label="Close"]');
     const results = await page.evaluate(async()=>{
       const c = demo;
@@ -91,6 +124,18 @@ try {
       const id = c.addIndicator('sma');
       check(c.setInputs(id,[15]) && c.indicators().rows[0].inputs[0].value===15,'inputs');
       check(c.removeIndicator(id),'remove');
+      c.addIndicator('rsi');
+      const template=c.saveIndicators();
+      c.removeIndicator(c.indicators().rows[0].id);
+      c.restoreIndicators(template);
+      check(c.indicators().rows.length===1 && c.indicators().rows[0].script==='rsi','template');
+      let refused=0;
+      try { c.restoreIndicators(template,{add:true}); } catch { refused++; }
+      try { c.restoreIndicators('{"version":1,"indicators":[{"script":"nope"}]}'); } catch { refused++; }
+      check(refused===2 && c.indicators().rows.length===1,'template is all or nothing');
+      c.removeIndicator(c.indicators().rows[0].id);
+      const tpo=c.addIndicator('tpo');
+      check(tpo!=null && c.removeIndicator(tpo),'tpo');
       c.registerIndicator('custom','indicator("Custom"); plot(close);');
       check(c.addIndicator('custom') != null,'custom indicator');
       let drew=0, cleaned=0;

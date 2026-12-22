@@ -31,7 +31,7 @@ header::-webkit-scrollbar{display:none}
 .plain svg{width:16px;height:16px;color:var(--soft)}
 .plain:hover,.plain[aria-expanded=true]{border-color:var(--edge-strong)}
 select{appearance:none;-webkit-appearance:none;padding-right:30px;cursor:pointer;background:var(--ground) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23a9a5c8' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 4.5 3 3 3-3'/%3E%3C/svg%3E") no-repeat right 10px center/12px}
-#compact{display:none;flex:none;height:34px;padding-left:12px;border-radius:10px}
+#compact{display:none;flex:none;width:76px;height:34px;padding-left:12px;border-radius:10px;text-overflow:ellipsis}
 /* The window for lists and settings. */
 #panel{position:absolute;z-index:6;left:62px;top:calc(var(--bar) + 8px);max-height:calc(100% - var(--bar) - 16px);width:min(340px,100% - 70px);padding:8px;border:1px solid var(--edge);border-radius:14px;background:var(--card);box-shadow:0 18px 48px rgba(0,0,0,.5);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--edge) transparent}
 #panel.wide{left:8px;width:min(430px,100% - 16px)}
@@ -49,8 +49,28 @@ select{appearance:none;-webkit-appearance:none;padding-right:30px;cursor:pointer
 #panel label>input[type=number]{flex:none;width:96px;margin-left:auto;font-family:var(--mono);font-size:12px}
 #panel label>input[type=checkbox],#panel label>input[type=color]{margin-left:auto}
 #panel>select{width:calc(100% - 16px);margin:4px 8px}
+#panel section>span:first-child{padding:0 10px}
+#panel section>span~button{color:var(--soft);font-size:12px}
+#panel section>span~button:hover{color:var(--ink)}
+/* A row with a box to type in, and what goes with it. */
+#panel section.inline{flex-wrap:nowrap;gap:8px;margin:4px 8px}
+#panel section.inline>input{flex:1;min-width:0}
+#panel section.inline>input[type=number]{font-family:var(--mono);font-size:12px}
+#panel section.inline>select{flex:none}
+/* Small picture buttons at the end of a row of the list of drawings. */
+#panel section>.tiny{flex:none;display:grid;place-items:center;width:30px;min-height:30px;padding:0;color:var(--soft)}
+#panel section>.tiny svg{width:16px;height:16px}
+#panel section>.tiny:hover{color:var(--ink)}
+#panel section>.tiny[aria-pressed=true]{color:var(--accent-text);background:transparent}
+#panel section>.room{flex:none;width:30px}
+/* Folders of drawings. A hidden folder, and what is in it, is dimmed. */
+#panel .folder>button:first-child svg{color:var(--soft)}
+#panel .off>:first-child{opacity:.5}
+#panel small.heading{margin:6px 8px 0;padding:10px 0 4px;border-top:1px solid var(--edge);color:var(--ink);font-weight:600}
+#panel .head+small.heading{margin-top:0;padding-top:4px;border-top:0}
 #panel small{display:block;padding:6px 8px 4px;color:var(--soft);font-size:12px}
 #panel small:empty{display:none}
+#panel small.error{color:var(--warn)}
 #panel .primary{justify-content:center;width:calc(100% - 16px);margin:8px 8px 4px;border-radius:999px;color:#fff;background:var(--accent-deep);font-weight:600}
 #panel .primary:hover{background:var(--accent)}
 #panel .danger{justify-content:center;color:var(--down)}
@@ -197,11 +217,23 @@ details section input[type=number]{width:72px!important}
   <template id="draw-icon-71"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2.5 15.5 6 12M6 12V5h9.5v7Z"/><path d="M8.5 8.5h4.5"/></svg></template>
   <template id="draw-icon-72"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 16V2.5M4.5 3l9 3.5-9 3.5"/></svg></template>
   <template id="draw-icon-73"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2.5 12.5C4.5 2 8 2 9 9s4.5 7 6.5-3.5"/><circle class="dot" cx="2.5" cy="12.5" r="1.2"/><circle class="dot" cx="15.5" cy="5.5" r="1.2"/></svg></template>
+  <template id="draw-icon-folder"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2.5 5.2v8.3a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V7.2a1 1 0 0 0-1-1H8.8L7.3 4.2H3.5a1 1 0 0 0-1 1Z"/></svg></template>
+  <template id="draw-icon-plus"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 4v10M4 9h10"/></svg></template>
   <template id="draw-icon-close"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m5 5 8 8M13 5l-8 8"/></svg></template>
   <template id="draw-icon-more"><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M1.5 5.2 4 2.8l2.5 2.4"/></svg></template>
 `;
 
-export function mountControls(host, chart, engine, signal) {
+// The timeframes a chart offers when the page does not pick its own.
+// Others in the list are ones the user made, and the list can remove them.
+const STANDARD = [60000,300000,900000,3600000,14400000,86400000];
+const DAY = 86400000;
+// A timeframe as short text: 7m, 4h, 1d.
+function timeframeName(ms) {
+  const unit=[86400000,3600000,60000,1000,1].find(u=>ms%u===0);
+  return ms/unit+({86400000:'d',3600000:'h',60000:'m',1000:'s',1:'ms'})[unit];
+}
+
+export function mountControls(host, chart, engine, signal, options = {}) {
   const ui = host.attachShadow({mode:'open'});
   ui.innerHTML = markup;
   const get = id => ui.getElementById(id);
@@ -253,12 +285,40 @@ export function mountControls(host, chart, engine, signal) {
     parent.append(row);
     return el;
   }
-  function note(text) {
+  function note(text, kind='') {
     const el = document.createElement('small');
     el.textContent = text;
+    if (kind) el.className = kind;
     panel.append(el);
     return el;
   }
+  // A small picture button. `on` shows a setting that is on, like hidden.
+  function tiny(picture, label, title, action, on) {
+    const el = button('',action,'tiny');
+    el.append(icon(picture));
+    el.setAttribute('aria-label',label);
+    el.title = title;
+    if (on != null) pressed(el,on);
+    return el;
+  }
+  const room = () => Object.assign(document.createElement('span'),{className:'room'});
+  function row(className='') {
+    const el = document.createElement('section');
+    if (className) el.className = className;
+    panel.append(el);
+    return el;
+  }
+  function textBox(label, value='', type='text') {
+    const el = document.createElement('input');
+    el.type = type;
+    el.value = value;
+    el.setAttribute('aria-label', label);
+    return el;
+  }
+  // Enter in a box does what the main button of the window does.
+  const onEnter = (el, action) => el.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); action(); }
+  });
   function run(action) { action(); chart.invalidate(); }
   function toggle(id, on) {
     rail('tools-body').hidden = !on;
@@ -324,22 +384,97 @@ export function mountControls(host, chart, engine, signal) {
   rail('undo').onclick=chart.undo;
   rail('redo').onclick=chart.redo;
   rail('clear').onclick=()=>{close();run(()=>engine.drawing_remove_all());};
+  // A folder is a path of names. The list shows each folder once, with
+  // the folders in it and then its drawings, each level a step to the right.
+  const pathText = path => path.map(part=>part[0]).join('/');
   function drawings() {
     open(rail('all-toggle'),'Drawings');
     const list = JSON.parse(engine.drawing_list());
     if (!list.length) note('No drawings yet.');
+    const top = {folders:new Map(), items:[]};
     list.forEach((item,i)=>{
-      const row = document.createElement('section');
-      const pick = action=>{
-        run(()=>engine.drawing_list_pick(i,action));
-        if (action===1) {close();lastSelection=null;}
-        else drawings();
-      };
-      const name = button(item.label||item.name,()=>pick(1));
-      name.prepend(icon(item.kind));
-      row.append(name,button(item.hidden?'Show':'Hide',()=>pick(2)),button(item.locked?'Unlock':'Lock',()=>pick(3)),button('Delete',()=>pick(4)));
-      panel.append(row);
+      let node = top;
+      item.folder.forEach((part,level)=>{
+        const key = part[0];
+        if (!node.folders.has(key)) node.folders.set(key,{path:item.folder.slice(0,level+1),folders:new Map(),items:[]});
+        node = node.folders.get(key);
+      });
+      node.items.push([item,i]);
     });
+    const indent = (el,level) => { if (level) el.style.paddingLeft = level*14+'px'; };
+    const show = (node, level, hiddenAbove) => {
+      for (const folder of node.folders.values()) {
+        const [, hidden, locked] = folder.path[folder.path.length-1];
+        const path = pathText(folder.path);
+        const head = row('folder'+(hidden||hiddenAbove?' off':''));
+        indent(head, level);
+        const name = button(folder.path[folder.path.length-1][0],()=>moveForm({path}));
+        name.prepend(icon('folder'));
+        name.title = 'Rename '+path;
+        const change = action => () => {
+          const problem = engine.drawing_folder(-1,path,'',action);
+          chart.invalidate();
+          if (!problem) drawings();
+        };
+        head.append(name,
+          tiny(hidden?'eye-off':'eye','Hide',hidden?'Show this folder again':'Hide this folder and all in it',change('hide'),hidden),
+          tiny('lock','Lock',locked?'Unlock this folder':'Lock this folder and all in it',change('lock'),locked),
+          room(),room());
+        show(folder, level+1, hidden||hiddenAbove);
+      }
+      for (const [item,i] of node.items) {
+        const line = row(item.folder.some(part=>part[1])?'off':'');
+        indent(line, level);
+        const pick = action=>{
+          run(()=>engine.drawing_list_pick(i,action));
+          if (action===1) {close();lastSelection=null;}
+          else drawings();
+        };
+        const name = button(item.label||item.name,()=>pick(1));
+        name.prepend(icon(item.kind));
+        if (line.classList.contains('off')) {
+          name.disabled = true;
+          name.title = 'Its folder is hidden';
+        }
+        line.append(name,
+          tiny(item.hidden?'eye-off':'eye','Hide',item.hidden?'Show it again':'Hide it',()=>pick(2),item.hidden),
+          tiny('lock','Lock',item.locked?'Unlock it':'Lock it: it can not be moved',()=>pick(3),item.locked),
+          tiny('folder','Folder','Put it in a folder',()=>moveForm({index:i,path:pathText(item.folder),label:item.label||item.name})),
+          tiny('bin','Delete','Delete it. Undo brings it back.',()=>pick(4)));
+      }
+    };
+    show(top, 0, false);
+  }
+  // Put one drawing into a folder, or give a folder a new name or place.
+  function moveForm({index, path, label}) {
+    const one = index != null;
+    open(rail('all-toggle'), one ? 'Put “'+label+'” in a folder' : 'Rename folder');
+    const known = new Set();
+    for (const item of JSON.parse(engine.drawing_list()))
+      item.folder.forEach((_,level)=>known.add(pathText(item.folder.slice(0,level+1))));
+    const choices = document.createElement('datalist');
+    choices.id = 'folder-paths';
+    for (const name of [...known].sort()) choices.append(new Option(name));
+    const box = textBox('Folder', path);
+    box.placeholder = 'London/Breakouts';
+    box.maxLength = 340;
+    box.setAttribute('list','folder-paths');
+    row('inline').append(box, choices);
+    note(one ? 'Pick a folder or type a new name. Use / for a folder in a folder. Leave it empty for no folder.'
+      : 'Use / to put it in another folder, like London/Breakouts.');
+    const msg = note('', 'error');
+    const apply = () => {
+      const to = box.value.split('/').map(part=>part.trim()).join('/');
+      if (to === path) return drawings();
+      const problem = engine.drawing_folder(one ? index : -1, one ? '' : path, to, 'move');
+      chart.invalidate();
+      if (problem) msg.textContent = problem;
+      else drawings();
+    };
+    onEnter(box, apply);
+    panel.append(button(one ? 'Move' : 'Rename', apply, 'primary'));
+    box.focus();
+    box.select();
   }
   rail('all-toggle').onclick=()=>owner===rail('all-toggle')?close():drawings();
   function edit(d) {
@@ -362,7 +497,7 @@ export function mountControls(host, chart, engine, signal) {
       return group;
     };
     const periods=details('Visible timeframes');
-    const options=[...get('compact').options].map(o=>[+o.value,field(o.text,!d.onlyBars?.length||d.onlyBars.includes(+o.value),'checkbox',periods)]);
+    const options=chart.timeframes.map(ms=>[ms,field(timeframeName(ms),!d.onlyBars?.length||d.onlyBars.includes(ms),'checkbox',periods)]);
     const rows=[];
     if (d.hasLevels) {
       const group=details('Fibonacci levels');
@@ -416,6 +551,8 @@ export function mountControls(host, chart, engine, signal) {
       panel.append(row);
     }
     if(current.length) note('Select an active study above to change its inputs.');
+    templatesPart(current.length>0);
+    if(current.length||templates.length) note('Add an indicator','heading');
     for(const script of chart.scripts()) {
       const row=document.createElement('section');
       row.append(button('+ '+script.title+(script.strategy?' · Signals':''),()=>{
@@ -428,6 +565,58 @@ export function mountControls(host, chart, engine, signal) {
       }));
       panel.append(row);
     }
+  }
+  // Templates: the indicators of a chart under a name, to put on again.
+  // The toolbar keeps them while the chart is open. The page can keep them
+  // longer: it gets them with the event and gives them back as an option.
+  let templates = (Array.isArray(options.indicatorTemplates) ? options.indicatorTemplates : [])
+    .filter(t => typeof t?.name === 'string' && t.name.trim() && typeof t.indicators === 'string')
+    .map(t => ({name:t.name.trim().slice(0,40), indicators:t.indicators}));
+  function keepTemplates(list) {
+    templates = list;
+    chart.element.dispatchEvent(new CustomEvent('indicatortemplateschange',{detail:templates.map(t=>({...t}))}));
+  }
+  function templatesPart(any) {
+    if (!templates.length && !any) return;
+    note('Templates','heading');
+    const rows = templates.map(t => {
+      const line = row();
+      const name = document.createElement('span');
+      name.textContent = t.name;
+      const replace = button('Replace',()=>use(t,false));
+      const add = button('Add',()=>use(t,true));
+      replace.title = 'Take the indicators on the chart off, and put these on';
+      add.title = 'Add these to the indicators on the chart';
+      line.append(name,replace,add,button('Delete',()=>{keepTemplates(templates.filter(other=>other!==t));studies();}));
+      return line;
+    });
+    let box;
+    if (any) {
+      box = textBox('Template name');
+      box.placeholder = 'Template name';
+      box.maxLength = 40;
+      const save = button('Save',()=>{
+        const name = box.value.trim();
+        if (!name) return msg.textContent = 'Type a name first.';
+        if (templates.some(t=>t.name===name)) return msg.textContent = 'That name is in use. Pick another one.';
+        if (templates.length >= 40) return msg.textContent = 'There are 40 templates. Delete one first.';
+        keepTemplates([...templates,{name,indicators:chart.saveIndicators()}]);
+        studies();
+      });
+      save.title = 'Save the indicators on the chart as a template';
+      onEnter(box, save.onclick);
+      row('inline').append(box,save);
+    }
+    const msg = note('', 'error');
+    function use(t, add) {
+      try {
+        chart.restoreIndicators(t.indicators,{add});
+        close();
+      } catch (error) {
+        msg.textContent = error.message;
+      }
+    }
+    return {rows, box};
   }
   function editor(script) {
     open(get('scripts'),'Rhai script',true);
@@ -451,15 +640,72 @@ export function mountControls(host, chart, engine, signal) {
   get('scripts').onclick=()=>owner===get('scripts')?close():editor();
   get('auto').onclick=()=>chart.setAutoScroll(!chart.scroll().autoScroll);
   get('shift').onclick=()=>chart.setChartShift(!chart.scroll().chartShift);
-  for(const ms of chart.timeframes) {
-    const unit=[86400000,3600000,60000,1000,1].find(u=>ms%u===0);
-    const label=ms/unit+({86400000:'d',3600000:'h',60000:'m',1000:'s',1:'ms'})[unit];
-    const b=button(label,()=>chart.setTimeframe(ms));
-    b.value=ms;
-    get('periods').append(b);
-    get('compact').add(new Option(label,ms));
+  // The timeframe buttons, and the same list for a narrow chart. The last
+  // button and the last choice open the window for a timeframe of your own.
+  // The list has a fixed width, so the long last choice does not make it wider.
+  function showTimeframes() {
+    const row=get('periods'), list=get('compact');
+    row.replaceChildren();
+    list.replaceChildren();
+    for(const ms of chart.timeframes) {
+      const b=button(timeframeName(ms),()=>chart.setTimeframe(ms));
+      b.value=ms;
+      row.append(b);
+      list.add(new Option(timeframeName(ms),ms));
+    }
+    const more=button('',()=>owner===more?close():customTimeframe(more));
+    more.append(icon('plus'));
+    more.title='Custom timeframe: candles of any length';
+    more.setAttribute('aria-label','Custom timeframe');
+    more.dataset.custom='';
+    row.append(more);
+    list.add(new Option('Custom…','custom'));
+    previous=undefined;
   }
-  get('compact').onchange=e=>chart.setTimeframe(+e.target.value);
+  function customTimeframe(anchor) {
+    open(anchor,'Custom timeframe');
+    const base=chart.timeframes[0];
+    const own=chart.timeframes.filter(ms=>ms!==base&&!STANDARD.includes(ms));
+    if(own.length) note('Your timeframes','heading');
+    for(const ms of own) {
+      const line=row();
+      const remove=button('Remove',()=>{chart.removeTimeframe(ms);customTimeframe(anchor);});
+      remove.disabled=ms===chart.timeframe();
+      remove.title=remove.disabled?'It is shown now. Show another timeframe first.':'Remove '+timeframeName(ms)+' from the list';
+      line.append(button(timeframeName(ms),()=>{chart.setTimeframe(ms);close();}),remove);
+    }
+    const amount=textBox('Length','','number');
+    amount.min=1;
+    amount.step=1;
+    amount.placeholder='7';
+    const unit=document.createElement('select');
+    unit.setAttribute('aria-label','Unit');
+    unit.add(new Option('minutes',60000));
+    unit.add(new Option('hours',3600000));
+    row('inline').append(amount,unit);
+    const msg=note('','error');
+    const apply=()=>{
+      const count=amount.valueAsNumber, ms=count*+unit.value;
+      if(!Number.isInteger(count)||count<1||ms>=DAY||ms<base||ms%base){
+        msg.textContent=base===60000?'Use whole minutes or hours, less than a day.'
+          :'Use a length made of whole '+timeframeName(base)+' candles, less than a day.';
+        return;
+      }
+      chart.addTimeframe(ms);
+      chart.setTimeframe(ms);
+      close();
+    };
+    onEnter(amount,apply);
+    panel.append(button('Apply',apply,'primary'));
+    amount.focus();
+  }
+  get('compact').onchange=e=>{
+    if(e.target.value==='custom'){
+      e.target.value=chart.timeframe();
+      customTimeframe(e.target);
+    } else chart.setTimeframe(+e.target.value);
+  };
+  chart.element.addEventListener('timeframeschange',showTimeframes,{signal});
   chart.element.addEventListener('pointerdown',()=>{close();lastSelection=null;previous=undefined;},{signal});
   chart.element.addEventListener('keydown',event=>{
     if(event.key==='Escape') close();
@@ -481,6 +727,7 @@ export function mountControls(host, chart, engine, signal) {
   },{signal});
   signal.addEventListener('abort',()=>clearTimeout(noticeTimer),{once:true});
   let previous;
+  showTimeframes();
   return ()=>{
     const scroll=chart.scroll();
     const period=chart.timeframe();
@@ -503,6 +750,6 @@ export function mountControls(host, chart, engine, signal) {
     pressed(get('auto'),scroll.autoScroll);
     pressed(get('shift'),scroll.chartShift);
     get('compact').value=period;
-    for(const b of get('periods').children) pressed(b,+b.value===period);
+    for(const b of get('periods').children) if(b.value) pressed(b,+b.value===period);
   };
 }

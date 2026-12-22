@@ -130,6 +130,7 @@
       ],
       "signals": [],
       "levels": [],
+      "profile": false,
       "source": "// How much was traded in each bar. In its own pane.\nindicator(\"Volume\");\npane();\nbars(volume);\n"
     },
     {
@@ -147,6 +148,7 @@
       ],
       "signals": [],
       "levels": [],
+      "profile": false,
       "source": "// Simple moving average: the mean of the last closing prices.\nindicator(\"SMA\");\nlet length = input(\"Length\", 20, 2, 500);\nplot(sma(close, length));\n"
     },
     {
@@ -164,6 +166,7 @@
       ],
       "signals": [],
       "levels": [],
+      "profile": false,
       "source": "// A moving average that follows the newest prices more closely.\nindicator(\"EMA\");\nlet length = input(\"Length\", 20, 2, 500);\nplot(ema(close, length));\n"
     },
     {
@@ -184,6 +187,7 @@
       ],
       "signals": [],
       "levels": [],
+      "profile": false,
       "source": "// Bollinger Bands: a moving average with a band over it and one under it.\nindicator(\"BB\");\nlet length = input(\"Length\", 20, 2, 500);\nlet width = input(\"Width\", 2.0, 0.1, 10);\n\nlet middle = sma(close, length);\n// How far the last closing prices are spread around their mean.\nlet off = stdev(close, length) * width;\n\nplot(middle, \"Middle\", \"#fb923c\");\nplot(middle + off, \"Upper\", \"#38bdf8\");\nplot(middle - off, \"Lower\", \"#38bdf8\");\n"
     },
     {
@@ -201,6 +205,7 @@
       ],
       "signals": [],
       "levels": [70, 30],
+      "profile": false,
       "source": "// Relative strength index, from 0 to 100. In its own pane.\nindicator(\"RSI\");\npane(0, 100);\nlet length = input(\"Length\", 14, 2, 500);\n\n// How much the closing price rose or fell from one bar to the next.\nlet step = change(close);\nlet rise = rma(max(step, 0), length);\nlet fall = rma(max(-step, 0), length);\n\n// The part of the moves that went up. A price that did not move at all\n// sits in the middle.\nplot(pick(above(rise + fall, 0), 100 * rise / (rise + fall), 50));\nlevel(70);\nlevel(30);\n"
     },
     {
@@ -222,6 +227,7 @@
       ],
       "signals": [],
       "levels": [0],
+      "profile": false,
       "source": "// MACD: the gap between a fast and a slow moving average. In its own pane.\nindicator(\"MACD\");\npane();\nlet fast = input(\"Fast\", 12, 2, 200);\nlet slow = input(\"Slow\", 26, 2, 400);\nlet smooth = input(\"Signal\", 9, 2, 100);\n\nlet gap = ema(close, fast) - ema(close, slow);\nlet signal = ema(gap, smooth);\n\n// The bars show how far the gap is from its own average.\nhistogram(gap - signal, \"Histogram\");\nplot(gap, \"MACD\");\nplot(signal, \"Signal\");\nlevel(0);\n"
     },
     {
@@ -242,6 +248,7 @@
       ],
       "signals": [],
       "levels": [80, 20],
+      "profile": false,
       "source": "// Stochastic: where the close sits between the lowest and the highest price of the last bars, from 0 to 100. In its own pane.\nindicator(\"Stoch\");\npane(0, 100);\nlet length = input(\"Length\", 14, 1, 500);\nlet smooth = input(\"Smooth\", 3, 1, 100);\nlet slow = input(\"Signal\", 3, 1, 100);\n\nlet bottom = lowest(low, length);\nlet top = highest(high, length);\nlet fast = sma(100 * (close - bottom) / (top - bottom), smooth);\n\nplot(fast, \"%K\");\nplot(sma(fast, slow), \"%D\");\nlevel(80);\nlevel(20);\n"
     },
     {
@@ -261,6 +268,7 @@
       ],
       "signals": ["Cross up", "Cross down"],
       "levels": [],
+      "profile": false,
       "source": "// Mark crossings of two exponential moving averages.\nstrategy(\"MA cross\");\nlet fast = input(\"Fast\", 10, 2, 200);\nlet slow = input(\"Slow\", 30, 3, 400);\nlet a = ema(close, fast);\nlet b = ema(close, slow);\nsignal(\"Cross up\", cross_up(a,b));\nsignal(\"Cross down\", cross_down(a,b));\nplot(a,\"Fast\");\nplot(b,\"Slow\");\n"
     },
     {
@@ -279,6 +287,7 @@
       ],
       "signals": ["Above range", "Below range"],
       "levels": [],
+      "profile": false,
       "source": "// Mark closes outside the previous range.\nstrategy(\"Breakout\");\nlet length = input(\"Length\", 20, 2, 500);\nlet top = highest(high,length)[1];\nlet bottom = lowest(low,length)[1];\nsignal(\"Above range\",above(close,top));\nsignal(\"Below range\",below(close,bottom));\nplot(top,\"High\");\nplot(bottom,\"Low\");\n"
     },
     {
@@ -296,7 +305,26 @@
       ],
       "signals": [],
       "levels": [],
+      "profile": false,
       "source": "// Average true range: how far the price moves in one bar, on average. In its own pane.\nindicator(\"ATR\");\npane();\nlet length = input(\"Length\", 14, 1, 500);\n\n// The range of a bar, with the jump from the close of the bar before.\nlet before = close[1];\nlet range = max(high - low, max(abs(high - before), abs(low - before)));\nplot(rma(range, length));\n"
+    },
+    {
+      "name": "tpo",
+      "title": "TPO Market Profile",
+      "label": "TPO Market Profile 30 36 70",
+      "about": "Market profile (TPO): for each UTC day, one block for each period the price spent at a price. Yellow marks the price visited most.",
+      "place": "price",
+      "warmup": 0,
+      "inputs": [
+        {"name": "Period minutes", "start": 30, "least": 1, "most": 1440, "whole": true},
+        {"name": "Rows", "start": 36, "least": 4, "most": 120, "whole": true},
+        {"name": "Value area %", "start": 70, "least": 1, "most": 100, "whole": true}
+      ],
+      "plots": [],
+      "signals": [],
+      "levels": [],
+      "profile": true,
+      "source": "// Market profile (TPO): for each UTC day, one block for each period the price spent at a price. Yellow marks the price visited most.\nindicator(\"TPO Market Profile\");\nlet minutes = input(\"Period minutes\", 30, 1, 1440);\nlet rows = input(\"Rows\", 36, 4, 120);\nlet area = input(\"Value area %\", 70, 1, 100);\ntime_profile(minutes, rows, area);\n"
     }
   ],
   "limits": {
@@ -311,5 +339,5 @@
     "panes": 4,
     "savedScripts": 40
   },
-  "scriptHelp": "A script has four parts, from top to bottom.\n\n1. What it is       indicator(\"Name\");\n                    pane();  or  pane(0, 100);   for a pane of its own\n2. Its settings     let length = input(\"Length\", 14, 2, 500);\n3. Its lines        open  high  low  close  volume   with  + - * /\n                    sma  ema  rma  sum  highest  lowest  stdev   (line, bars)\n                    prev(line)  line[1]  change(line)  max  min  abs\n                    above(a, b)  below(a, b)  pick(test, yes, no)\n                    use_indicator(\"rsi\", [14])[0]   the line of another indicator\n4. What is drawn    plot(line);  plot(line, \"Name\", \"#38bdf8\");\n                    bars(line);  histogram(line);  level(70);"
+  "scriptHelp": "A script has four parts, from top to bottom.\n\n1. What it is       indicator(\"Name\");\n                    pane();  or  pane(0, 100);   for a pane of its own\n2. Its settings     let length = input(\"Length\", 14, 2, 500);\n3. Its lines        open  high  low  close  volume   with  + - * /\n                    sma  ema  rma  sum  highest  lowest  stdev   (line, bars)\n                    prev(line)  line[1]  change(line)  max  min  abs\n                    above(a, b)  below(a, b)  pick(test, yes, no)\n                    use_indicator(\"rsi\", [14])[0]   the line of another indicator\n4. What is drawn    plot(line);  plot(line, \"Name\", \"#38bdf8\");\n                    bars(line);  histogram(line);  level(70);\n                    time_profile(30, 36, 70);   TPO: period minutes, rows, value area %"
 }

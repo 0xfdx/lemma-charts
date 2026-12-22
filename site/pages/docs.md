@@ -170,6 +170,17 @@ chart.timeframe();           // 900000
 
 Only whole multiples of `intervalMs` are offered. Joined candles start on fixed UTC boundaries. Set your own list with the `timeframes` option. Pass `timeframes: []` if you want to join candles yourself, for example for trading sessions.
 
+People can add a timeframe of their own with the **+** button next to the timeframes, like 7 minutes or 2 hours. Your code can do the same:
+
+```js
+chart.addTimeframe(7 * 60_000);    // true: 7m is in the list now
+chart.removeTimeframe(7 * 60_000); // true: it is gone again
+```
+
+A length that does not fit into a day evenly, like 7 minutes, starts again at each UTC midnight. So the last candle of a day can be shorter.
+
+The chart keeps nothing after the page closes. To keep the timeframes the user made, save the list from the `timeframeschange` event and pass it back in the `timeframes` option. The [events](../api/#events) part of the API page shows how.
+
 ## Indicators
 
 Add a built-in indicator by name. The call returns an id.
@@ -182,6 +193,20 @@ chart.removeIndicator(id);
 ```
 
 The names are on the [indicators page](../indicators/). You can also write your own in a small script language. See [scripts](../rhai/).
+
+### Templates
+
+A template is a set of indicators with their settings, colors and panes. Save the indicators on the chart as text and put them on again later, or on another chart:
+
+```js
+const template = chart.saveIndicators();          // JSON text
+chart.restoreIndicators(template);                // in place of the indicators on the chart
+chart.restoreIndicators(template, { add: true }); // next to them
+```
+
+`restoreIndicators` puts all of the indicators on, or none. If one can not go on, it throws with a plain message and the chart keeps what it had.
+
+In the toolbar, the **Indicators** window has a **Templates** part. People can save the indicators on the chart under a name and put a template on with **Replace** or **Add**. Pass saved templates in the `indicatorTemplates` option, and keep the ones people save from the `indicatortemplateschange` event.
 
 ## Drawings
 
@@ -196,6 +221,8 @@ chart.restoreDrawings(localStorage.getItem('drawings:BTC'));
 ```
 
 Keep one saved set for each instrument. A drawing is tied to times and prices, so it only makes sense on the data it was made on. The list of tools is on the [drawing tools page](../drawing-tools/).
+
+In the list of drawings, people can put drawings in folders, and folders in folders, like `London/Breakouts`. A folder can be hidden or locked with all of its drawings. Folders are saved with the drawings.
 
 Set `controls: false` when you make the chart to hide the built-in toolbar and build your own.
 

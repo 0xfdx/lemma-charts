@@ -9,6 +9,7 @@ use chart_render::SurfaceRenderer;
 use chart_render::webgl2::CanvasRenderer;
 use wasm_bindgen::{JsCast, prelude::*};
 mod drawings_file;
+mod indicators_file;
 use web_sys::{CanvasRenderingContext2d, HtmlCanvasElement};
 const TEXT_LIGHT: &str = "#F2F0FF";
 const TEXT_DARK: &str = "#0B0A14";
@@ -366,14 +367,26 @@ impl CandleChart {
         self.frames
             .tick(&mut self.chart, time as i64, value, volume)
     }
+    /// The list of all drawings. `folder` is the path of the folder of
+    /// each one: for each level its name, if it is hidden and if it is locked.
     pub fn drawing_list(&self) -> String {
         let rows: Vec<_> = self
             .chart
             .drawing_rows()
             .iter()
-            .map(|row| serde_json::json!({"kind": row.kind.number(), "name": row.kind.name(), "label": row.label, "hidden": row.hidden, "locked": row.locked, "selected": row.selected, "onThisBarLength": row.on_this_bar_length}))
+            .zip(self.chart.drawings())
+            .map(|(row, d)| serde_json::json!({"kind": row.kind.number(), "name": row.kind.name(), "label": row.label, "hidden": row.hidden, "locked": row.locked, "selected": row.selected, "onThisBarLength": row.on_this_bar_length, "folder": d.folder}))
             .collect();
         serde_json::Value::Array(rows).to_string()
+    }
+
+    /// Change folders. See `Chart::edit_folder`. An empty answer when it
+    /// worked, or a message for the user.
+    pub fn drawing_folder(&mut self, index: i32, from: &str, to: &str, action: &str) -> String {
+        self.chart
+            .edit_folder(index, from, to, action)
+            .err()
+            .unwrap_or_default()
     }
 
     /// The user pressed something in a row of that list. `action` 1
@@ -603,6 +616,23 @@ impl CandleChart {
     }
     pub fn indicators(&self) -> String {
         self.chart.indicators_json()
+    }
+    /// The indicators of the chart as the text of a template.
+    pub fn indicators_template(&self) -> String {
+        indicators_file::text(&self.chart)
+    }
+    /// Put the indicators of a template on the chart: all of them, or
+    /// none. With `add` they join the ones the chart has. An empty answer
+    /// when it worked, or a message for the user.
+    pub fn indicators_apply(&mut self, text: &str, add: bool) -> String {
+        match indicators_file::parse(text) {
+            None => "This is not a template of indicators.".to_string(),
+            Some(specs) => self
+                .chart
+                .apply_indicator_template(&specs, add)
+                .err()
+                .unwrap_or_default(),
+        }
     }
     pub fn script(&mut self, name: &str, body: &str) -> Result<(), JsValue> {
         self.chart.set_script(name, body).map_err(error)

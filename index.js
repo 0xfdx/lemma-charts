@@ -22,8 +22,9 @@ export async function createChart(container, options = {}) {
       !Number.isInteger(maxBars) || maxBars < 0 || maxBars > 0x7fffffff)
     throw new RangeError('Invalid chart configuration');
   const controls=options.controls!==false;
-  const timeframes=Object.freeze([...new Set([intervalMs,...(options.timeframes??[60000,300000,900000,3600000,14400000,86400000])])]
-    .filter(ms=>Number.isSafeInteger(ms)&&ms>=intervalMs&&ms%intervalMs===0).sort((a,b)=>a-b));
+  const fits=ms=>Number.isSafeInteger(ms)&&ms>=intervalMs&&ms%intervalMs===0;
+  let timeframes=Object.freeze([...new Set([intervalMs,...(options.timeframes??[60000,300000,900000,3600000,14400000,86400000])])]
+    .filter(fits).sort((a,b)=>a-b));
   let period=intervalMs, syncControls;
   await (ready ??= init(options.wasm ? {module_or_path: options.wasm} : undefined)
     .catch(error => { ready = undefined; throw error; }));
@@ -139,11 +140,27 @@ export async function createChart(container, options = {}) {
     return result;
   };
   let signalsEnabled=false;
+  // The list of timeframes changed. The page can keep it for the next visit.
+  function listChanged(list) {
+    timeframes=Object.freeze(list.sort((a,b)=>a-b));
+    root.dispatchEvent(new CustomEvent('timeframeschange',{detail:timeframes}));
+  }
   const chart = {
-    timeframes, timeframe:()=>period,
+    get timeframes() { return timeframes; }, timeframe:()=>period,
     setTimeframe:change(ms=>{
       if(!timeframes.includes(ms))throw new RangeError('Unsupported timeframe');
       if(engine.timeframe(ms))period=ms;
+    }),
+    addTimeframe:change(ms=>{
+      if(!fits(ms))throw new RangeError('Unsupported timeframe');
+      if(timeframes.includes(ms))return false;
+      listChanged([...timeframes,ms]);
+      return true;
+    }),
+    removeTimeframe:change(ms=>{
+      if(ms===intervalMs||ms===period||!timeframes.includes(ms))return false;
+      listChanged(timeframes.filter(t=>t!==ms));
+      return true;
     }),
     scroll(){
       const [auto,shift,fixedX,shiftX]=engine.scroll_options();
@@ -201,6 +218,14 @@ export async function createChart(container, options = {}) {
     removeIndicator: change(id => engine.remove_indicator(id)),
     registerIndicator: change((name, script) => engine.script(name, script)),
     indicators: () => JSON.parse(engine.indicators()),
+    saveIndicators: () => engine.indicators_template(),
+    restoreIndicators: change((json, {add = false} = {}) => {
+      if (typeof json !== 'string') throw new TypeError('Expected saved indicators as text');
+      const problem = engine.indicators_apply(json, !!add);
+      if (problem) throw new Error(problem);
+      // Signal scripts put marks on the chart. A template may hold one.
+      signalsEnabled = true;
+    }),
     addOverlay: change(draw => {
       layers.add(draw);
       return () => { layers.delete(draw); invalidate(); };
@@ -228,7 +253,7 @@ export async function createChart(container, options = {}) {
     if(controls){
       const host=document.createElement('div');
       wrapper.append(host);
-      syncControls=mountControls(host,chart,engine,lifetime.signal);
+      syncControls=mountControls(host,chart,engine,lifetime.signal,options);
     }
     resize();
     observer.observe(root);
