@@ -24,18 +24,31 @@ export interface Theme {
   hollow?: boolean;
 }
 export interface Options {
+  /** Length of one loaded candle in milliseconds, a whole number above 0. Starts as 60000. */
   intervalMs?: number;
+  /** Digits after the point in prices, from 0 to 12. Starts as 2. */
   decimals?: number;
+  /** When more candles than this pile up from live updates, old ones far to the left are dropped. 0 (the start) keeps all; candles given in one setData call are always kept. */
   maxBars?: number;
+  /** Follow the newest candle when new data comes in. Starts as true. */
   autoScroll?: boolean;
+  /** Show the built-in toolbar (timeframes, drawing tools, indicators). false leaves only the chart. Starts as true. */
   controls?: boolean;
+  /** Keep empty room to the right of the newest candle. Starts as false. */
   chartShift?: boolean;
+  /** The timeframes to offer, in milliseconds. Only whole multiples of intervalMs are kept; [] offers intervalMs only. Starts as 1m, 5m, 15m, 1h, 4h, 1d. */
   timeframes?: readonly number[];
+  /** true turns off sliding after a flick and other motion. Starts from the system setting. */
   reducedMotion?: boolean;
+  /** The name screen readers say for the chart. Starts as 'Candlestick chart'. */
   label?: string;
+  /** Use WebGL2 even when WebGPU works. For testing. Starts as false. */
   forceWebGL?: boolean;
+  /** Colors. Starts as the dark colors. See Theme. */
   theme?: Theme;
+  /** Where the WebAssembly file is. Only the first chart on a page reads it; by itself it is found automatically. */
   wasm?: string | URL | WebAssembly.Module;
+  /** Candles to show right away. Same as calling setData after. */
   data?: Data;
 }
 export interface Viewport {
