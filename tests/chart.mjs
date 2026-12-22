@@ -43,6 +43,21 @@ try {
     await choose(60000);
     assert.equal(await page.evaluate(()=>demo.removeTimeframe(420000)),true);
     assert.ok(!(await page.evaluate(()=>demo.timeframes)).includes(420000));
+    if (!mobile) {
+      // Too many timeframe buttons for the width: the menu takes their place.
+      const shown = id => page.locator('#'+id).isVisible();
+      const many = [2,3,10,20,45,90,120,180,300].map(m=>m*60000);
+      await page.evaluate(list=>list.forEach(ms=>demo.addTimeframe(ms)),many);
+      await page.setViewportSize({width:800,height:760});
+      await page.waitForTimeout(100);
+      assert.equal(await shown('compact'),true,'the menu when the buttons do not fit');
+      assert.equal(await shown('periods'),false);
+      assert.equal(await shown('scripts'),true,'Scripts stays in view');
+      await page.evaluate(list=>list.forEach(ms=>demo.removeTimeframe(ms)),many);
+      await page.setViewportSize({width:1200,height:760});
+      await page.waitForTimeout(100);
+      assert.equal(await shown('periods'),true,'the buttons again when they fit');
+    }
     await page.click('#shift');
     await page.click('#auto');
     const scroll=()=>page.evaluate(()=>demo.scroll());
@@ -74,6 +89,13 @@ try {
     await page.fill('#panel input[aria-label="Template name"]','Signals');
     await page.keyboard.press('Enter');
     assert.equal((await kept)[0].name,'Signals');
+    await page.fill('#panel input[aria-label="Template name"]','Second');
+    await page.keyboard.press('Enter');
+    const names = page.locator('#panel .template-name');
+    await page.locator('#panel section:has(> .template-name)').first().getByText('Delete',{exact:true}).press('Enter');
+    assert.equal(await names.first().evaluate(el=>el.matches(':focus')),true,'focus the surviving name');
+    await page.keyboard.press('Enter');
+    assert.deepEqual(await names.allTextContents(),['Second'],'repeated Enter cannot delete another template');
     await page.getByText('Remove',{exact:true}).click();
     await page.getByRole('button',{name:'Replace'}).click();
     assert.equal(await page.evaluate(()=>demo.indicators().rows.length),1);
@@ -108,6 +130,35 @@ try {
     const folder = ()=>page.evaluate(()=>JSON.parse(demo.saveDrawings()).drawings[0][20]);
     assert.deepEqual(await folder(),{v:1,path:[['London',false,false],['Breakouts',false,false]]});
     assert.equal(await page.locator('#panel .folder').count(),2);
+    // A folder folds shut and opens again. Its drawings go out of the list and back.
+    const london = page.locator('#panel .folder').first().locator('button').first();
+    const folders = page.locator('#panel .folder');
+    await folders.nth(1).locator('button').first().click();
+    await london.click();
+    await folders.first().locator('[aria-label="Rename"]').press('Enter');
+    await page.fill('#panel input[aria-label="Folder"]','Tokyo');
+    await page.keyboard.press('Enter');
+    assert.equal(await london.textContent(),'Tokyo');
+    assert.ok(await london.evaluate(el=>el.matches(':focus')),'focus follows the renamed folder');
+    assert.equal(await london.getAttribute('aria-expanded'),'false');
+    assert.equal(await page.locator('#panel .folder').count(),1);
+    await page.locator('#panel .folder').first().locator('button').first().click();
+    assert.equal(await page.locator('#panel .folder').count(),2);
+    const nested = folders.nth(1).locator('button').first();
+    assert.equal(await nested.getAttribute('aria-expanded'),'false','descendant stays folded');
+    await nested.click();
+    await page.click('#panel [aria-label="Folder"]');
+    await page.fill('#panel input[aria-label="Folder"]','Tokyo/Breakouts/Entry/Levels/A/B/C/Long folder name');
+    await page.keyboard.press('Enter');
+    assert.equal(await folders.count(),8);
+    const compactRows = () => page.locator('#panel .drawing-row').evaluateAll(rows =>
+      rows.length===9 && rows.every(el=>el.offsetHeight<=40 && el.scrollWidth<=el.clientWidth+1));
+    assert.ok(await compactRows(),'all eight levels fit without wrapping');
+    if (mobile) {
+      await page.setViewportSize({width:320,height:800});
+      assert.ok(await compactRows(),'deep folders stay compact on small phones');
+      await page.setViewportSize({width:390,height:800});
+    }
     await page.locator('#panel .folder [aria-label="Hide"]').first().click();
     assert.equal((await folder()).path[0][1],true,'the folder is hidden');
     await page.locator('#panel .folder [aria-label="Hide"]').first().click();

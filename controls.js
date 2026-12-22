@@ -32,6 +32,8 @@ header::-webkit-scrollbar{display:none}
 .plain:hover,.plain[aria-expanded=true]{border-color:var(--edge-strong)}
 select{appearance:none;-webkit-appearance:none;padding-right:30px;cursor:pointer;background:var(--ground) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23a9a5c8' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 4.5 3 3 3-3'/%3E%3C/svg%3E") no-repeat right 10px center/12px}
 #compact{display:none;flex:none;width:76px;height:34px;padding-left:12px;border-radius:10px;text-overflow:ellipsis}
+/* Too many timeframe buttons for the width: the menu takes their place. */
+header.crowded #periods{display:none}header.crowded #compact{display:block}
 /* The window for lists and settings. */
 #panel{position:absolute;z-index:6;left:62px;top:calc(var(--bar) + 8px);max-height:calc(100% - var(--bar) - 16px);width:min(340px,100% - 70px);padding:8px;border:1px solid var(--edge);border-radius:14px;background:var(--card);box-shadow:0 18px 48px rgba(0,0,0,.5);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--edge) transparent}
 #panel.wide{left:8px;width:min(430px,100% - 16px)}
@@ -63,8 +65,16 @@ select{appearance:none;-webkit-appearance:none;padding-right:30px;cursor:pointer
 #panel section>.tiny:hover{color:var(--ink)}
 #panel section>.tiny[aria-pressed=true]{color:var(--accent-text);background:transparent}
 #panel section>.room{flex:none;width:30px}
+@media (pointer:coarse){#panel section>.tiny,#panel section>.room{width:36px;min-height:36px}}
 /* Folders of drawings. A hidden folder, and what is in it, is dimmed. */
+#panel .drawing-row{padding-left:min(calc(var(--depth)*12px),15%)}
+#panel .drawing-row>button:first-child{display:flex;align-items:center;gap:5px;padding:0 4px}
+#panel .drawing-row .caption{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#panel .template-name:focus-visible{outline:2px solid var(--accent-text);border-radius:6px}
 #panel .folder>button:first-child svg{color:var(--soft)}
+#panel .folder .fold{flex:none;width:9px;height:9px;stroke-width:1.2;transform:rotate(180deg)}
+#panel .folder>[aria-expanded=false] .fold{transform:rotate(90deg)}
+#panel .folder>[aria-expanded=true]:not(:hover){background:transparent}
 #panel .off>:first-child{opacity:.5}
 #panel small.heading{margin:6px 8px 0;padding:10px 0 4px;border-top:1px solid var(--edge);color:var(--ink);font-weight:600}
 #panel .head+small.heading{margin-top:0;padding-top:4px;border-top:0}
@@ -113,6 +123,9 @@ details section input[type=number]{width:72px!important}
 }
 @container (max-width:370px){
  .plain span{display:none}
+ #panel .drawing-row{padding-left:min(calc(var(--depth)*6px),10%)}
+ #panel .drawing-row>button:first-child{gap:2px;padding:0}
+ #panel .folder>button:first-child svg:not(.fold){display:none}
 }
 </style>
 <header><span id="periods" class="group" role="group" aria-label="Timeframe"></span><select id="compact" aria-label="Timeframe"></select>
@@ -218,6 +231,7 @@ details section input[type=number]{width:72px!important}
   <template id="draw-icon-72"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 16V2.5M4.5 3l9 3.5-9 3.5"/></svg></template>
   <template id="draw-icon-73"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2.5 12.5C4.5 2 8 2 9 9s4.5 7 6.5-3.5"/><circle class="dot" cx="2.5" cy="12.5" r="1.2"/><circle class="dot" cx="15.5" cy="5.5" r="1.2"/></svg></template>
   <template id="draw-icon-folder"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2.5 5.2v8.3a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V7.2a1 1 0 0 0-1-1H8.8L7.3 4.2H3.5a1 1 0 0 0-1 1Z"/></svg></template>
+  <template id="draw-icon-pencil"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m3.2 14.8.9-3.5 7.5-7.5 2.6 2.6-7.5 7.5-3.5.9Z"/><path d="m10.7 4.7 2.6 2.6M3.9 11.7l2.4 2.4"/></svg></template>
   <template id="draw-icon-plus"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 4v10M4 9h10"/></svg></template>
   <template id="draw-icon-close"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m5 5 8 8M13 5l-8 8"/></svg></template>
   <template id="draw-icon-more"><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M1.5 5.2 4 2.8l2.5 2.4"/></svg></template>
@@ -320,6 +334,15 @@ export function mountControls(host, chart, engine, signal, options = {}) {
     if (e.key === 'Enter') { e.preventDefault(); action(); }
   });
   function run(action) { action(); chart.invalidate(); }
+  // A window is drawn again after a change in it. Put the keyboard focus
+  // back on the same place, so a keyboard user does not lose it.
+  function redraw(draw) {
+    const parts = () => [...panel.querySelectorAll('button,input,select')];
+    const at = parts().indexOf(ui.activeElement);
+    draw();
+    const now = parts();
+    if (at >= 0 && now.length) now[Math.min(at, now.length-1)].focus();
+  }
   function toggle(id, on) {
     rail('tools-body').hidden = !on;
     rail('tools').dataset.expanded = String(on);
@@ -387,7 +410,10 @@ export function mountControls(host, chart, engine, signal, options = {}) {
   // A folder is a path of names. The list shows each folder once, with
   // the folders in it and then its drawings, each level a step to the right.
   const pathText = path => path.map(part=>part[0]).join('/');
-  function drawings() {
+  // Folders that are folded shut. Kept only while the chart is open.
+  const folded = new Set();
+  function drawings(focusPath) {
+    let focusTarget;
     open(rail('all-toggle'),'Drawings');
     const list = JSON.parse(engine.drawing_list());
     if (!list.length) note('No drawings yet.');
@@ -401,26 +427,45 @@ export function mountControls(host, chart, engine, signal, options = {}) {
       });
       node.items.push([item,i]);
     });
-    const indent = (el,level) => { if (level) el.style.paddingLeft = level*14+'px'; };
+    function indent(el,level) {
+      el.classList.add('drawing-row');
+      el.style.setProperty('--depth',level);
+    }
+    function caption(button) {
+      const span = document.createElement('span');
+      span.className = 'caption';
+      span.textContent = button.textContent;
+      button.replaceChildren(span);
+    }
     const show = (node, level, hiddenAbove) => {
       for (const folder of node.folders.values()) {
         const [, hidden, locked] = folder.path[folder.path.length-1];
         const path = pathText(folder.path);
         const head = row('folder'+(hidden||hiddenAbove?' off':''));
         indent(head, level);
-        const name = button(folder.path[folder.path.length-1][0],()=>moveForm({path}));
-        name.prepend(icon('folder'));
-        name.title = 'Rename '+path;
+        const open = !folded.has(path);
+        const name = button(folder.path[folder.path.length-1][0],()=>{
+          if (open) folded.add(path); else folded.delete(path);
+          redraw(drawings);
+        });
+        caption(name);
+        if (focusPath === path || focusPath?.startsWith(path+'/')) focusTarget = name;
+        const arrow = icon('more');
+        arrow.classList.add('fold');
+        name.prepend(arrow, icon('folder'));
+        name.setAttribute('aria-expanded', String(open));
+        name.title = (open ? 'Fold shut ' : 'Open ') + path;
         const change = action => () => {
           const problem = engine.drawing_folder(-1,path,'',action);
           chart.invalidate();
-          if (!problem) drawings();
+          if (!problem) redraw(drawings);
         };
         head.append(name,
           tiny(hidden?'eye-off':'eye','Hide',hidden?'Show this folder again':'Hide this folder and all in it',change('hide'),hidden),
           tiny('lock','Lock',locked?'Unlock this folder':'Lock this folder and all in it',change('lock'),locked),
-          room(),room());
-        show(folder, level+1, hidden||hiddenAbove);
+          tiny('pencil','Rename','Rename this folder or move it',()=>moveForm({path})),
+          room());
+        if (open) show(folder, level+1, hidden||hiddenAbove);
       }
       for (const [item,i] of node.items) {
         const line = row(item.folder.some(part=>part[1])?'off':'');
@@ -428,27 +473,37 @@ export function mountControls(host, chart, engine, signal, options = {}) {
         const pick = action=>{
           run(()=>engine.drawing_list_pick(i,action));
           if (action===1) {close();lastSelection=null;}
-          else drawings();
+          else redraw(drawings);
         };
         const name = button(item.label||item.name,()=>pick(1));
+        caption(name);
+        name.title = item.label || item.name;
         name.prepend(icon(item.kind));
-        if (line.classList.contains('off')) {
+        // A hidden or locked folder hides or locks all in it. Its drawings
+        // show that, and their own button waits until the folder is open again.
+        const folderHidden = line.classList.contains('off');
+        const folderLocked = item.folder.some(part=>part[2]);
+        if (folderHidden) {
           name.disabled = true;
           name.title = 'Its folder is hidden';
         }
-        line.append(name,
-          tiny(item.hidden?'eye-off':'eye','Hide',item.hidden?'Show it again':'Hide it',()=>pick(2),item.hidden),
-          tiny('lock','Lock',item.locked?'Unlock it':'Lock it: it can not be moved',()=>pick(3),item.locked),
+        const eye = tiny(item.hidden||folderHidden?'eye-off':'eye','Hide',item.hidden?'Show it again':'Hide it',()=>pick(2),item.hidden||folderHidden);
+        const lock = tiny('lock','Lock',item.locked?'Unlock it':'Lock it: it can not be moved',()=>pick(3),item.locked||folderLocked);
+        if (folderHidden) { eye.disabled = true; eye.title = 'Its folder is hidden'; }
+        if (folderLocked) { lock.disabled = true; lock.title = 'Its folder is locked'; }
+        line.append(name, eye, lock,
           tiny('folder','Folder','Put it in a folder',()=>moveForm({index:i,path:pathText(item.folder),label:item.label||item.name})),
           tiny('bin','Delete','Delete it. Undo brings it back.',()=>pick(4)));
       }
     };
     show(top, 0, false);
+    focusTarget?.focus();
   }
   // Put one drawing into a folder, or give a folder a new name or place.
   function moveForm({index, path, label}) {
     const one = index != null;
-    open(rail('all-toggle'), one ? 'Put “'+label+'” in a folder' : 'Rename folder');
+    const short = label?.length > 32 ? label.slice(0,31).trimEnd()+'…' : label;
+    open(rail('all-toggle'), one ? 'Put “'+short+'” in a folder' : 'Rename folder');
     const known = new Set();
     for (const item of JSON.parse(engine.drawing_list()))
       item.folder.forEach((_,level)=>known.add(pathText(item.folder.slice(0,level+1))));
@@ -465,11 +520,20 @@ export function mountControls(host, chart, engine, signal, options = {}) {
     const msg = note('', 'error');
     const apply = () => {
       const to = box.value.split('/').map(part=>part.trim()).join('/');
-      if (to === path) return drawings();
+      if (to === path) return drawings(path);
       const problem = engine.drawing_folder(one ? index : -1, one ? '' : path, to, 'move');
       chart.invalidate();
-      if (problem) msg.textContent = problem;
-      else drawings();
+      if (problem) { msg.textContent = problem; return; }
+      // A renamed folder keeps its fold and those of its descendants.
+      if (!one) {
+        for (const key of [...folded]) {
+          if (key === path || key.startsWith(path+'/')) {
+            folded.delete(key);
+            folded.add(to + key.slice(path.length));
+          }
+        }
+      }
+      drawings(to);
     };
     onEnter(box, apply);
     panel.append(button(one ? 'Move' : 'Rename', apply, 'primary'));
@@ -547,7 +611,7 @@ export function mountControls(host, chart, engine, signal, options = {}) {
           if (chart.setInputs(item.id,inputs.map(el=>el.valueAsNumber))) close();
           else msg.textContent='Check the input ranges.';
         },'primary'));
-      }),button('Remove',()=>{chart.removeIndicator(item.id);studies();}));
+      }),button('Remove',()=>{chart.removeIndicator(item.id);redraw(studies);}));
       panel.append(row);
     }
     if(current.length) note('Select an active study above to change its inputs.');
@@ -579,17 +643,27 @@ export function mountControls(host, chart, engine, signal, options = {}) {
   function templatesPart(any) {
     if (!templates.length && !any) return;
     note('Templates','heading');
-    const rows = templates.map(t => {
+    const rows = templates.map((t,index) => {
       const line = row();
       const name = document.createElement('span');
       name.textContent = t.name;
+      name.className = 'template-name';
+      name.tabIndex = -1;
       const replace = button('Replace',()=>use(t,false));
       const add = button('Add',()=>use(t,true));
       replace.title = 'Take the indicators on the chart off, and put these on';
       add.title = 'Add these to the indicators on the chart';
-      line.append(name,replace,add,button('Delete',()=>{keepTemplates(templates.filter(other=>other!==t));studies();}));
+      line.append(name,replace,add,button('Delete',()=>{
+        keepTemplates(templates.filter(other=>other!==t));
+        studies();
+        // A repeated Enter must never delete the next template.
+        const names = panel.querySelectorAll('.template-name');
+        const next = names[Math.min(index,names.length-1)];
+        (next || panel.querySelector('.head button')).focus();
+      }));
       return line;
     });
+    const used = note('', 'error');
     let box;
     if (any) {
       box = textBox('Template name');
@@ -602,6 +676,7 @@ export function mountControls(host, chart, engine, signal, options = {}) {
         if (templates.length >= 40) return msg.textContent = 'There are 40 templates. Delete one first.';
         keepTemplates([...templates,{name,indicators:chart.saveIndicators()}]);
         studies();
+        panel.querySelector('input[aria-label="Template name"]')?.focus();
       });
       save.title = 'Save the indicators on the chart as a template';
       onEnter(box, save.onclick);
@@ -613,7 +688,8 @@ export function mountControls(host, chart, engine, signal, options = {}) {
         chart.restoreIndicators(t.indicators,{add});
         close();
       } catch (error) {
-        msg.textContent = error.message;
+        msg.textContent = '';
+        used.textContent = error.message;
       }
     }
     return {rows, box};
@@ -661,7 +737,18 @@ export function mountControls(host, chart, engine, signal, options = {}) {
     row.append(more);
     list.add(new Option('Custom…','custom'));
     previous=undefined;
+    fit();
   }
+  // When the timeframe buttons do not fit, the menu takes their place,
+  // so Indicators and Scripts stay in view.
+  const header=ui.querySelector('header');
+  function fit() {
+    header.classList.remove('crowded');
+    header.classList.toggle('crowded',header.scrollWidth>header.clientWidth+1);
+  }
+  const sizes=new ResizeObserver(fit);
+  sizes.observe(header);
+  signal.addEventListener('abort',()=>sizes.disconnect());
   function customTimeframe(anchor) {
     open(anchor,'Custom timeframe');
     const base=chart.timeframes[0];
@@ -669,7 +756,7 @@ export function mountControls(host, chart, engine, signal, options = {}) {
     if(own.length) note('Your timeframes','heading');
     for(const ms of own) {
       const line=row();
-      const remove=button('Remove',()=>{chart.removeTimeframe(ms);customTimeframe(anchor);});
+      const remove=button('Remove',()=>{chart.removeTimeframe(ms);redraw(()=>customTimeframe(anchor));});
       remove.disabled=ms===chart.timeframe();
       remove.title=remove.disabled?'It is shown now. Show another timeframe first.':'Remove '+timeframeName(ms)+' from the list';
       line.append(button(timeframeName(ms),()=>{chart.setTimeframe(ms);close();}),remove);
@@ -677,7 +764,7 @@ export function mountControls(host, chart, engine, signal, options = {}) {
     const amount=textBox('Length','','number');
     amount.min=1;
     amount.step=1;
-    amount.placeholder='7';
+    amount.placeholder='Length, like 7';
     const unit=document.createElement('select');
     unit.setAttribute('aria-label','Unit');
     unit.add(new Option('minutes',60000));
@@ -686,6 +773,7 @@ export function mountControls(host, chart, engine, signal, options = {}) {
     const msg=note('','error');
     const apply=()=>{
       const count=amount.valueAsNumber, ms=count*+unit.value;
+      if(Number.isNaN(count)) return msg.textContent='Type a length first.';
       if(!Number.isInteger(count)||count<1||ms>=DAY||ms<base||ms%base){
         msg.textContent=base===60000?'Use whole minutes or hours, less than a day.'
           :'Use a length made of whole '+timeframeName(base)+' candles, less than a day.';

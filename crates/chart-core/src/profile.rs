@@ -118,10 +118,11 @@ impl Chart {
             );
         };
         if self.bar_ms > period || period % self.bar_ms != 0 {
-            note(
-                scene,
-                format!("TPO needs candles that fit evenly into {}m", spec.minutes),
-            );
+            let mut message = format!("TPO: pick a timeframe that fits into {}m", spec.minutes);
+            if (message.len() as f64 * 7.0 + 24.0) * s > self.view.plot_w() {
+                message = format!("TPO: bars must divide {}m", spec.minutes);
+            }
+            note(scene, message);
             return;
         }
         let n = self.series.len();
@@ -296,7 +297,21 @@ mod tests {
         chart.set_bar_length(3_600_000);
         let mut scene = Scene::new();
         chart.draw_profiles(&mut scene, spec);
-        assert!(scene.labels[0].text.starts_with("TPO needs"));
+        assert!(scene.labels[0].text.starts_with("TPO: pick a timeframe"));
+        for scale in [1.0, 2.0] {
+            chart.resize(320.0 * scale, 640.0 * scale, scale);
+            scene.clear();
+            chart.draw_profiles(&mut scene, spec);
+            let label = &scene.labels[0];
+            assert_eq!(
+                label.text,
+                format!("TPO: bars must divide {}m", spec.minutes)
+            );
+            assert!(
+                label.x as f64 + (label.text.len() as f64 * 7.0 + 3.0) * scale
+                    <= chart.view.plot_w()
+            );
+        }
         assert!(scene.rects.is_empty());
     }
 }

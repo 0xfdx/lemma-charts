@@ -30,7 +30,7 @@ Drag a drawing to move it. Drag one of its end points to reshape it. Hold Alt wh
 
 The list button shows all drawings. There you can hide, lock or delete each one. Two more buttons lock or hide all of them at once.
 
-The folder button of a drawing puts it in a folder. Type a name, or `London/Breakouts` for a folder in a folder. Leave the name empty to take the drawing out of its folder. A folder has its own buttons to hide or lock all of its drawings. Press the name of a folder to rename it. A folder goes away when no drawing is in it.
+The folder button of a drawing puts it in a folder. Type a name, or `London/Breakouts` for a folder in a folder. Leave the name empty to take the drawing out of its folder. A folder has its own buttons to hide or lock all of its drawings, and a pencil button to rename it. Press the name of a folder to fold it shut or open it again. A folder goes away when no drawing is in it.
 
 ## Save and load
 
