@@ -316,7 +316,18 @@ function interactions(root, engine, scale, signal, invalidate) {
     else engine.zoom(Math.exp(Math.min(1, Math.max(-1,-e.deltaY*unit/400))),position(e)[0]);
   });
   listen('keydown', e => {
-    if (e.key === 'Escape') {
+    const navigate = e.target === root && !e.ctrlKey && !e.metaKey && !e.altKey &&
+      (!e.shiftKey || e.key === '+') && ['ArrowLeft','ArrowRight','+','-','Home'].includes(e.key);
+    if (navigate && !JSON.parse(engine.drawing_state(false)).selected) {
+      if (e.key === 'Home') engine.reset();
+      else if (e.key === '+' || e.key === '-') {
+        const [width] = engine.viewport();
+        engine.zoom(e.key === '+' ? 1.2 : 1 / 1.2, width/2);
+      } else {
+        const barWidth = engine.viewport()[5];
+        engine.pan((e.key === 'ArrowLeft' ? 3 : -3) * barWidth);
+      }
+    } else if (e.key === 'Escape') {
       end(true,e.timeStamp);
       engine.drawing_tool(0);
       engine.drawing_deselect();

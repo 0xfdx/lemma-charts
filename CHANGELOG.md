@@ -6,7 +6,9 @@ The package is on the npm registry since version 0.1.0. The package file on GitH
 
 ## Unreleased
 
-Nothing yet.
+### Added
+
+- With the chart focused and no drawing selected, use the left and right arrows to pan, `+` and `-` to zoom, and Home to return to the newest candles.
 
 ## 0.2.1 - 2026-12-21
 
