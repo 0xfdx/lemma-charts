@@ -170,6 +170,18 @@ chart.timeframe();           // 900000
 
 Only whole multiples of `intervalMs` are offered. Joined candles start on fixed UTC boundaries. Set your own list with the `timeframes` option. Pass `timeframes: []` if you want to join candles yourself, for example for trading sessions.
 
+## Keyboard navigation
+
+Focus the chart with Tab. When no drawing is selected, these keys move the view.
+
+| Key | Action |
+| --- | --- |
+| Left arrow, Right arrow | Pan to earlier or later candles. |
+| `+`, `-` | Zoom in or out around the middle of the plot. |
+| Home | Return to the newest candles, just like Reset. |
+
+When a drawing is selected, the arrow keys move the drawing. Press Escape to deselect it.
+
 ## Indicators
 
 Add a built-in indicator by name. The call returns an id.
