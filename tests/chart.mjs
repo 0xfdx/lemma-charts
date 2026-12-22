@@ -17,10 +17,32 @@ try {
     page.on('pageerror',e=>{console.error(e); errors.push(e.message);});
     await page.goto('http://127.0.0.1:'+server.address().port+(mobile?'/playground/?webgl':'/playground/'));
     await page.waitForFunction(()=>window.demo?.viewport().count===91000,null,{timeout:12000});
-    const box = await page.locator('div[aria-label="Candlestick chart"]').boundingBox();
+    const chart = page.locator('div[aria-label="Candlestick chart"]');
+    const box = await chart.boundingBox();
     const view = () => page.evaluate(()=>demo.viewport());
     const initial = await view();
     assert.ok(initial.width > 200 && initial.width < box.width);
+    await chart.focus();
+    await page.keyboard.press('ArrowLeft');
+    const panned = await view();
+    assert.ok(panned.right < initial.right,'ArrowLeft pans to older bars');
+    await page.keyboard.press('ArrowRight');
+    assert.equal((await view()).right,initial.right,'ArrowRight pans back to newer bars');
+    await page.keyboard.press('ArrowLeft');
+    const middle = await page.evaluate(()=>demo.xToTime(demo.viewport().width/2));
+    await page.keyboard.press('Shift+Equal');
+    const zoomed = await view();
+    assert.ok(zoomed.barWidth > panned.barWidth,'+ zooms in');
+    assert.equal(await page.evaluate(()=>demo.xToTime(demo.viewport().width/2)),middle,'+ keeps the middle bar');
+    await page.keyboard.press('-');
+    assert.ok((await view()).barWidth < zoomed.barWidth,'- zooms out');
+    await page.keyboard.press('+');
+    await page.keyboard.press('Home');
+    const reset = await view();
+    assert.equal(reset.barWidth,initial.barWidth,'Home resets zoom');
+    assert.equal(reset.right,initial.right,'Home returns to newest bars');
+    await page.keyboard.press('Control+ArrowLeft');
+    assert.equal((await view()).right,reset.right,'modified arrows remain browser shortcuts');
     const choose = async ms => {
       if (mobile) await page.selectOption('#compact',String(ms));
       else await page.click('#periods button[value="'+ms+'"]');
@@ -73,6 +95,21 @@ try {
     await point(x,y);
     await point(x+115,y+70);
     await page.waitForSelector('#panel input[type=color]');
+    await chart.focus();
+    const selected = await page.evaluate(()=>JSON.parse(demo.saveDrawings()).drawings[0]);
+    const selectedView = await view();
+    await page.keyboard.press('ArrowRight');
+    assert.notDeepEqual(await page.evaluate(()=>JSON.parse(demo.saveDrawings()).drawings[0]),selected,'ArrowRight moves the selected drawing');
+    assert.equal((await view()).right,selectedView.right,'selected drawing does not pan the chart');
+    await page.click('#draw-lock');
+    await chart.focus();
+    const locked = await page.evaluate(()=>demo.saveDrawings());
+    for (const key of ['ArrowLeft','ArrowRight','+','-','Home']) {
+      await page.keyboard.press(key);
+      assert.deepEqual(await view(),selectedView,key+' leaves the view alone with a locked selection');
+    }
+    assert.equal(await page.evaluate(()=>demo.saveDrawings()),locked,'a locked drawing stays put');
+    await page.click('#draw-lock');
     await page.fill('#panel input[type=number]','3');
     await page.getByText('Apply',{exact:true}).click();
     await page.click('#draw-all-toggle');
