@@ -35,7 +35,7 @@ Every option can be left out.
 | `autoScroll` | boolean | `true` | Follow the newest candle when new data comes in. |
 | `chartShift` | boolean | `false` | Keep empty room to the right of the newest candle. |
 | `maxBars` | number | `0` | When more candles than this pile up from live updates, old ones far to the left are dropped. `0` keeps all. Candles given in one `setData` call are always kept. |
-| `reducedMotion` | boolean | from the system setting | `true` turns off sliding after a flick and other motion. |
+| `reducedMotion` | boolean | from the system setting | `true` keeps things still that move only to be seen: the scroll marker does not beat when it shows itself. The chart still slides on after a flick. |
 | `label` | string | `'Candlestick chart'` | The name screen readers say for the chart. |
 | `forceWebGL` | boolean | `false` | Use WebGL2 even when WebGPU works. For testing. |
 | `wasm` | string, URL or `WebAssembly.Module` | found by itself | Where the WebAssembly file is. Only the first chart on a page reads it. |
