@@ -573,6 +573,30 @@ impl CandleChart {
             .active_drawing_tool()
             .map_or(0, |k| k.number() as u8)
     }
+    pub fn sync_pair(
+        &mut self,
+        first: &mut CandleChart,
+        time: bool,
+        cross: bool,
+        band: bool,
+        same: bool,
+        second: bool,
+    ) -> u8 {
+        self.chart
+            .sync_pair(&mut first.chart, time, cross, band, same, second)
+    }
+    pub fn copy_annotations(&mut self, from: &CandleChart) -> bool {
+        self.chart.copy_annotations(&from.chart)
+    }
+    pub fn indicators_changed(&mut self) -> bool {
+        self.chart.take_indicators_changed()
+    }
+    pub fn band_at(&self, x: f64, y: f64) -> bool {
+        self.chart.band_at(x, y)
+    }
+    pub fn drag_band(&self, other: &mut CandleChart, dx: f64) {
+        self.chart.drag_band(&mut other.chart, dx)
+    }
     pub fn viewport(&self) -> Vec<f64> {
         let v = self.chart.view();
         let series = self.chart.series();

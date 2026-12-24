@@ -220,7 +220,65 @@ try {
       check(!bare.timeframes.includes(60000),'no lower timeframe invented');
       check(bare.element.parentElement.children.length===1,'no controls on bare chart');
       bare.destroy();
+      const {createChartLayout}=await import('/index.js');
+      const group=await createChartLayout(document.querySelector('main'),{forceWebGL:true,autoScroll:false});
+      const [a,b]=group.charts;
+      const wait=async()=>{for(let i=0;i<5;i++)await new Promise(requestAnimationFrame);};
+      const rows=Array.from({length:3000},(_,i)=>bar(i*60000));
+      let loads=0, stops=0, send, finishOld;
+      const old=group.setSource({load:()=>new Promise(done=>finishOld=done)});
+      await group.setSource({load:()=>{loads++;return rows;},subscribe(fn){send=fn;return ()=>stops++;}});
+      finishOld([]); await old;
+      await wait();
+      check(a.viewport().count===3000 && b.viewport().count===600,'shared snapshot');
+      a.setTimeframe(900000);
+      send(bar(3000*60000));
+      check(a.viewport().count===201 && b.viewport().count===601 && loads===1 && stops===0,'one live subscription');
+      await group.setSource(null);
+      group.setData(rows.slice(0,31));
+      send(bar(3001*60000));
+      check(a.viewport().count===3 && b.viewport().count===7,'rewind and ignore old source');
+      group.setData(rows);
+      a.setTimeframe(60000);
+      await wait();
+      a.pan(250);
+      await wait();
+      check(Math.abs(a.viewport().to-b.viewport().to)<=300000,'pan across timeframes');
+      group.setLayout({direction:'rows',split:.6,active:1,time:false});
+      await wait();
+      check(group.activeChart===b && group.layout().split===.6,'active pane');
+      const before=a.viewport().right;
+      b.pan(60);
+      await wait();
+      check(before===a.viewport().right,'unlink time');
+      const empty=b.saveDrawings();
+      a.restoreDrawings(saved);
+      group.setLayout({drawings:true,indicators:true});
+      a.addIndicator('sma');
+      await wait();
+      check(a.saveDrawings()===b.saveDrawings() && b.saveDrawings()!==empty,'link drawings');
+      check(a.saveIndicators()===b.saveIndicators() && b.indicators().rows.length>0,'link indicators');
+      group.setLayout({drawings:false});
+      check(b.saveDrawings()===empty && a.saveDrawings()!==empty,'restore independent drawings');
+      await group.setSource({load:()=>rows,subscribe:()=>()=>stops++});
+      window.group=group;
+      window.checkCleanup=()=>check(stops===2,'layout unsubscribed exactly once');
       return 'passed';
+    });
+    const separator=page.getByRole('separator',{name:'Resize charts'});
+    assert.equal(await separator.isVisible(),!mobile);
+    for (const name of ['Stack','Maximize']) {
+      assert.equal(await page.getByRole('button',{name,exact:true}).isVisible(),!mobile);
+    }
+    if (mobile) await page.getByRole('button',{name:'Chart 1',exact:true}).tap();
+    else {
+      await separator.press('ArrowDown');
+      assert.equal(await separator.getAttribute('aria-valuenow'),'65');
+    }
+    await page.evaluate(()=>{
+      if(group.activeChart.element.parentElement.parentElement.inert) throw Error('hidden active pane');
+      group.destroy(); group.destroy(); checkCleanup();
+      if(document.querySelector('canvas')) throw Error('layout cleanup');
     });
     assert.deepEqual(errors,[]);
     console.log(mobile?'Touch':'Desktop',results);

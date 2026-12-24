@@ -119,3 +119,34 @@ export interface Chart {
   destroy(): void;
 }
 export function createChart(container: HTMLElement, options?: Options): Promise<Chart>;
+
+export interface LayoutState {
+  direction: 'columns' | 'rows';
+  split: number;
+  active: 0 | 1;
+  maximized: boolean;
+  time: boolean;
+  crosshair: boolean;
+  band: boolean;
+  drawings: boolean;
+  indicators: boolean;
+}
+export interface LayoutOptions extends Options {
+  periods?: readonly [number,number];
+  layout?: Partial<LayoutState>;
+  sameInstrument?: boolean;
+}
+export interface ChartLayout {
+  readonly charts: readonly [Chart,Chart];
+  readonly activeChart: Chart;
+  layout(): LayoutState;
+  setLayout(layout: Partial<LayoutState>): void;
+  setSource(source: Source | null): Promise<void>;
+  setData(rows: Data): void;
+  prepend(rows: Data): void;
+  update(bar: Candle): void;
+  tick(time:number, price:number, volume?:number): void;
+  reset(): void;
+  destroy(): void;
+}
+export function createChartLayout(container: HTMLElement, options?: LayoutOptions): Promise<ChartLayout>;

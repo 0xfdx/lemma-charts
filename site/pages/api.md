@@ -252,3 +252,19 @@ Some tools have their own keys. They are on the [drawing tools page](../drawing-
 | Saved scripts in one chart | {{limits.savedScripts}} |
 | Length of one script | {{limits.scriptCharacters}} characters |
 | Drawings in one saved file | 10,000 |
+
+## createChartLayout
+
+```ts
+createChartLayout(container: HTMLElement, options?: LayoutOptions): Promise<ChartLayout>
+```
+
+The layout takes the same options as `createChart`. Set `periods` to two available timeframes in milliseconds. The default uses the base interval and the next available interval. Use `charts[0]`, `charts[1]` or `activeChart` for individual chart methods.
+
+- `setSource(source)` loads once and streams to both panes. Pass `null` to disconnect. For separate instruments, create the layout with `sameInstrument: false` and use each chart's own `setSource` instead. This keeps the time cursor and disables price, drawing and indicator links.
+- `setData`, `prepend`, `update`, `tick` and `reset` apply to both panes and return nothing.
+- `layout()` returns the current layout settings. Pass them as `options.layout` on another visit or change individual settings with `setLayout({split: 0.6})`. Save each chart's timeframe, drawings and indicators separately.
+- `direction` accepts `columns` or `rows`. The first pane's `split` is between 0.2 and 0.8. Set `active` to 0 or 1 and `maximized` to show just the active pane. Below 640 CSS pixels only one pane is visible.
+- `time`, `crosshair` and `band` start enabled. The time link also shares auto scroll and chart shift. Turn off the time link to drag the overview band.
+- `drawings` and `indicators` start disabled. Enabling either link copies the first pane's settings to the second. Turning off drawing sync restores the second pane's independent drawings. Turning off indicator sync leaves the current indicators in both panes. Register custom scripts on both charts before linking.
+- `destroy()` releases both charts and their subscriptions. Destroying either child also closes the layout.

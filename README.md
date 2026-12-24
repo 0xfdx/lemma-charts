@@ -193,6 +193,24 @@ await chart.setSource(source('/history.json', events));
 
 The chart loads the history first and subscribes after. When you set another source, the old one is stopped and its late answers are thrown away. If `load` fails, the old data stays and the promise rejects. `await chart.setSource(null)` stops the source.
 
+## Two linked charts
+
+Run `npm run dev` and open `/playground/?split` to try two views of the same data. Drag the divider, stack the charts or maximize one. Below 640 CSS pixels the chart buttons switch between views.
+
+```js
+import { createChartLayout } from 'lemma-charts';
+
+const pair = await createChartLayout(document.querySelector('#chart'), {
+  intervalMs: 60_000,
+  periods: [60_000, 900_000],
+  layout: { drawings: true, indicators: true }
+});
+await pair.setSource(source);
+pair.charts[1].setTimeframe(300_000);
+```
+
+One subscription supplies both views. Each chart builds its own candles in Rust. Turn off **Link time** to drag the overview band on the longer timeframe. For a host-controlled replay, use `pair.setData(revealedRows)` to start or rewind and `pair.update(nextBar)` to advance. Supply only the candles visible so far. Call `pair.destroy()` when leaving the page.
+
 ## Timeframes and drawing tools
 
 The chart comes with a toolbar for timeframes, drawing tools and indicators. Pass `controls: false` to hide it and build your own.

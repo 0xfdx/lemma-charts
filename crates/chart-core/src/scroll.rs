@@ -452,6 +452,7 @@ impl Chart {
     /// press is lifted. With auto scroll off the chart never moves by itself.
     pub(crate) fn follow_price(&mut self) {
         if !self.scroll.auto
+            || self.held_by_other()
             || self.scroll_hold
             || matches!(self.drag, Some(Drag::Pan { .. } | Drag::Pinch))
         {
