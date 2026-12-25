@@ -132,6 +132,7 @@ fn indicators() -> String {
                 Scale::Fit => "\"pane\"".to_string(),
                 Scale::Fixed(low, high) => format!("\"pane {low} to {high}\""),
             };
+            let profile = described.has_profile();
             // The bars that must be there before every drawn line has a value.
             let warmup = described
                 .plan
@@ -140,7 +141,7 @@ fn indicators() -> String {
                 .max()
                 .unwrap_or(0);
             format!(
-                "{{\n      \"name\": {},\n      \"title\": {},\n      \"label\": {},\n      \"about\": {},\n      \"place\": {place},\n      \"warmup\": {warmup},\n      \"inputs\": {},\n      \"plots\": {},\n      \"signals\": [{signals}],\n      \"levels\": [{levels}],\n      \"source\": {}\n    }}",
+                "{{\n      \"name\": {},\n      \"title\": {},\n      \"label\": {},\n      \"about\": {},\n      \"place\": {place},\n      \"warmup\": {warmup},\n      \"inputs\": {},\n      \"plots\": {},\n      \"signals\": [{signals}],\n      \"levels\": [{levels}],\n      \"profile\": {profile},\n      \"source\": {}\n    }}",
                 text(script.name),
                 text(&described.title),
                 text(&described.label()),

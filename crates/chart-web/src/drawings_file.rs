@@ -7,13 +7,16 @@
 //! ```
 //!
 //! One drawing is one row: a list of 20 values. See [`row`] for what each
-//! one is. One drawing is on one line, so the file reads well and two
-//! versions of it compare well. Older files have shorter rows. They are
-//! still read.
+//! one is. A drawing in a folder has one more value at the end: its
+//! folder, like `{"v":1,"path":[["London",false,false]]}`. Each folder of
+//! the path is a name, if it is hidden and if it is locked. One drawing is
+//! on one line, so the file reads well and two versions of it compare
+//! well. Older files have shorter rows. They are still read.
 //!
 
 use chart_core::drawings::{
-    Anchor, Drawing, DrawingKind, MOST_BAR_LENGTHS, OLD_ALERT_COLOR, OLD_LINE_COLOR, tidy_levels,
+    Anchor, Drawing, DrawingKind, MOST_BAR_LENGTHS, OLD_ALERT_COLOR, OLD_LINE_COLOR, folders,
+    tidy_levels,
 };
 use serde_json::Value;
 
@@ -32,7 +35,7 @@ pub fn row(d: &Drawing) -> Value {
         .iter()
         .map(|(ratio, color)| serde_json::json!([ratio, color]))
         .collect();
-    serde_json::json!([
+    let mut row = serde_json::json!([
         d.kind.number(),
         d.first.time,
         d.first.price,
@@ -53,7 +56,15 @@ pub fn row(d: &Drawing) -> Value {
         d.hidden,
         d.only_bars,
         levels
-    ])
+    ]);
+    // The folder is left out when there is none, so a file without
+    // folders stays as older versions of the library wrote it.
+    if !d.folder.is_empty()
+        && let Some(items) = row.as_array_mut()
+    {
+        items.push(serde_json::json!({"v": 1, "path": d.folder}));
+    }
+    row
 }
 
 /// Read one row of a file of this version. `None` if it makes no sense.
@@ -63,7 +74,7 @@ pub fn row(d: &Drawing) -> Value {
 /// of today, so they are not taken for orders.
 pub fn read_row(row: &Value, version: u64) -> Option<Drawing> {
     let row = row.as_array()?;
-    if !matches!(row.len(), 5 | 8 | 9 | 10 | 11 | 12 | 13 | 16 | 17 | 20) {
+    if !matches!(row.len(), 5 | 8 | 9 | 10 | 11 | 12 | 13 | 16 | 17 | 20 | 21) {
         return None;
     }
     let kind = DrawingKind::from_number(row[0].as_u64()?)?;
@@ -160,6 +171,16 @@ pub fn read_row(row: &Value, version: u64) -> Option<Drawing> {
             })
             .collect::<Option<Vec<(f64, u32)>>>()?;
         drawing.levels = tidy_levels(kind, &levels)?;
+    }
+    // One more item: the folder of the drawing.
+    if row.len() == 21 {
+        if row[20].get("v")?.as_u64()? != 1 {
+            return None;
+        }
+        drawing.folder = serde_json::from_value(row[20].get("path")?.clone()).ok()?;
+        if !folders::valid(&drawing.folder) {
+            return None;
+        }
     }
     // A drawing with too few points, or too many, can not be shown.
     if !drawing.points_ok() {

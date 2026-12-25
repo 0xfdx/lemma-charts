@@ -44,7 +44,8 @@ pub const SCRIPT_HELP: &str = "A script has four parts, from top to bottom.
                     above(a, b)  below(a, b)  pick(test, yes, no)
                     use_indicator(\"rsi\", [14])[0]   the line of another indicator
 4. What is drawn    plot(line);  plot(line, \"Name\", \"#38bdf8\");
-                    bars(line);  histogram(line);  level(70);";
+                    bars(line);  histogram(line);  level(70);
+                    time_profile(30, 36, 70);   TPO: period minutes, rows, value area %";
 /// What a script is told when it does not start the way it must.
 pub const START_RULE: &str = "Start with indicator(\"Name\").";
 
@@ -55,7 +56,7 @@ pub struct BuiltIn {
 }
 
 /// The built-in scripts, in the order a menu shows them: the indicators
-pub const BUILT_IN: [BuiltIn; 10] = [
+pub const BUILT_IN: [BuiltIn; 11] = [
     BuiltIn {
         name: "volume",
         source: include_str!("scripts/volume.rhai"),
@@ -95,6 +96,10 @@ pub const BUILT_IN: [BuiltIn; 10] = [
     BuiltIn {
         name: "atr",
         source: include_str!("scripts/atr.rhai"),
+    },
+    BuiltIn {
+        name: "tpo",
+        source: include_str!("scripts/tpo.rhai"),
     },
 ];
 
@@ -165,6 +170,8 @@ pub struct Described {
     pub signals: Vec<(String, usize)>,
     pub levels: Vec<f64>,
     pub plan: Plan,
+    /// The TPO profile the script draws, if it draws one.
+    pub(crate) profile: Option<crate::profile::Spec>,
 }
 
 impl Described {
@@ -177,6 +184,11 @@ impl Described {
             label.push_str(&plain_number(*value));
         }
         label
+    }
+
+    /// True when the script draws a time profile (TPO).
+    pub fn has_profile(&self) -> bool {
+        self.profile.is_some()
     }
 }
 
@@ -208,6 +220,7 @@ struct Draft {
     strategy: bool,
     signals: Vec<(String, usize)>,
     levels: Vec<f64>,
+    profile: Option<crate::profile::Spec>,
     /// The values the user gave the settings, in order.
     given: Vec<f64>,
 }
@@ -842,6 +855,40 @@ fn engine_for(draft: &Shared, library: &Library, depth: usize) -> (Engine, Vec<&
             Ok(())
         }
     );
+    let d = draft.clone();
+    register_script_fn!(
+        &mut engine,
+        &mut names,
+        "time_profile",
+        move |minutes: Dynamic, rows: Dynamic, area: Dynamic| -> Fallible<()> {
+            started(&d)?;
+            let whole = |value: f64| value.fract() == 0.0;
+            let Some(minutes) = as_number(&minutes)
+                .filter(|n| (1.0..=1440.0).contains(n) && whole(*n) && 1440.0 % n == 0.0)
+            else {
+                return fail(
+                    "Use a whole number of minutes that fits evenly into a day, like 15, 30 or 60.",
+                );
+            };
+            let Some(rows) = as_number(&rows).filter(|n| (4.0..=120.0).contains(n) && whole(*n))
+            else {
+                return fail("Use 4 to 120 rows.");
+            };
+            let Some(area) = as_number(&area).filter(|n| (1.0..=100.0).contains(n)) else {
+                return fail("Use a value area from 1 to 100 percent.");
+            };
+            let mut draft = d.borrow_mut();
+            if draft.profile.is_some() {
+                return fail("A script draws at most one profile.");
+            }
+            draft.profile = Some(crate::profile::Spec {
+                minutes: minutes as i64,
+                rows: rows as usize,
+                area,
+            });
+            Ok(())
+        }
+    );
     (engine, names)
 }
 
@@ -934,6 +981,7 @@ fn describe_at(
         strategy: false,
         signals: Vec::new(),
         levels: Vec::new(),
+        profile: None,
         given: given.to_vec(),
     }));
     let run = {
@@ -968,8 +1016,11 @@ fn describe_at(
     for (_, step) in &mut draft.signals {
         *step = draft.plan.show(*step).ok_or("Invalid signal")?;
     }
-    if !draft.strategy && draft.plots.is_empty() {
+    if !draft.strategy && draft.plots.is_empty() && draft.profile.is_none() {
         return Err("An indicator must draw at least one plot.".into());
+    }
+    if draft.profile.is_some() && (draft.scale != Scale::Price || draft.strategy) {
+        return Err("time_profile(...) draws over the price chart. Leave out pane() and use indicator(...).".into());
     }
     if draft.scale == Scale::Price && draft.plots.iter().any(|plot| plot.kind != PlotKind::Line) {
         return Err(
@@ -1003,5 +1054,6 @@ fn describe_at(
         levels: draft.levels,
         plan: draft.plan,
         signals: draft.signals,
+        profile: draft.profile,
     })
 }

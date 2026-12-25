@@ -30,6 +30,34 @@ try {
     assert.ok((await view()).count>=63);
     await choose(60000);
     assert.equal((await view()).count,91000);
+    // A timeframe of your own: the + button, or the last choice of the narrow list.
+    const listed = page.evaluate(()=>new Promise(r=>demo.element.addEventListener('timeframeschange',e=>r(e.detail),{once:true})));
+    if (mobile) await page.selectOption('#compact','custom');
+    else await page.click('#periods [data-custom]');
+    await page.fill('#panel input[aria-label="Length"]','7');
+    await page.keyboard.press('Enter');
+    assert.ok((await listed).includes(420000));
+    assert.equal(await page.evaluate(()=>demo.timeframe()),420000);
+    assert.equal(await page.evaluate(()=>demo.removeTimeframe(420000)),false,'the shown timeframe stays');
+    await choose(420000);
+    await choose(60000);
+    assert.equal(await page.evaluate(()=>demo.removeTimeframe(420000)),true);
+    assert.ok(!(await page.evaluate(()=>demo.timeframes)).includes(420000));
+    if (!mobile) {
+      // Too many timeframe buttons for the width: the menu takes their place.
+      const shown = id => page.locator('#'+id).isVisible();
+      const many = [2,3,10,20,45,90,120,180,300].map(m=>m*60000);
+      await page.evaluate(list=>list.forEach(ms=>demo.addTimeframe(ms)),many);
+      await page.setViewportSize({width:800,height:760});
+      await page.waitForTimeout(100);
+      assert.equal(await shown('compact'),true,'the menu when the buttons do not fit');
+      assert.equal(await shown('periods'),false);
+      assert.equal(await shown('scripts'),true,'Scripts stays in view');
+      await page.evaluate(list=>list.forEach(ms=>demo.removeTimeframe(ms)),many);
+      await page.setViewportSize({width:1200,height:760});
+      await page.waitForTimeout(100);
+      assert.equal(await shown('periods'),true,'the buttons again when they fit');
+    }
     await page.click('#shift');
     await page.click('#auto');
     const scroll=()=>page.evaluate(()=>demo.scroll());
@@ -56,6 +84,22 @@ try {
     await page.getByText('+ MA cross',{exact:false}).click();
     assert.ok(await page.evaluate(()=>demo.signals(90000,91000).length>0));
     await page.click('#studies');
+    // Save the indicators as a template, take them off, and put them on again.
+    const kept = page.evaluate(()=>new Promise(r=>demo.element.addEventListener('indicatortemplateschange',e=>r(e.detail),{once:true})));
+    await page.fill('#panel input[aria-label="Template name"]','Signals');
+    await page.keyboard.press('Enter');
+    assert.equal((await kept)[0].name,'Signals');
+    await page.fill('#panel input[aria-label="Template name"]','Second');
+    await page.keyboard.press('Enter');
+    const names = page.locator('#panel .template-name');
+    await page.locator('#panel section:has(> .template-name)').first().getByText('Delete',{exact:true}).press('Enter');
+    assert.equal(await names.first().evaluate(el=>el.matches(':focus')),true,'focus the surviving name');
+    await page.keyboard.press('Enter');
+    assert.deepEqual(await names.allTextContents(),['Second'],'repeated Enter cannot delete another template');
+    await page.getByText('Remove',{exact:true}).click();
+    await page.getByRole('button',{name:'Replace'}).click();
+    assert.equal(await page.evaluate(()=>demo.indicators().rows.length),1);
+    await page.click('#studies');
     await page.getByText('Remove',{exact:true}).click();
     await page.click('#panel [aria-label="Close"]');
     await page.click('#scripts');
@@ -76,8 +120,48 @@ try {
     await page.fill('#panel input[type=number]','3');
     await page.getByText('Apply',{exact:true}).click();
     await page.click('#draw-all-toggle');
-    await page.getByText('Hide',{exact:true}).click();
-    await page.getByText('Show',{exact:true}).click();
+    await page.click('#panel [aria-label="Hide"]');
+    assert.equal(await page.getAttribute('#panel [aria-label="Hide"]','aria-pressed'),'true');
+    await page.click('#panel [aria-label="Hide"]');
+    // Put the drawing in a folder in a folder. The folder goes into the saved drawings.
+    await page.click('#panel [aria-label="Folder"]');
+    await page.fill('#panel input[aria-label="Folder"]','London/Breakouts');
+    await page.keyboard.press('Enter');
+    const folder = ()=>page.evaluate(()=>JSON.parse(demo.saveDrawings()).drawings[0][20]);
+    assert.deepEqual(await folder(),{v:1,path:[['London',false,false],['Breakouts',false,false]]});
+    assert.equal(await page.locator('#panel .folder').count(),2);
+    // A folder folds shut and opens again. Its drawings go out of the list and back.
+    const london = page.locator('#panel .folder').first().locator('button').first();
+    const folders = page.locator('#panel .folder');
+    await folders.nth(1).locator('button').first().click();
+    await london.click();
+    await folders.first().locator('[aria-label="Rename"]').press('Enter');
+    await page.fill('#panel input[aria-label="Folder"]','Tokyo');
+    await page.keyboard.press('Enter');
+    assert.equal(await london.textContent(),'Tokyo');
+    assert.ok(await london.evaluate(el=>el.matches(':focus')),'focus follows the renamed folder');
+    assert.equal(await london.getAttribute('aria-expanded'),'false');
+    assert.equal(await page.locator('#panel .folder').count(),1);
+    await page.locator('#panel .folder').first().locator('button').first().click();
+    assert.equal(await page.locator('#panel .folder').count(),2);
+    const nested = folders.nth(1).locator('button').first();
+    assert.equal(await nested.getAttribute('aria-expanded'),'false','descendant stays folded');
+    await nested.click();
+    await page.click('#panel [aria-label="Folder"]');
+    await page.fill('#panel input[aria-label="Folder"]','Tokyo/Breakouts/Entry/Levels/A/B/C/Long folder name');
+    await page.keyboard.press('Enter');
+    assert.equal(await folders.count(),8);
+    const compactRows = () => page.locator('#panel .drawing-row').evaluateAll(rows =>
+      rows.length===9 && rows.every(el=>el.offsetHeight<=40 && el.scrollWidth<=el.clientWidth+1));
+    assert.ok(await compactRows(),'all eight levels fit without wrapping');
+    if (mobile) {
+      await page.setViewportSize({width:320,height:800});
+      assert.ok(await compactRows(),'deep folders stay compact on small phones');
+      await page.setViewportSize({width:390,height:800});
+    }
+    await page.locator('#panel .folder [aria-label="Hide"]').first().click();
+    assert.equal((await folder()).path[0][1],true,'the folder is hidden');
+    await page.locator('#panel .folder [aria-label="Hide"]').first().click();
     await page.click('#panel [aria-label="Close"]');
     const results = await page.evaluate(async()=>{
       const c = demo;
@@ -91,6 +175,18 @@ try {
       const id = c.addIndicator('sma');
       check(c.setInputs(id,[15]) && c.indicators().rows[0].inputs[0].value===15,'inputs');
       check(c.removeIndicator(id),'remove');
+      c.addIndicator('rsi');
+      const template=c.saveIndicators();
+      c.removeIndicator(c.indicators().rows[0].id);
+      c.restoreIndicators(template);
+      check(c.indicators().rows.length===1 && c.indicators().rows[0].script==='rsi','template');
+      let refused=0;
+      try { c.restoreIndicators(template,{add:true}); } catch { refused++; }
+      try { c.restoreIndicators('{"version":1,"indicators":[{"script":"nope"}]}'); } catch { refused++; }
+      check(refused===2 && c.indicators().rows.length===1,'template is all or nothing');
+      c.removeIndicator(c.indicators().rows[0].id);
+      const tpo=c.addIndicator('tpo');
+      check(tpo!=null && c.removeIndicator(tpo),'tpo');
       c.registerIndicator('custom','indicator("Custom"); plot(close);');
       check(c.addIndicator('custom') != null,'custom indicator');
       let drew=0, cleaned=0;
@@ -124,7 +220,65 @@ try {
       check(!bare.timeframes.includes(60000),'no lower timeframe invented');
       check(bare.element.parentElement.children.length===1,'no controls on bare chart');
       bare.destroy();
+      const {createChartLayout}=await import('/index.js');
+      const group=await createChartLayout(document.querySelector('main'),{forceWebGL:true,autoScroll:false});
+      const [a,b]=group.charts;
+      const wait=async()=>{for(let i=0;i<5;i++)await new Promise(requestAnimationFrame);};
+      const rows=Array.from({length:3000},(_,i)=>bar(i*60000));
+      let loads=0, stops=0, send, finishOld;
+      const old=group.setSource({load:()=>new Promise(done=>finishOld=done)});
+      await group.setSource({load:()=>{loads++;return rows;},subscribe(fn){send=fn;return ()=>stops++;}});
+      finishOld([]); await old;
+      await wait();
+      check(a.viewport().count===3000 && b.viewport().count===600,'shared snapshot');
+      a.setTimeframe(900000);
+      send(bar(3000*60000));
+      check(a.viewport().count===201 && b.viewport().count===601 && loads===1 && stops===0,'one live subscription');
+      await group.setSource(null);
+      group.setData(rows.slice(0,31));
+      send(bar(3001*60000));
+      check(a.viewport().count===3 && b.viewport().count===7,'rewind and ignore old source');
+      group.setData(rows);
+      a.setTimeframe(60000);
+      await wait();
+      a.pan(250);
+      await wait();
+      check(Math.abs(a.viewport().to-b.viewport().to)<=300000,'pan across timeframes');
+      group.setLayout({direction:'rows',split:.6,active:1,time:false});
+      await wait();
+      check(group.activeChart===b && group.layout().split===.6,'active pane');
+      const before=a.viewport().right;
+      b.pan(60);
+      await wait();
+      check(before===a.viewport().right,'unlink time');
+      const empty=b.saveDrawings();
+      a.restoreDrawings(saved);
+      group.setLayout({drawings:true,indicators:true});
+      a.addIndicator('sma');
+      await wait();
+      check(a.saveDrawings()===b.saveDrawings() && b.saveDrawings()!==empty,'link drawings');
+      check(a.saveIndicators()===b.saveIndicators() && b.indicators().rows.length>0,'link indicators');
+      group.setLayout({drawings:false});
+      check(b.saveDrawings()===empty && a.saveDrawings()!==empty,'restore independent drawings');
+      await group.setSource({load:()=>rows,subscribe:()=>()=>stops++});
+      window.group=group;
+      window.checkCleanup=()=>check(stops===2,'layout unsubscribed exactly once');
       return 'passed';
+    });
+    const separator=page.getByRole('separator',{name:'Resize charts'});
+    assert.equal(await separator.isVisible(),!mobile);
+    for (const name of ['Stack','Maximize']) {
+      assert.equal(await page.getByRole('button',{name,exact:true}).isVisible(),!mobile);
+    }
+    if (mobile) await page.getByRole('button',{name:'Chart 1',exact:true}).tap();
+    else {
+      await separator.press('ArrowDown');
+      assert.equal(await separator.getAttribute('aria-valuenow'),'65');
+    }
+    await page.evaluate(()=>{
+      if(group.activeChart.element.parentElement.parentElement.inert) throw Error('hidden active pane');
+      group.destroy(); group.destroy(); checkCleanup();
+      if(document.querySelector('canvas')) throw Error('layout cleanup');
     });
     assert.deepEqual(errors,[]);
     console.log(mobile?'Touch':'Desktop',results);

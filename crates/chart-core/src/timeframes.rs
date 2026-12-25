@@ -2,13 +2,24 @@
 //! candles only while a coarser display interval is active.
 use crate::{Bar, Chart};
 
+const DAY: i64 = 86_400_000;
+
 pub struct Timeframes {
     base: i64,
     raw: Option<Vec<Bar>>,
 }
 
+/// The start of the candle that `time` belongs to. A candle shorter than
+/// a day starts again at each UTC midnight, so 7-minute candles start at
+/// 00:00, 00:07 and so on every day. A length that fits evenly into a day
+/// gets the same starts as before. A day or longer counts from 1970.
 fn bucket(time: i64, ms: i64) -> i64 {
-    time.div_euclid(ms) * ms
+    if ms < DAY && DAY % ms != 0 {
+        let day = time.div_euclid(DAY) * DAY;
+        day + (time - day).div_euclid(ms) * ms
+    } else {
+        time.div_euclid(ms) * ms
+    }
 }
 fn merge(a: &mut Bar, b: Bar) {
     a.high = a.high.max(b.high);
@@ -179,5 +190,33 @@ mod tests {
         assert_eq!(c.series().len(), 4);
         assert_eq!(c.series().bar(2).close, 3.);
         assert_eq!(c.series().bar(3).time, 600000);
+    }
+
+    #[test]
+    fn custom_lengths_start_again_at_midnight() {
+        // 1440 is midnight of day 1. 1435 is the last 7-minute start of day 0.
+        assert_eq!(bucket(1439 * 60000, 7 * 60000), 1435 * 60000);
+        assert_eq!(bucket(1440 * 60000, 7 * 60000), 1440 * 60000);
+        assert_eq!(bucket(1446 * 60000, 7 * 60000), 1440 * 60000);
+        assert_eq!(bucket(1447 * 60000, 7 * 60000), 1447 * 60000);
+        // A length that fits into a day keeps the starts it always had.
+        assert_eq!(bucket(1439 * 60000, 15 * 60000), 1425 * 60000);
+        // Before 1970 too: 23:59 of the day before is in the candle of 23:55.
+        assert_eq!(bucket(-60000, 7 * 60000), -5 * 60000);
+        let mut c = Chart::new(800., 600., 1.);
+        c.set_bar_length(60000);
+        let mut f = Timeframes::new(60000);
+        f.set(&mut c, (1430..1450).map(|t| b(t, t as f64)).collect());
+        assert!(f.select(&mut c, 7 * 60000));
+        let times: Vec<i64> = (0..c.series().len())
+            .map(|i| c.series().time(i) / 60000)
+            .collect();
+        assert_eq!(times, [1428, 1435, 1440, 1447]);
+        assert_eq!(c.series().bar(1).close, 1439.);
+        f.tick(&mut c, 1451 * 60000, 7., 1.);
+        assert_eq!(c.series().len(), 4);
+        assert_eq!(c.series().bar(3).close, 7.);
+        f.tick(&mut c, 1454 * 60000, 8., 1.);
+        assert_eq!(c.series().bar(4).time, 1454 * 60000);
     }
 }

@@ -7,9 +7,10 @@ This page says what Lemma Charts can do today, what comes next and where help is
 - Candlestick charts drawn with Rust and WebAssembly on the graphics card. WebGPU is used when the browser has it, WebGL2 when it does not.
 - Data from the host app: candle objects, packed number arrays, single prices, or a data source with `load` and `subscribe`.
 - Mouse and touch: pan, zoom, pinch, crosshair, keyboard shortcuts for drawings.
-- Timeframes: one-minute data can be shown as 5m, 15m, 1h, 4h or 1d without loading it again.
-- 73 drawing tools in a toolbar. Drawings can be saved as JSON and loaded again.
-- Eight built-in indicators (SMA, EMA, Bollinger Bands, RSI, MACD, Stochastic, ATR, Volume) and two signal examples.
+- Timeframes: one-minute data can be shown as 5m, 15m, 1h, 4h or 1d without loading it again, or as a length the user adds, like 7m.
+- 73 drawing tools in a toolbar. Drawings can go in folders, and can be saved as JSON and loaded again.
+- Nine built-in indicators (SMA, EMA, Bollinger Bands, RSI, MACD, Stochastic, ATR, Volume, TPO market profile) and two signal examples.
+- Indicator templates: save the indicators on a chart and put them on again.
 - Your own indicators and signals in the Rhai script language, with an editor in the chart.
 - Plugins and overlays that draw on top of the chart.
 - TypeScript types.

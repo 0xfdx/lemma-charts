@@ -79,7 +79,7 @@ noscript{padding:16px;color:var(--soft)}
   </nav>
 </footer>
 <script type="module">
-import {createChart} from '../index.js';
+import {createChart,createChartLayout} from '../index.js';
 const $ = selector => document.querySelector(selector);
 let seed = 587, price = 140, time = Date.UTC(2026,0,2);
 const random = () => (seed = seed*16807%2147483647)/2147483647;
@@ -98,7 +98,8 @@ const history=Array.from({length:90000},(_,i)=>{
 seed=587;
 price=140;
 const rows = history.concat(Array.from({length:1000},next));
-const chart = await createChart($('main'), {
+const split = new URLSearchParams(location.search).has('split');
+const chart = await (split ? createChartLayout : createChart)($('main'), {
   forceWebGL:location.search.includes('webgl')
 }).catch(e => { $('#status').textContent = String(e); throw e; });
 let playing = false;
@@ -109,7 +110,7 @@ await chart.setSource({
     return () => clearInterval(id);
   }
 });
-chart.use(c => c.addOverlay(ctx => {
+for (const pane of chart.charts ?? [chart]) pane.use(c => c.addOverlay(ctx => {
   const y = c.priceToY(price);
   ctx.strokeStyle = 'rgba(123,108,246,.6)';
   ctx.setLineDash([3,5]);

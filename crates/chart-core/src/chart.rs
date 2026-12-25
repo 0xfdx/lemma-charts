@@ -42,6 +42,7 @@ pub struct Chart {
     pub(crate) view: View,
     pub(crate) price: PriceScale,
     /// Where the pointer is, in real pixels, if it is over the chart.
+    pub(crate) linked: crate::linked::Linked,
     pub(crate) pointer: Option<(f64, f64)>,
     pub(crate) theme: Theme,
     /// Digits after the point when prices are written.
@@ -161,6 +162,7 @@ impl Chart {
             series: Series::new(),
             view,
             price: PriceScale::fit(0.0, 1.0, view.plot_h()),
+            linked: Default::default(),
             pointer: None,
             theme: Theme::default(),
             decimals: 5,
@@ -278,6 +280,7 @@ impl Chart {
     }
 
     fn set_bars_with_zoom(&mut self, bars: &[Bar], keep_zoom: bool) {
+        self.forget_other_time();
         let bar_width = self.view.bar_width;
         self.resume_older_loading();
         self.stop_seeking();
@@ -792,6 +795,7 @@ impl Chart {
         // the same distance apart. They are counted from one fixed bar (see
         // `grid_anchor_index`), not from the first loaded bar. So loading
         // older bars does not move them.
+        self.draw_band(scene, line);
         let mut grid_columns = Vec::new();
         if n > 0 {
             let every = self.grid_every();
@@ -954,6 +958,46 @@ impl Chart {
                 legend_bar = Some(self.series.bar(index));
                 shown_bar = Some(index);
                 cross = Some((x, py));
+            }
+        }
+        // The cross of the other chart, when the pointer is there. It is
+        // drawn like the own cross, so it reads the same way. See `linked.rs`.
+        // A time before the oldest bar of this chart shows nothing.
+        let other_cross = self
+            .linked
+            .pointer
+            .and_then(|(time, at_price)| Some((self.series.index_at_time(time)?, at_price)));
+        if cross.is_none() && n > 0 {
+            if let Some((index, at_price)) = other_cross {
+                let x = view.x_of(index as f64 + 0.5).round();
+                if x >= 0.0 && x < pw {
+                    scene.dashes_down(x, 0.0, ph, line, dash, dash_gap, theme.crosshair);
+                    if let Some(p) = at_price {
+                        let y = price.y(p).round();
+                        if y >= 0.0 && y < ph {
+                            scene.dashes(0.0, pw, y, line, dash, dash_gap, theme.crosshair);
+                            scene.label(
+                                LabelKind::CrosshairPrice,
+                                pw,
+                                y,
+                                format_price(p, self.decimals),
+                                theme.crosshair,
+                            );
+                        }
+                    }
+                    let at = self.written(self.series.time(index));
+                    scene.label(
+                        LabelKind::CrosshairTime,
+                        x,
+                        view.time_axis_mid(),
+                        at.full(),
+                        theme.crosshair,
+                    );
+                    legend_bar = Some(self.series.bar(index));
+                    shown_bar = Some(index);
+                    // Above every pane: the panes show the upright line only.
+                    cross = Some((x, -1.0));
+                }
             }
         }
         self.show_indicator_values_of(shown_bar);

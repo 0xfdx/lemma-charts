@@ -6,7 +6,20 @@ The package is on the npm registry since version 0.1.0. The package file on GitH
 
 ## Unreleased
 
-Nothing yet.
+### Added
+
+- Timeframes of your own. The toolbar has a **+** button next to the timeframes, for a length like 7 minutes or 2 hours. Code can call `addTimeframe(ms)` and `removeTimeframe(ms)`. The chart fires `timeframeschange` with the new list.
+- Indicator templates. `saveIndicators()` gives the indicators on the chart as JSON text, and `restoreIndicators(json, { add })` puts them on again: all of them, or none. The **Indicators** window has a **Templates** part to save, replace, add and delete them by name. Pass saved ones in the new `indicatorTemplates` option. The toolbar fires `indicatortemplateschange` when the user saves or deletes one.
+- Drawing folders. In the list of drawings, people can put drawings in folders, and folders in folders. A folder can be hidden, locked, renamed and folded shut. Folders are saved with the drawings.
+- A TPO market profile indicator, `tpo`. It draws one profile for each UTC day, with the price visited most and the value area. Scripts can draw one too with `time_profile(minutes, rows, area)`.
+
+### Changed
+
+- A candle length that does not fit into a day evenly, like 7 minutes, now starts again at each UTC midnight. Lengths that fit, like 5 minutes or 1 hour, are joined as before.
+- `timeframes` can now change after the chart is made.
+- When the timeframe buttons do not fit in the toolbar, the timeframe menu takes their place. Before, the buttons pushed **Indicators** and **Scripts** out of view.
+- The list of drawings shows small picture buttons to hide, lock, move to a folder and delete. Before, these were words.
+- A drawings file with folders can not be read by version 0.2.1 and older. Files without folders are the same as before.
 
 ## 0.2.1 - 2026-12-21
 

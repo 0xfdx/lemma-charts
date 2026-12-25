@@ -159,11 +159,11 @@ try {
   const probe = run('node', ['--input-type=module', '-e',
     `const m = await import('lemma-charts'); const wasm = import.meta.resolve('lemma-charts/wasm');
      console.log(JSON.stringify({names: Object.keys(m), wasm: wasm.endsWith('pkg/lemma_charts_bg.wasm')}));`]);
-  assert.deepEqual(JSON.parse(probe), {names: ['createChart'], wasm: true});
-  step('exports createChart and the lemma-charts/wasm path');
+  assert.deepEqual(JSON.parse(probe), {names: ['createChart', 'createChartLayout'], wasm: true});
+  step('exports createChart, createChartLayout and the lemma-charts/wasm path');
 
   // ---- Types ----
-  await writeFile(join(work, 'types.ts'), `import { createChart, type Candle, type Chart, type Options, type Plugin, type Source } from 'lemma-charts';
+  await writeFile(join(work, 'types.ts'), `import { createChart, createChartLayout, type ChartLayout, type Candle, type Chart, type Options, type Plugin, type Source } from 'lemma-charts';
 const options: Options = { intervalMs: 60_000, decimals: 2, controls: false, timeframes: [60_000, 300_000] };
 const candle: Candle = { time: 0, open: 1, high: 2, low: 1, close: 2 };
 const source: Source = {
@@ -187,6 +187,15 @@ export async function demo(el: HTMLElement): Promise<Chart> {
   off();
   void [loaded, changed, first, x];
   return chart;
+}
+export async function split(el: HTMLElement): Promise<ChartLayout> {
+  const pair = await createChartLayout(el, { ...options, periods: [60_000, 300_000] });
+  await pair.setSource(source);
+  pair.setLayout({ direction: 'rows', active: 1, drawings: true });
+  pair.charts[1].setTimeframe(60_000);
+  // @ts-expect-error only two panes exist
+  pair.setLayout({ active: 2 });
+  return pair;
 }
 // @ts-expect-error a candle needs a close price
 export const bad: Candle = { time: 0, open: 1, high: 2, low: 1 };

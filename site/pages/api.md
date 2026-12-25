@@ -31,7 +31,8 @@ Every option can be left out.
 | `data` | `Data` | none | Candles to show right away. Same as calling `setData` after. |
 | `theme` | `Theme` | dark colors | Colors. See [Theme](#theme). |
 | `controls` | boolean | `true` | Show the built-in toolbar: timeframes, drawing tools, indicators. `false` leaves only the chart. |
-| `timeframes` | number[] | 1m, 5m, 15m, 1h, 4h, 1d | The timeframes to offer, in milliseconds. Only whole multiples of `intervalMs` are kept. `[]` offers `intervalMs` only. |
+| `timeframes` | number[] | 1m, 5m, 15m, 1h, 4h, 1d | The timeframes to offer, in milliseconds. Only whole multiples of `intervalMs` are kept. `[]` offers `intervalMs` only. To keep the ones the user made, pass the list from the `timeframeschange` event. |
+| `indicatorTemplates` | `IndicatorTemplate[]` | none | Indicator templates for the built-in toolbar to offer: `{ name, indicators }`, where `indicators` is text from `saveIndicators()`. See [Events](#events) to keep the ones the user saves. |
 | `autoScroll` | boolean | `true` | Follow the newest candle when new data comes in. |
 | `chartShift` | boolean | `false` | Keep empty room to the right of the newest candle. |
 | `maxBars` | number | `0` | When more candles than this pile up from live updates, old ones far to the left are dropped. `0` keeps all. Candles given in one `setData` call are always kept. |
@@ -139,9 +140,11 @@ interface Viewport {
 
 | Member | Returns | What it does |
 | --- | --- | --- |
-| `timeframes` | number[] | The timeframes that can be shown, in milliseconds. It does not change. |
+| `timeframes` | number[] | The timeframes that can be shown, in milliseconds, from short to long. It changes when one is added or removed. |
 | `timeframe()` | number | The timeframe shown now. |
 | `setTimeframe(ms)` | nothing | Shows another timeframe. Throws `RangeError: Unsupported timeframe` if `ms` is not in `timeframes`. |
+| `addTimeframe(ms)` | boolean | Adds a timeframe to `timeframes`, like 7 minutes: `420000`. `false` if it is there already. Throws `RangeError: Unsupported timeframe` if `ms` is not a whole multiple of `intervalMs`. |
+| `removeTimeframe(ms)` | boolean | Takes a timeframe out of `timeframes`. `false` for `intervalMs`, for the timeframe shown now, and for one that is not in the list. |
 | `scroll()` | object | `{ autoScroll, chartShift, fixedX, shiftX }`. The two positions are where the scroll markers sit. |
 | `setAutoScroll(on)` | nothing | Follow the newest candle, or hold the view. |
 | `setChartShift(on)` | nothing | Keep room to the right of the newest candle, or not. |
@@ -158,6 +161,8 @@ interface Viewport {
 | `removeScript(name)` | boolean | Removes a script that was registered. |
 | `scripts()` | array | All scripts: `{ name, title, about, source, custom, strategy }`. `custom` is `false` for built-in ones. `strategy` is `true` for signal scripts. |
 | `signals(start?, end?)` | array | Signal marks for the bar indexes from `start` up to, but not including, `end`: `{ id, time, price, label }`. Starts as all bars. |
+| `saveIndicators()` | string | The indicators on the chart as JSON text: a template. It holds the name of each script, its settings, the color and width of its lines, and its pane. |
+| `restoreIndicators(json, options?)` | nothing | Puts the indicators of a template on the chart, in place of the ones it has. With `{ add: true }` they are added, and one that is on the chart with the same settings is left out. Either all of them go on or none: it throws with a plain message, like `This template has no indicators that can be used.`, and the chart keeps its indicators. A template that uses a registered script needs that script first. |
 
 A signal on a candle that is still forming can go away again when the next price comes in.
 
@@ -187,14 +192,30 @@ After `destroy()`, methods that change the chart throw `Error: Chart destroyed`.
 
 ## Events
 
-The chart fires one event of its own, on `chart.element`:
+The chart fires these events of its own, on `chart.element`:
 
 | Event | `event.detail` | When |
 | --- | --- | --- |
 | `chartalert` | The message, a string | The price reached an alert that the user drew on the chart. |
+| `timeframeschange` | The new `timeframes` list | A timeframe was added or removed, by the user in the toolbar or by your code. |
+| `indicatortemplateschange` | The templates of the toolbar, `IndicatorTemplate[]` | The user saved or deleted an indicator template in the toolbar. |
 
 ```js
 chart.element.addEventListener('chartalert', event => console.log(event.detail));
+```
+
+The library keeps nothing after the page closes. To keep what the user made in the toolbar, save it when it changes and pass it back next time:
+
+```js
+const saved = key => JSON.parse(localStorage.getItem(key) ?? 'null') ?? undefined;
+const chart = await createChart(element, {
+  timeframes: saved('timeframes'),
+  indicatorTemplates: saved('templates')
+});
+chart.element.addEventListener('timeframeschange', event =>
+  localStorage.setItem('timeframes', JSON.stringify(event.detail)));
+chart.element.addEventListener('indicatortemplateschange', event =>
+  localStorage.setItem('templates', JSON.stringify(event.detail)));
 ```
 
 `chart.element` also gets the normal DOM events, such as `pointermove` and `keydown`.
@@ -231,3 +252,19 @@ Some tools have their own keys. They are on the [drawing tools page](../drawing-
 | Saved scripts in one chart | {{limits.savedScripts}} |
 | Length of one script | {{limits.scriptCharacters}} characters |
 | Drawings in one saved file | 10,000 |
+
+## createChartLayout
+
+```ts
+createChartLayout(container: HTMLElement, options?: LayoutOptions): Promise<ChartLayout>
+```
+
+The layout takes the same options as `createChart`. Set `periods` to two available timeframes in milliseconds. The default uses the base interval and the next available interval. Use `charts[0]`, `charts[1]` or `activeChart` for individual chart methods.
+
+- `setSource(source)` loads once and streams to both panes. Pass `null` to disconnect. For separate instruments, create the layout with `sameInstrument: false` and use each chart's own `setSource` instead. This keeps the time cursor and disables price, drawing and indicator links.
+- `setData`, `prepend`, `update`, `tick` and `reset` apply to both panes and return nothing.
+- `layout()` returns the current layout settings. Pass them as `options.layout` on another visit or change individual settings with `setLayout({split: 0.6})`. Save each chart's timeframe, drawings and indicators separately.
+- `direction` accepts `columns` or `rows`. The first pane's `split` is between 0.2 and 0.8. Set `active` to 0 or 1 and `maximized` to show just the active pane. Below 640 CSS pixels only one pane is visible.
+- `time`, `crosshair` and `band` start enabled. The time link also shares auto scroll and chart shift. Turn off the time link to drag the overview band.
+- `drawings` and `indicators` start disabled. Enabling either link copies the first pane's settings to the second. Turning off drawing sync restores the second pane's independent drawings. Turning off indicator sync leaves the current indicators in both panes. Register custom scripts on both charts before linking.
+- `destroy()` releases both charts and their subscriptions. Destroying either child also closes the layout.
