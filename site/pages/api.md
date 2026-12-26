@@ -230,6 +230,9 @@ When the chart has focus:
 | Delete or Backspace | Deletes the selected drawing. |
 | Enter | Ends a drawing with many points, such as a path. |
 | Arrow keys | Move the selected drawing: left and right by one bar, up and down by a small price step. |
+| Left or Right arrow, nothing selected | Moves the chart to older or newer candles. |
+| `+`, `=` or `-`, nothing selected | Zooms in or out around the middle of the chart. |
+| Home, nothing selected | Goes back to the newest candles at the starting zoom. |
 | Ctrl+Z or Cmd+Z | Undo. With Shift: redo. |
 | Shift while drawing | Snaps a line to level, upright or 45 degrees. |
 | Ctrl while drawing | Turns the magnet around for as long as it is held. |
