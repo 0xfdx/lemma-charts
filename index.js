@@ -356,15 +356,16 @@ function interactions(root, engine, scale, signal, invalidate, local) {
   });
   listen('keydown', e => {
     const navigate = e.target === root && !e.ctrlKey && !e.metaKey && !e.altKey &&
-      (!e.shiftKey || e.key === '+') && ['ArrowLeft','ArrowRight','+','-','Home'].includes(e.key);
+      (!e.shiftKey || e.key === '+') && ['ArrowLeft','ArrowRight','+','=','-','Home'].includes(e.key);
     if (navigate && !JSON.parse(engine.drawing_state(false)).selected) {
       if (e.key === 'Home') engine.reset();
-      else if (e.key === '+' || e.key === '-') {
+      else if (e.key === '+' || e.key === '=' || e.key === '-') {
         const [width] = engine.viewport();
-        engine.zoom(e.key === '+' ? 1.2 : 1 / 1.2, width/2);
+        engine.zoom(e.key === '+' || e.key === '=' ? 1.2 : 1 / 1.2, width/2);
       } else {
-        const barWidth = engine.viewport()[5];
-        engine.pan((e.key === 'ArrowLeft' ? 3 : -3) * barWidth);
+        const [width,,,,,barWidth] = engine.viewport();
+        const bars = Math.max(3, Math.round(width / barWidth / 50));
+        engine.pan((e.key === 'ArrowLeft' ? bars : -bars) * barWidth);
       }
     } else if (e.key === 'Escape') {
       end(true,e.timeStamp);
