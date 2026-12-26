@@ -36,13 +36,22 @@ try {
     assert.equal(await page.evaluate(()=>demo.xToTime(demo.viewport().width/2)),middle,'+ keeps the middle bar');
     await page.keyboard.press('-');
     assert.ok((await view()).barWidth < zoomed.barWidth,'- zooms out');
-    await page.keyboard.press('+');
+    const afterMinus = await view();
+    await page.keyboard.press('Equal');
+    assert.ok((await view()).barWidth > afterMinus.barWidth,'= zooms in');
     await page.keyboard.press('Home');
     const reset = await view();
     assert.equal(reset.barWidth,initial.barWidth,'Home resets zoom');
     assert.equal(reset.right,initial.right,'Home returns to newest bars');
     await page.keyboard.press('Control+ArrowLeft');
     assert.equal((await view()).right,reset.right,'modified arrows remain browser shortcuts');
+    if (!mobile) {
+      await page.evaluate(()=>demo.zoom(.25));
+      const zoomedOut = await view();
+      await page.keyboard.press('ArrowLeft');
+      assert.ok(zoomedOut.right-(await view()).right>3,'ArrowLeft crosses more than three bars when zoomed out');
+      await page.keyboard.press('Home');
+    }
     const choose = async ms => {
       if (mobile) await page.selectOption('#compact',String(ms));
       else await page.click('#periods button[value="'+ms+'"]');
