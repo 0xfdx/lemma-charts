@@ -63,9 +63,9 @@ Next: the [documentation](https://0xfdx.github.io/lemma-charts/docs/), the [API 
 ## What you get
 
 - **Your data, your way.** Candle objects, a packed number array, single prices, or a [data source](#connect-any-data-source) with `load` and `subscribe`. The library never opens a connection by itself.
-- **73 drawing tools with a toolbar.** Trend lines, channels, Fibonacci tools, patterns, shapes, notes and price alerts. Drawings save to JSON.
-- **Indicators you can read and write.** Eight built in, each a short script. Write your own in the [Rhai](https://rhai.rs/) script language and see it right away in the [script editor](https://0xfdx.github.io/lemma-charts/rhai/).
-- **Timeframes without loading again.** Load one-minute candles once and show them as 5-minute, hourly or daily candles.
+- **73 drawing tools with a toolbar.** Trend lines, channels, Fibonacci tools, patterns, shapes, notes and price alerts. Drawings can go in folders and save to JSON.
+- **Indicators you can read and write.** Nine built in, from moving averages to a TPO market profile. Each is a short script. Save a set of indicators as a template and put it on again. Write your own in the [Rhai](https://rhai.rs/) script language and see it right away in the [script editor](https://0xfdx.github.io/lemma-charts/rhai/).
+- **Timeframes without loading again.** Load one-minute candles once and show them as 5-minute, hourly or daily candles, or as a length the user picks, like 7 minutes.
 - **Mouse, touch and keyboard.** Drag, scroll, pinch. The toolbar fits a phone.
 - **Drawn on the graphics card.** WebGPU where the browser has it, WebGL2 where it does not.
 - **TypeScript types** in the package.
@@ -193,6 +193,24 @@ await chart.setSource(source('/history.json', events));
 
 The chart loads the history first and subscribes after. When you set another source, the old one is stopped and its late answers are thrown away. If `load` fails, the old data stays and the promise rejects. `await chart.setSource(null)` stops the source.
 
+## Two linked charts
+
+Run `npm run dev` and open `/playground/?split` to try two views of the same data. Drag the divider, stack the charts or maximize one. Below 640 CSS pixels the chart buttons switch between views.
+
+```js
+import { createChartLayout } from 'lemma-charts';
+
+const pair = await createChartLayout(document.querySelector('#chart'), {
+  intervalMs: 60_000,
+  periods: [60_000, 900_000],
+  layout: { drawings: true, indicators: true }
+});
+await pair.setSource(source);
+pair.charts[1].setTimeframe(300_000);
+```
+
+One subscription supplies both views. Each chart builds its own candles in Rust. Turn off **Link time** to drag the overview band on the longer timeframe. For a host-controlled replay, use `pair.setData(revealedRows)` to start or rewind and `pair.update(nextBar)` to advance. Supply only the candles visible so far. Call `pair.destroy()` when leaving the page.
+
 ## Timeframes and drawing tools
 
 The chart comes with a toolbar for timeframes, drawing tools and indicators. Pass `controls: false` to hide it and build your own.
@@ -205,7 +223,9 @@ chart.setAutoScroll(false); // hold the view when new candles come in
 
 `intervalMs` is the length of the candles you load. `chart.timeframes` lists what can be shown: the loaded length and its whole multiples from 1m, 5m, 15m, 1h, 4h and 1d. Set your own list with the `timeframes` option. Joined candles start on fixed UTC boundaries. To join candles yourself, for example for trading sessions, pass `timeframes: []`.
 
-Press the pencil button to open the drawing tools. Select a drawing to change its color, label, line style, Fibonacci levels or the timeframes it shows on. Save and load drawings as one JSON string, one set for each instrument:
+People can add a timeframe of their own with the **+** button, and your code can call `chart.addTimeframe(7 * 60_000)`. A length like 7 minutes, that does not fit into a day evenly, starts again at each UTC midnight. The chart fires `timeframeschange` with the new list, so your app can keep it.
+
+Press the pencil button to open the drawing tools. Select a drawing to change its color, label, line style, Fibonacci levels or the timeframes it shows on. In the list of drawings, put drawings in folders, and hide or lock a whole folder. Save and load drawings as one JSON string, one set for each instrument:
 
 ```js
 localStorage.setItem('drawings:' + symbol, chart.saveDrawings());
@@ -221,7 +241,16 @@ const id = chart.addIndicator('sma');
 if (id !== undefined) chart.setInputs(id, [30]);
 ```
 
-Built in: `sma`, `ema`, `bollinger`, `rsi`, `macd`, `stochastic`, `atr` and `volume`. Their settings and formulas are on the [indicators page](https://0xfdx.github.io/lemma-charts/indicators/).
+Built in: `sma`, `ema`, `bollinger`, `rsi`, `macd`, `stochastic`, `atr`, `volume` and `tpo` (a market profile for each UTC day). Their settings and formulas are on the [indicators page](https://0xfdx.github.io/lemma-charts/indicators/).
+
+Save the indicators on the chart as a template and put them on again later:
+
+```js
+const template = chart.saveIndicators();
+chart.restoreIndicators(template, { add: true }); // or leave out { add: true } to replace them
+```
+
+The **Indicators** window of the toolbar can save templates by name. Pass them in the `indicatorTemplates` option and keep new ones from the `indicatortemplateschange` event.
 
 Your own indicator is a short script. A script that starts with `strategy` can also put marks on candles:
 

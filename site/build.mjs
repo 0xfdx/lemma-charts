@@ -143,7 +143,7 @@ function indicatorCards(catalog) {
     const place = item.place === 'price' ? 'Over the candles, on the price scale'
       : item.place === 'pane' ? 'In its own pane under the candles'
       : 'In its own pane, with a scale from ' + item.place.replace('pane ', '');
-    const lines = item.plots.map(plot => (plot.name || item.title) + (plot.kind === 'line' ? '' : ` (${plot.kind})`)).join(', ');
+    const lines = item.profile ? 'A time profile (TPO) for each UTC day' : item.plots.map(plot => (plot.name || item.title) + (plot.kind === 'line' ? '' : ` (${plot.kind})`)).join(', ');
     const signals = item.signals.length ? `<tr><th scope="row">Signal marks</th><td>${item.signals.map(escape).join(', ')}</td></tr>` : '';
     const levels = item.levels.length ? `<tr><th scope="row">Level lines</th><td>${item.levels.join(', ')}</td></tr>` : '';
     return `<section>

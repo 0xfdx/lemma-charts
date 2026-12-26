@@ -8,6 +8,8 @@
 //! what Shift and the magnet do, and what undo takes back. The page only
 //! reports the pointer and the keys.
 
+pub mod folders;
+
 use crate::scene::{Color, LabelKind, hex, with_alpha};
 use crate::shapes::{TAG_H, TAG_PAD, Tag, fill_area, fill_band};
 use crate::ticks::format_price;
@@ -1317,6 +1319,9 @@ pub const TOOL_GROUPS: [ToolGroup; 6] = [
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct Drawing {
+    /// The folder the drawing is in, from the top folder down. Empty: in
+    /// no folder. See [`folders`].
+    pub folder: folders::Path,
     pub kind: DrawingKind,
     pub first: Anchor,
     pub second: Anchor,
@@ -1388,6 +1393,7 @@ impl Drawing {
         // A line as thin as the others is hard to see when it is drawn by hand.
         let width = if kind == DrawingKind::Brush { 2 } else { 1 };
         Some(Self {
+            folder: Vec::new(),
             kind,
             first,
             second,
@@ -2380,7 +2386,7 @@ impl Chart {
 
     /// True for a drawing that can not be moved right now.
     fn drawing_fixed(&self, drawing: &Drawing) -> bool {
-        self.drawing_lock_all || drawing.locked
+        self.drawing_lock_all || drawing.locked || drawing.folder_locked()
     }
 
     /// Lock all drawings: none can be moved while this is on.
@@ -2436,6 +2442,10 @@ impl Chart {
         let Some(drawing) = self.drawings.get(index) else {
             return false;
         };
+        // A drawing in a hidden folder is not shown, not even selected.
+        if drawing.folder_hidden() {
+            return false;
+        }
         self.drawing_selected == Some(index)
             || (!self.drawing_hide_all && !drawing.hidden && drawing.on_bar_length(self.bar_ms))
     }
@@ -2488,6 +2498,10 @@ impl Chart {
         self.drawing_end(true);
         match action {
             ListAction::Select => {
+                // A drawing in a hidden folder can not be seen, so it is not selected.
+                if self.drawings[index].folder_hidden() {
+                    return false;
+                }
                 // The tool is put down. The drawing is shown while it is
                 // selected, also a hidden one.
                 self.set_drawing_tool(None);

@@ -5,6 +5,8 @@ pub mod drawings;
 pub mod gesture;
 pub mod indicators;
 mod json;
+mod linked;
+mod profile;
 #[cfg(test)]
 mod sample;
 pub mod scene;
