@@ -355,7 +355,19 @@ function interactions(root, engine, scale, signal, invalidate, local) {
     else engine.zoom(Math.exp(Math.min(1, Math.max(-1,-e.deltaY*unit/400))),position(e)[0]);
   });
   listen('keydown', e => {
-    if (e.key === 'Escape') {
+    const navigate = e.target === root && !e.ctrlKey && !e.metaKey && !e.altKey &&
+      (!e.shiftKey || e.key === '+') && ['ArrowLeft','ArrowRight','+','=','-','Home'].includes(e.key);
+    if (navigate && !JSON.parse(engine.drawing_state(false)).selected) {
+      if (e.key === 'Home') engine.reset();
+      else if (e.key === '+' || e.key === '=' || e.key === '-') {
+        const [width] = engine.viewport();
+        engine.zoom(e.key === '+' || e.key === '=' ? 1.2 : 1 / 1.2, width/2);
+      } else {
+        const [width,,,,,barWidth] = engine.viewport();
+        const bars = Math.max(3, Math.round(width / barWidth / 50));
+        engine.pan((e.key === 'ArrowLeft' ? bars : -bars) * barWidth);
+      }
+    } else if (e.key === 'Escape') {
       end(true,e.timeStamp);
       engine.drawing_tool(0);
       engine.drawing_deselect();

@@ -8,6 +8,7 @@ The package is on the npm registry since version 0.1.0. The package file on GitH
 
 ### Added
 
+- With the chart focused and no drawing selected, use the left and right arrows to pan, `+`, `=` and `-` to zoom, and Home to return to the newest candles.
 - Timeframes of your own. The toolbar has a **+** button next to the timeframes, for a length like 7 minutes or 2 hours. Code can call `addTimeframe(ms)` and `removeTimeframe(ms)`. The chart fires `timeframeschange` with the new list.
 - Indicator templates. `saveIndicators()` gives the indicators on the chart as JSON text, and `restoreIndicators(json, { add })` puts them on again: all of them, or none. The **Indicators** window has a **Templates** part to save, replace, add and delete them by name. Pass saved ones in the new `indicatorTemplates` option. The toolbar fires `indicatortemplateschange` when the user saves or deletes one.
 - Drawing folders. In the list of drawings, people can put drawings in folders, and folders in folders. A folder can be hidden, locked, renamed and folded shut. Folders are saved with the drawings.

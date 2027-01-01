@@ -181,6 +181,18 @@ A length that does not fit into a day evenly, like 7 minutes, starts again at ea
 
 The chart keeps nothing after the page closes. To keep the timeframes the user made, save the list from the `timeframeschange` event and pass it back in the `timeframes` option. The [events](../api/#events) part of the API page shows how.
 
+## Keyboard navigation
+
+Click the chart, or move to it with Tab. When no drawing is selected, these keys move the view. See [all keys](../api/#keys).
+
+| Key | Action |
+| --- | --- |
+| Left arrow, Right arrow | Pan to earlier or later candles. |
+| `+`, `=`, `-` | Zoom in or out around the middle of the plot. |
+| Home | Return to the newest candles at the starting zoom, like `chart.reset()`. |
+
+When a drawing is selected, the arrow keys move the drawing. Press Escape to deselect it.
+
 ## Indicators
 
 Add a built-in indicator by name. The call returns an id.
